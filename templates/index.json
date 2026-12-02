@@ -9,113 +9,6 @@
  */
 {
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
-      "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
-          "settings": {
-            "text": "<p><br/>Balansera kroppen – inifrån och ut</p>",
-            "width": "fit-content",
-            "max_width": "none",
-            "alignment": "left",
-            "type_preset": "custom",
-            "font": "var(--font-heading--family)",
-            "font_size": "3.5rem",
-            "line_height": "tight",
-            "letter_spacing": "loose",
-            "case": "none",
-            "wrap": "balance",
-            "text_color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "ai_gen_block_d2d67de_dEKcVe": {
-          "type": "ai_gen_block_d2d67de",
-          "settings": {
-            "subheading_text": "Naturliga produkter för inre balans och yttre egenvård, utvecklademed omsorg och kunskap.",
-            "font_family": "inter_n4",
-            "font_size": 18,
-            "font_size_mobile": 14,
-            "letter_spacing": 0.5,
-            "text_transform": "none",
-            "text_color": "#ffffff",
-            "text_alignment": "left",
-            "padding_top": 0,
-            "padding_bottom": 10,
-            "padding_horizontal": 0,
-            "desktop_width_percent": 55
-          },
-          "blocks": {}
-        },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
-          "settings": {
-            "label": "HANDLA ONLINE",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "{{ settings.color_palette.background }}",
-            "custom_button_text": "{{ settings.color_palette.color2 }}",
-            "custom_button_border": "{{ settings.color_palette.color2 }}",
-            "link_text_color": "",
-            "width": "custom",
-            "custom_width": 33,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_YLPk4p",
-        "ai_gen_block_d2d67de_dEKcVe",
-        "button_H9gpTf"
-      ],
-      "disabled": true,
-      "custom_css": [],
-      "name": "t:names.hero",
-      "settings": {
-        "media_type_1": "image",
-        "image_1": "shopify://shop_images/diabetes-fotv-rd-create-for-collection-image.png",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "link": "shopify://collections/all",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "flex-start",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 20,
-        "section_width": "page-width",
-        "section_height": "full-screen",
-        "section_height_custom": 50,
-        "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": false,
-        "overlay_color": "#7b8c7826",
-        "overlay_style": "gradient",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 30,
-        "padding-block-end": 100
-      }
-    },
     "ws_hero_tX4H9j": {
       "type": "ws-hero",
       "name": "WS · Hero",
@@ -227,7 +120,7 @@
         "grayscale": true,
         "logo_height": 30,
         "logo_height_mobile": 22,
-        "background_color": "#FFFFFF",
+        "background_color": "#ffffff",
         "text_color": "#111111",
         "accent_color": "#000000",
         "accent_text_color": "#ffffff",
@@ -236,127 +129,6 @@
         "padding_bottom": 28,
         "padding_top_mobile": 20,
         "padding_bottom_mobile": 20
-      }
-    },
-    "ws_best_sellers_YNeVNM": {
-      "type": "ws-best-sellers",
-      "name": "WS · Best sellers",
-      "settings": {
-        "eyebrow": "Bästsäljare",
-        "heading": "Våra mest <em>älskade</em> produkter",
-        "subheading": "<p>Favoriterna som våra kunder återkommer till – om och om igen.</p>",
-        "heading_size": 42,
-        "heading_size_mobile": 30,
-        "source": "collection",
-        "collection": "",
-        "products": [],
-        "products_to_show": 8,
-        "show_sold_out": false,
-        "cards_per_view": 4,
-        "cards_per_view_mobile": 16,
-        "image_ratio": "4 / 5",
-        "title_style": "serif",
-        "card_align": "left",
-        "show_rank": true,
-        "show_rating": true,
-        "show_badge": true,
-        "show_secondary_image": true,
-        "show_quick_add": true,
-        "view_all_label": "Se alla",
-        "view_all_link": "",
-        "background_color": "#FFFFFF",
-        "text_color": "#000000",
-        "muted_color": "#4A4A4A",
-        "rank_color": "#000000",
-        "rank_text_color": "#FFFFFF",
-        "line_color": "#DFDFDF",
-        "accent_color": "#000000",
-        "accent_text_color": "#FFFFFF",
-        "container_width": "normal",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
-      }
-    },
-    "ws_feature_banner_eNjPEk": {
-      "type": "ws-feature-banner",
-      "name": "WS · Feature banner",
-      "settings": {
-        "layout": "edge",
-        "panel_color": "#ece8e0",
-        "image": "shopify://shop_images/WhatsApp_Image_2026-07-22_at_1.31.58_PM.webp",
-        "image_link": "",
-        "image_ratio": "1 / 1",
-        "image_position": "right",
-        "mobile_image_first": false,
-        "text_align": "center",
-        "eyebrow": "",
-        "heading": "Grundarens berättelse",
-        "heading_size": "h2",
-        "heading_italic": false,
-        "text": "<p>Med rötter i arvet. Uppbyggt genom erfarenhet. Redo att skala upp.<br/><br/>En jamaicansk maroon från St. Thomas på Jamaica – författare, mamma och en person som fick ett djupt intresse för botaniskt välbefinnande, eftersom jag till en början behövde hitta svar för min egen skull. Min man, Lawrence Anderson, har varit en del av denna resa ända från början – från den tid då vi själva tillverkade och packade produkterna, till det internationella företag vi bygger idag.</p>",
-        "button_label": "Zyzven Naturals resa",
-        "button_link": "",
-        "button_style": "primary",
-        "background_color": "#FFFFFF",
-        "text_color": "#111111",
-        "accent_color": "#000000",
-        "accent_text_color": "#ffffff",
-        "container_width": "normal",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
-      }
-    },
-    "ws_collection_tabs_bpC43r": {
-      "type": "ws-collection-tabs",
-      "blocks": {
-        "collection_n7thP7": {
-          "type": "collection",
-          "settings": {
-            "collection": "all",
-            "label": ""
-          }
-        }
-      },
-      "block_order": [
-        "collection_n7thP7"
-      ],
-      "name": "WS · Collection tabs",
-      "settings": {
-        "eyebrow": "",
-        "heading": "Utforska våra kollektioner",
-        "heading_style": "serif",
-        "aria_label": "Kollektioner",
-        "show_counts": false,
-        "show_count_text": false,
-        "products_per_page": 8,
-        "columns": 4,
-        "columns_mobile": "2",
-        "image_ratio": "4 / 5",
-        "show_secondary_image": true,
-        "show_rating": true,
-        "show_badge": true,
-        "show_quick_add": true,
-        "open_drawer": true,
-        "title_style": "uppercase",
-        "card_align": "center",
-        "footer_buttons": "link",
-        "load_more_label": "Visa fler",
-        "view_all_label": "Gå till [collection]",
-        "view_all_style": "pill",
-        "empty_text": "Inga produkter i den här kollektionen ännu.",
-        "background_color": "#F4F1EC",
-        "text_color": "#111111",
-        "accent_color": "#000000",
-        "accent_text_color": "#ffffff",
-        "container_width": "normal",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
       }
     },
     "ws_collection_cards_E9LwQX": {
@@ -455,35 +227,37 @@
         "heading_size_mobile": 30,
         "uppercase_titles": true,
         "show_count": true,
+        "show_number": true,
+        "show_badge": true,
+        "show_letter": true,
         "letter_opacity": 6,
         "columns": 4,
         "columns_mobile": "2",
         "card_height": 242,
         "card_height_mobile": 184,
         "card_radius": 6,
-        "background_color": "#F4F1EC",
+        "background_color": "#f4f1ec",
         "text_color": "#000000",
-        "muted_color": "#4A4A4A",
-        "card_color": "#F6F4EE",
-        "card_white_color": "#FFFFFF",
+        "muted_color": "#4a4a4a",
+        "card_color": "#f6f4ee",
+        "card_white_color": "#ffffff",
         "card_text_color": "#000000",
-        "card_muted_color": "#4A4A4A",
-        "border_color": "#DFDFDF",
-        "badge_color": "#ECE8E0",
+        "card_muted_color": "#4a4a4a",
+        "border_color": "#dfdfdf",
+        "badge_color": "#ece8e0",
         "dark_color": "#333333",
-        "dark_text_color": "#FFFFFF",
-        "badge_dark_color": "#E1CFC7",
+        "dark_text_color": "#ffffff",
+        "badge_dark_color": "#e1cfc7",
         "container_width": "normal",
         "padding_top": 72,
         "padding_bottom": 72,
         "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48,
-        "show_badge": true
+        "padding_bottom_mobile": 48
       }
     },
-    "ws_best_sellers_Bs7q2K": {
+    "ws_best_sellers_YNeVNM": {
       "type": "ws-best-sellers",
-      "disabled": true,
+      "name": "WS · Best sellers",
       "settings": {
         "eyebrow": "Bästsäljare",
         "heading": "Våra mest <em>älskade</em> produkter",
@@ -507,7 +281,7 @@
         "show_quick_add": true,
         "view_all_label": "Se alla",
         "view_all_link": "",
-        "background_color": "#f6f4ee",
+        "background_color": "#ffffff",
         "text_color": "#000000",
         "muted_color": "#4a4a4a",
         "rank_color": "#000000",
@@ -516,10 +290,10 @@
         "accent_color": "#000000",
         "accent_text_color": "#ffffff",
         "container_width": "normal",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     },
     "ws_standards_kA86bL": {
@@ -583,7 +357,7 @@
         "hint": "Tryck på en princip för att markera den.",
         "card_min_height": 312,
         "card_radius": 10,
-        "background_color": "#F4F1EC",
+        "background_color": "#f4f1ec",
         "text_color": "#000000",
         "muted_color": "#4a4a4a",
         "card_color": "#ece8e0",
@@ -598,6 +372,355 @@
         "padding_bottom": 72,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
+      }
+    },
+    "ws_feature_banner_eNjPEk": {
+      "type": "ws-feature-banner",
+      "name": "WS · Feature banner",
+      "settings": {
+        "layout": "edge",
+        "panel_color": "#ece8e0",
+        "image": "shopify://shop_images/WhatsApp_Image_2026-07-22_at_1.31.58_PM.webp",
+        "image_link": "",
+        "image_ratio": "1 / 1",
+        "image_position": "right",
+        "mobile_image_first": false,
+        "text_align": "center",
+        "eyebrow": "",
+        "heading": "Grundarens berättelse",
+        "heading_size": "h2",
+        "heading_italic": false,
+        "text": "<p>Med rötter i arvet. Uppbyggt genom erfarenhet. Redo att skala upp.<br/><br/>En jamaicansk maroon från St. Thomas på Jamaica – författare, mamma och en person som fick ett djupt intresse för botaniskt välbefinnande, eftersom jag till en början behövde hitta svar för min egen skull. Min man, Lawrence Anderson, har varit en del av denna resa ända från början – från den tid då vi själva tillverkade och packade produkterna, till det internationella företag vi bygger idag.</p>",
+        "button_label": "Zyzven Naturals resa",
+        "button_link": "",
+        "button_style": "primary",
+        "background_color": "#ffffff",
+        "text_color": "#111111",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "ws_collection_tabs_bpC43r": {
+      "type": "ws-collection-tabs",
+      "blocks": {
+        "collection_n7thP7": {
+          "type": "collection",
+          "settings": {
+            "collection": "all",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_n7thP7"
+      ],
+      "name": "WS · Collection tabs",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Utforska våra kollektioner",
+        "heading_style": "serif",
+        "aria_label": "Kollektioner",
+        "show_counts": false,
+        "show_count_text": false,
+        "products_per_page": 8,
+        "columns": 4,
+        "columns_mobile": "2",
+        "image_ratio": "4 / 5",
+        "show_secondary_image": true,
+        "show_rating": true,
+        "show_badge": true,
+        "show_quick_add": true,
+        "open_drawer": true,
+        "title_style": "uppercase",
+        "card_align": "center",
+        "footer_buttons": "link",
+        "load_more_label": "Visa fler",
+        "view_all_label": "Gå till [collection]",
+        "view_all_style": "pill",
+        "empty_text": "Inga produkter i den här kollektionen ännu.",
+        "background_color": "#f4f1ec",
+        "text_color": "#111111",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "ws_feature_banner_eXdLfX": {
+      "type": "ws-feature-banner",
+      "name": "WS · Feature banner",
+      "settings": {
+        "layout": "split",
+        "panel_color": "#ece8e0",
+        "image": "shopify://shop_images/5F494F74-317F-4C97-A121-06BD86051374_edb87519-7492-4415-9c5b-5af9e99ff1dd.png",
+        "image_link": "",
+        "image_ratio": "1 / 1",
+        "image_position": "right",
+        "mobile_image_first": false,
+        "text_align": "center",
+        "eyebrow": "",
+        "heading": "Handla tryggt online – naturlig balans, var du än är",
+        "heading_size": "h2",
+        "heading_italic": false,
+        "text": "<p>Upptäck vårt sortiment av örtteer, kosttillskott samt hud- och<br/>hårvård – utvecklade med omsorg och respekt för både kropp och<br/>natur.<br/>Alla produkter beställs enkelt online och levereras<br/>direkt till dig.</p>",
+        "button_label": "Utforska sortimentet",
+        "button_link": "shopify://collections/all",
+        "button_style": "primary",
+        "background_color": "#ffffff",
+        "text_color": "#111111",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "ws_blog_cards_emCCmC": {
+      "type": "ws-blog-cards",
+      "name": "WS · Blog cards",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Från Zyzven Journalen",
+        "heading_style": "serif",
+        "blog": "news",
+        "post_count": 4,
+        "image_ratio": "1 / 1",
+        "show_overlay_title": true,
+        "overlay_opacity": 25,
+        "category_source": "tag",
+        "show_date": false,
+        "mobile_layout": "carousel",
+        "placeholder_title": "Artikelns rubrik",
+        "view_all_label": "Alla artiklar",
+        "view_all_link": "",
+        "view_all_style": "secondary",
+        "background_color": "#f4f1ec",
+        "text_color": "#111111",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "ws_usp_bar_EgHWzr": {
+      "type": "ws-usp-bar",
+      "blocks": {
+        "usp_C4FbeU": {
+          "type": "usp",
+          "settings": {
+            "icon": "truck",
+            "title": "Fri frakt",
+            "text": "<p>På beställningar över 499 kr</p>"
+          }
+        },
+        "usp_8pT8XG": {
+          "type": "usp",
+          "settings": {
+            "icon": "clock",
+            "title": "Snabb leverans",
+            "text": "<p>Leverans inom 1–3 vardagar</p>"
+          }
+        },
+        "usp_NtncVJ": {
+          "type": "usp",
+          "settings": {
+            "icon": "return",
+            "title": "Enkla returer",
+            "text": "<p>30 dagars öppet köp</p>"
+          }
+        },
+        "usp_HJMQNE": {
+          "type": "usp",
+          "settings": {
+            "icon": "lock",
+            "title": "Säker betalning",
+            "text": "<p>Klarna, kort & Swish</p>"
+          }
+        }
+      },
+      "block_order": [
+        "usp_C4FbeU",
+        "usp_8pT8XG",
+        "usp_NtncVJ",
+        "usp_HJMQNE"
+      ],
+      "name": "WS · USP bar",
+      "settings": {
+        "aria_label": "Därför handlar du hos oss",
+        "layout": "stacked",
+        "mobile_layout": "grid",
+        "icon_size": 26,
+        "dividers": false,
+        "background_color": "#ece8e0",
+        "text_color": "#111111",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 40,
+        "padding_bottom": 40,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32
+      }
+    },
+    "hero_jVaWmY": {
+      "type": "hero",
+      "blocks": {
+        "text_YLPk4p": {
+          "type": "text",
+          "name": "t:names.heading",
+          "settings": {
+            "text": "<p><br/>Balansera kroppen – inifrån och ut</p>",
+            "width": "fit-content",
+            "max_width": "none",
+            "alignment": "left",
+            "type_preset": "custom",
+            "font": "var(--font-heading--family)",
+            "font_size": "3.5rem",
+            "line_height": "tight",
+            "letter_spacing": "loose",
+            "case": "none",
+            "wrap": "balance",
+            "text_color": "",
+            "background": false,
+            "background_color": "#00000026",
+            "corner_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {}
+        },
+        "ai_gen_block_d2d67de_dEKcVe": {
+          "type": "ai_gen_block_d2d67de",
+          "settings": {
+            "subheading_text": "Naturliga produkter för inre balans och yttre egenvård, utvecklademed omsorg och kunskap.",
+            "font_family": "inter_n4",
+            "font_size": 18,
+            "font_size_mobile": 14,
+            "letter_spacing": 0.5,
+            "text_transform": "none",
+            "text_color": "#ffffff",
+            "text_alignment": "left",
+            "padding_top": 0,
+            "padding_bottom": 10,
+            "padding_horizontal": 0,
+            "desktop_width_percent": 55
+          },
+          "blocks": {}
+        },
+        "button_H9gpTf": {
+          "type": "button",
+          "name": "t:names.button",
+          "settings": {
+            "label": "HANDLA ONLINE",
+            "link": "shopify://collections/all",
+            "open_in_new_tab": false,
+            "style_class": "button-custom",
+            "custom_button_background": "{{ settings.color_palette.background }}",
+            "custom_button_text": "{{ settings.color_palette.color2 }}",
+            "custom_button_border": "{{ settings.color_palette.color2 }}",
+            "link_text_color": "",
+            "width": "custom",
+            "custom_width": 33,
+            "width_mobile": "fit-content",
+            "custom_width_mobile": 100
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "text_YLPk4p",
+        "ai_gen_block_d2d67de_dEKcVe",
+        "button_H9gpTf"
+      ],
+      "disabled": true,
+      "custom_css": [],
+      "name": "t:names.hero",
+      "settings": {
+        "media_type_1": "image",
+        "image_1": "shopify://shop_images/diabetes-fotv-rd-create-for-collection-image.png",
+        "media_type_2": "image",
+        "stack_media_on_mobile": false,
+        "custom_mobile_media": false,
+        "media_type_1_mobile": "image",
+        "media_type_2_mobile": "image",
+        "link": "shopify://collections/all",
+        "open_in_new_tab": false,
+        "content_direction": "column",
+        "vertical_on_mobile": true,
+        "horizontal_alignment": "space-between",
+        "vertical_alignment": "flex-end",
+        "align_baseline": false,
+        "horizontal_alignment_flex_direction_column": "flex-start",
+        "vertical_alignment_flex_direction_column": "center",
+        "gap": 20,
+        "section_width": "page-width",
+        "section_height": "full-screen",
+        "section_height_custom": 50,
+        "background_color": "rgba(0,0,0,0)",
+        "toggle_overlay": false,
+        "overlay_color": "#7b8c7826",
+        "overlay_style": "gradient",
+        "gradient_direction": "to bottom",
+        "blurred_reflection": false,
+        "reflection_opacity": 75,
+        "padding-block-start": 30,
+        "padding-block-end": 100
+      }
+    },
+    "ws_best_sellers_Bs7q2K": {
+      "type": "ws-best-sellers",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Bästsäljare",
+        "heading": "Våra mest <em>älskade</em> produkter",
+        "subheading": "<p>Favoriterna som våra kunder återkommer till – om och om igen.</p>",
+        "heading_size": 42,
+        "heading_size_mobile": 30,
+        "source": "collection",
+        "collection": "",
+        "products": [],
+        "products_to_show": 8,
+        "show_sold_out": false,
+        "cards_per_view": 4,
+        "cards_per_view_mobile": 16,
+        "image_ratio": "4 / 5",
+        "title_style": "serif",
+        "card_align": "left",
+        "show_rank": true,
+        "show_rating": true,
+        "show_badge": true,
+        "show_secondary_image": true,
+        "show_quick_add": true,
+        "view_all_label": "Se alla",
+        "view_all_link": "",
+        "background_color": "#f6f4ee",
+        "text_color": "#000000",
+        "muted_color": "#4a4a4a",
+        "rank_color": "#000000",
+        "rank_text_color": "#ffffff",
+        "line_color": "#dfdfdf",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
       }
     },
     "ws_ugc_strip_wJafFz": {
@@ -1632,37 +1755,6 @@
         "padding-block-end": 12
       }
     },
-    "ws_feature_banner_eXdLfX": {
-      "type": "ws-feature-banner",
-      "name": "WS · Feature banner",
-      "settings": {
-        "layout": "split",
-        "panel_color": "#ece8e0",
-        "image": "shopify://shop_images/5F494F74-317F-4C97-A121-06BD86051374_edb87519-7492-4415-9c5b-5af9e99ff1dd.png",
-        "image_link": "",
-        "image_ratio": "1 / 1",
-        "image_position": "right",
-        "mobile_image_first": false,
-        "text_align": "center",
-        "eyebrow": "",
-        "heading": "Handla tryggt online – naturlig balans, var du än är",
-        "heading_size": "h2",
-        "heading_italic": false,
-        "text": "<p>Upptäck vårt sortiment av örtteer, kosttillskott samt hud- och<br/>hårvård – utvecklade med omsorg och respekt för både kropp och<br/>natur.<br/>Alla produkter beställs enkelt online och levereras<br/>direkt till dig.</p>",
-        "button_label": "Utforska sortimentet",
-        "button_link": "shopify://collections/all",
-        "button_style": "primary",
-        "background_color": "#FFFFFF",
-        "text_color": "#111111",
-        "accent_color": "#000000",
-        "accent_text_color": "#ffffff",
-        "container_width": "normal",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
-      }
-    },
     "ws_testimonial_cards_qE44q7": {
       "type": "ws-testimonial-cards",
       "blocks": {
@@ -1753,36 +1845,6 @@
         "padding_bottom": 48,
         "padding_top_mobile": 28,
         "padding_bottom_mobile": 40
-      }
-    },
-    "ws_blog_cards_emCCmC": {
-      "type": "ws-blog-cards",
-      "name": "WS · Blog cards",
-      "settings": {
-        "eyebrow": "",
-        "heading": "Från Zyzven Journalen",
-        "heading_style": "serif",
-        "blog": "news",
-        "post_count": 4,
-        "image_ratio": "1 / 1",
-        "show_overlay_title": true,
-        "overlay_opacity": 25,
-        "category_source": "tag",
-        "show_date": false,
-        "mobile_layout": "carousel",
-        "placeholder_title": "Artikelns rubrik",
-        "view_all_label": "Alla artiklar",
-        "view_all_link": "",
-        "view_all_style": "secondary",
-        "background_color": "#F4F1EC",
-        "text_color": "#111111",
-        "accent_color": "#000000",
-        "accent_text_color": "#ffffff",
-        "container_width": "normal",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
       }
     },
     "product_list_6Pg7Nt": {
@@ -2199,66 +2261,6 @@
         "padding_bottom": 56,
         "padding_top_mobile": 40,
         "padding_bottom_mobile": 40
-      }
-    },
-    "ws_usp_bar_EgHWzr": {
-      "type": "ws-usp-bar",
-      "blocks": {
-        "usp_C4FbeU": {
-          "type": "usp",
-          "settings": {
-            "icon": "truck",
-            "title": "Fri frakt",
-            "text": "<p>På beställningar över 499 kr</p>"
-          }
-        },
-        "usp_8pT8XG": {
-          "type": "usp",
-          "settings": {
-            "icon": "clock",
-            "title": "Snabb leverans",
-            "text": "<p>Leverans inom 1–3 vardagar</p>"
-          }
-        },
-        "usp_NtncVJ": {
-          "type": "usp",
-          "settings": {
-            "icon": "return",
-            "title": "Enkla returer",
-            "text": "<p>30 dagars öppet köp</p>"
-          }
-        },
-        "usp_HJMQNE": {
-          "type": "usp",
-          "settings": {
-            "icon": "lock",
-            "title": "Säker betalning",
-            "text": "<p>Klarna, kort & Swish</p>"
-          }
-        }
-      },
-      "block_order": [
-        "usp_C4FbeU",
-        "usp_8pT8XG",
-        "usp_NtncVJ",
-        "usp_HJMQNE"
-      ],
-      "name": "WS · USP bar",
-      "settings": {
-        "aria_label": "Därför handlar du hos oss",
-        "layout": "stacked",
-        "mobile_layout": "grid",
-        "icon_size": 26,
-        "dividers": false,
-        "background_color": "#ECE8E0",
-        "text_color": "#111111",
-        "accent_color": "#000000",
-        "accent_text_color": "#ffffff",
-        "container_width": "normal",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "padding_top_mobile": 32,
-        "padding_bottom_mobile": 32
       }
     },
     "section_WFf7TR": {

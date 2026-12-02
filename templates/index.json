@@ -227,7 +227,7 @@
         "grayscale": true,
         "logo_height": 30,
         "logo_height_mobile": 22,
-        "background_color": "#f3f0eb",
+        "background_color": "#FFFFFF",
         "text_color": "#111111",
         "accent_color": "#000000",
         "accent_text_color": "#ffffff",
@@ -264,7 +264,7 @@
         "show_quick_add": true,
         "view_all_label": "Se alla",
         "view_all_link": "",
-        "background_color": "#F6F4EE",
+        "background_color": "#FFFFFF",
         "text_color": "#000000",
         "muted_color": "#4A4A4A",
         "rank_color": "#000000",
@@ -273,10 +273,10 @@
         "accent_color": "#000000",
         "accent_text_color": "#FFFFFF",
         "container_width": "normal",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     },
     "ws_feature_banner_eNjPEk": {
@@ -299,15 +299,15 @@
         "button_label": "Zyzven Naturals resa",
         "button_link": "",
         "button_style": "primary",
-        "background_color": "#f3f0eb",
+        "background_color": "#FFFFFF",
         "text_color": "#111111",
         "accent_color": "#000000",
         "accent_text_color": "#ffffff",
         "container_width": "normal",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     },
     "ws_collection_tabs_bpC43r": {
@@ -348,61 +348,34 @@
         "view_all_label": "Gå till [collection]",
         "view_all_style": "pill",
         "empty_text": "Inga produkter i den här kollektionen ännu.",
-        "background_color": "#f3f0eb",
+        "background_color": "#F4F1EC",
         "text_color": "#111111",
         "accent_color": "#000000",
         "accent_text_color": "#ffffff",
         "container_width": "normal",
-        "padding_top": 56,
-        "padding_bottom": 56,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     },
     "ws_collection_cards_E9LwQX": {
       "type": "ws-collection-cards",
       "blocks": {
-        "collection_PnKGK9": {
-          "type": "collection",
-          "settings": {
-            "collection": "menopause-wellness",
-            "title": "Klimakteriet",
-            "letter": "",
-            "style": "dark"
-          }
-        },
-        "collection_QgeabV": {
-          "type": "collection",
-          "settings": {
-            "collection": "face-serums",
-            "title": "Ansiktsserum",
-            "letter": "",
-            "style": "light"
-          }
-        },
         "collection_HJdpAc": {
           "type": "collection",
           "settings": {
             "collection": "aromatherapy",
-            "title": "Aromaterapi",
+            "title": "",
             "letter": "",
-            "style": "light"
+            "style": "dark"
           }
         },
-        "collection_wt93Bk": {
+        "collection_PnKGK9": {
           "type": "collection",
           "settings": {
-            "collection": "harolja",
-            "title": "Hårolja",
-            "letter": "",
-            "style": "light"
-          }
-        },
-        "collection_pqzLzD": {
-          "type": "collection",
-          "settings": {
-            "collection": "eye-care",
-            "title": "Ögonvård",
+            "collection": "menopause-wellness",
+            "title": "",
             "letter": "",
             "style": "light"
           }
@@ -411,16 +384,7 @@
           "type": "collection",
           "settings": {
             "collection": "bar-soap",
-            "title": "Tvålar",
-            "letter": "",
-            "style": "light"
-          }
-        },
-        "collection_eWJxzg": {
-          "type": "collection",
-          "settings": {
-            "collection": "nafi-collection",
-            "title": "NAFI-kollektionen",
+            "title": "",
             "letter": "",
             "style": "light"
           }
@@ -429,21 +393,57 @@
           "type": "collection",
           "settings": {
             "collection": "diabetic-care",
-            "title": "Diabetesvård",
+            "title": "",
+            "letter": "",
+            "style": "white"
+          }
+        },
+        "collection_pqzLzD": {
+          "type": "collection",
+          "settings": {
+            "collection": "eye-care",
+            "title": "",
+            "letter": "",
+            "style": "light"
+          }
+        },
+        "collection_QgeabV": {
+          "type": "collection",
+          "settings": {
+            "collection": "face-serums",
+            "title": "",
+            "letter": "",
+            "style": "light"
+          }
+        },
+        "collection_eWJxzg": {
+          "type": "collection",
+          "settings": {
+            "collection": "nafi-collection",
+            "title": "",
+            "letter": "",
+            "style": "white"
+          }
+        },
+        "collection_wt93Bk": {
+          "type": "collection",
+          "settings": {
+            "collection": "harolja",
+            "title": "",
             "letter": "",
             "style": "light"
           }
         }
       },
       "block_order": [
-        "collection_PnKGK9",
-        "collection_QgeabV",
         "collection_HJdpAc",
-        "collection_wt93Bk",
-        "collection_pqzLzD",
+        "collection_PnKGK9",
         "collection_WMcKqk",
+        "collection_maLifw",
+        "collection_pqzLzD",
+        "collection_QgeabV",
         "collection_eWJxzg",
-        "collection_maLifw"
+        "collection_wt93Bk"
       ],
       "name": "WS · Collection cards",
       "settings": {
@@ -453,34 +453,32 @@
         "heading_font": "heading",
         "heading_size": 46,
         "heading_size_mobile": 30,
-        "uppercase_titles": false,
+        "uppercase_titles": true,
         "show_count": true,
-        "show_number": false,
-        "show_badge": false,
-        "show_letter": false,
         "letter_opacity": 6,
         "columns": 4,
         "columns_mobile": "2",
         "card_height": 242,
         "card_height_mobile": 184,
         "card_radius": 6,
-        "background_color": "#f4f1ec",
+        "background_color": "#F4F1EC",
         "text_color": "#000000",
-        "muted_color": "#4a4a4a",
-        "card_color": "#f6f4ee",
-        "card_white_color": "#ffffff",
+        "muted_color": "#4A4A4A",
+        "card_color": "#F6F4EE",
+        "card_white_color": "#FFFFFF",
         "card_text_color": "#000000",
-        "card_muted_color": "#4a4a4a",
-        "border_color": "#dfdfdf",
-        "badge_color": "#ece8e0",
+        "card_muted_color": "#4A4A4A",
+        "border_color": "#DFDFDF",
+        "badge_color": "#ECE8E0",
         "dark_color": "#333333",
-        "dark_text_color": "#ffffff",
-        "badge_dark_color": "#e1cfc7",
+        "dark_text_color": "#FFFFFF",
+        "badge_dark_color": "#E1CFC7",
         "container_width": "normal",
-        "padding_top": 48,
-        "padding_bottom": 64,
-        "padding_top_mobile": 24,
-        "padding_bottom_mobile": 40
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48,
+        "show_badge": true
       }
     },
     "ws_best_sellers_Bs7q2K": {
@@ -585,7 +583,7 @@
         "hint": "Tryck på en princip för att markera den.",
         "card_min_height": 312,
         "card_radius": 10,
-        "background_color": "#f6f4ee",
+        "background_color": "#F4F1EC",
         "text_color": "#000000",
         "muted_color": "#4a4a4a",
         "card_color": "#ece8e0",
@@ -596,9 +594,9 @@
         "active_color": "#333333",
         "active_text_color": "#ffffff",
         "container_width": "normal",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "padding_top_mobile": 24,
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
     },
@@ -1647,22 +1645,22 @@
         "mobile_image_first": false,
         "text_align": "center",
         "eyebrow": "",
-        "heading": "Handla tryggt online naturlig balans, var du än är",
+        "heading": "Handla tryggt online – naturlig balans, var du än är",
         "heading_size": "h2",
         "heading_italic": false,
         "text": "<p>Upptäck vårt sortiment av örtteer, kosttillskott samt hud- och<br/>hårvård – utvecklade med omsorg och respekt för både kropp och<br/>natur.<br/>Alla produkter beställs enkelt online och levereras<br/>direkt till dig.</p>",
-        "button_label": "UTFORSKA SORTIMENTET",
-        "button_link": "shopify://collections/bar-soap",
+        "button_label": "Utforska sortimentet",
+        "button_link": "shopify://collections/all",
         "button_style": "primary",
-        "background_color": "#f3f0eb",
+        "background_color": "#FFFFFF",
         "text_color": "#111111",
         "accent_color": "#000000",
         "accent_text_color": "#ffffff",
         "container_width": "normal",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     },
     "ws_testimonial_cards_qE44q7": {
@@ -1763,7 +1761,7 @@
       "settings": {
         "eyebrow": "",
         "heading": "Från Zyzven Journalen",
-        "heading_style": "label",
+        "heading_style": "serif",
         "blog": "news",
         "post_count": 4,
         "image_ratio": "1 / 1",
@@ -1776,15 +1774,15 @@
         "view_all_label": "Alla artiklar",
         "view_all_link": "",
         "view_all_style": "secondary",
-        "background_color": "#f3f0eb",
+        "background_color": "#F4F1EC",
         "text_color": "#111111",
         "accent_color": "#000000",
         "accent_text_color": "#ffffff",
         "container_width": "normal",
-        "padding_top": 56,
-        "padding_bottom": 56,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     },
     "product_list_6Pg7Nt": {
@@ -2252,7 +2250,7 @@
         "mobile_layout": "grid",
         "icon_size": 26,
         "dividers": false,
-        "background_color": "#ece8e0",
+        "background_color": "#ECE8E0",
         "text_color": "#111111",
         "accent_color": "#000000",
         "accent_text_color": "#ffffff",
@@ -2670,27 +2668,27 @@
     }
   },
   "order": [
-    "hero_jVaWmY",
     "ws_hero_tX4H9j",
     "ws_press_logos_rkFL9Y",
+    "ws_collection_cards_E9LwQX",
     "ws_best_sellers_YNeVNM",
+    "ws_standards_kA86bL",
     "ws_feature_banner_eNjPEk",
     "ws_collection_tabs_bpC43r",
-    "ws_collection_cards_E9LwQX",
+    "ws_feature_banner_eXdLfX",
+    "ws_blog_cards_emCCmC",
+    "ws_usp_bar_EgHWzr",
+    "hero_jVaWmY",
     "ws_best_sellers_Bs7q2K",
-    "ws_standards_kA86bL",
     "ws_ugc_strip_wJafFz",
     "ws_founder_story_mBF7Bw",
     "product_list_MEVLcE",
     "ws_reviews_carousel_EBpXcb",
     "product_list_KEtwTQ",
     "product_list_fa6P9H",
-    "ws_feature_banner_eXdLfX",
     "ws_testimonial_cards_qE44q7",
-    "ws_blog_cards_emCCmC",
     "product_list_6Pg7Nt",
     "ws_collection_tiles_enzPgE",
-    "ws_usp_bar_EgHWzr",
     "section_WFf7TR"
   ]
 }

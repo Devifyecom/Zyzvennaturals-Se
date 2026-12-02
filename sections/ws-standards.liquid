@@ -38,7 +38,7 @@
 
   <section
     class="ws-section ws-std"
-    style="{% render 'ws-section-style', settings: s %} --ws-std-heading-family: {{ heading_family }}; --ws-std-heading-weight: {{ heading_weight }}; --ws-std-heading-size: {{ s.heading_size }}px; --ws-std-heading-size-m: {{ s.heading_size_mobile }}px; --ws-std-muted: {{ s.muted_color }}; --ws-std-card-bg: {{ s.card_color }}; --ws-std-card-fg: {{ s.card_text_color }}; --ws-std-card-body: {{ s.card_body_color }}; --ws-std-border: {{ s.border_color }}; --ws-std-border-hover: {{ s.border_hover_color }}; --ws-std-active-bg: {{ s.active_color }}; --ws-std-active-fg: {{ s.active_text_color }}; --ws-std-radius: {{ s.card_radius }}px; --ws-std-card-h: {{ s.card_min_height }}px; --ws-std-cols: {{ cols }};{% if s.container_width == 'normal' %} --ws-max-width: calc(1200px + 2 * var(--ws-gutter));{% endif %}"
+    style="{% render 'ws-section-style', settings: s %} --ws-std-heading-family: {{ heading_family }}; --ws-std-heading-weight: {{ heading_weight }}; --ws-std-heading-size: {{ s.heading_size }}px; --ws-std-heading-size-m: {{ s.heading_size_mobile }}px; --ws-std-muted: {{ s.muted_color }}; --ws-std-card-bg: {{ s.card_color }}; --ws-std-card-fg: {{ s.card_text_color }}; --ws-std-card-body: {{ s.card_body_color }}; --ws-std-border: {{ s.border_color }}; --ws-std-border-hover: {{ s.border_hover_color }}; --ws-std-active-bg: {{ s.active_color }}; --ws-std-active-fg: {{ s.active_text_color }}; --ws-std-radius: {{ s.card_radius }}px; --ws-std-card-h: {{ s.card_min_height }}px; --ws-std-cols: {{ cols }};{% if s.container_width == 'normal' %} --ws-max-width: calc(1320px + 2 * var(--ws-gutter));{% endif %}"
     {% if s.heading != blank %}aria-labelledby="{{ heading_id }}"{% endif %}
   >
     <div class="ws-container">

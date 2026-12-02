@@ -238,6 +238,47 @@
         "padding_bottom_mobile": 20
       }
     },
+    "ws_best_sellers_YNeVNM": {
+      "type": "ws-best-sellers",
+      "name": "WS · Best sellers",
+      "settings": {
+        "eyebrow": "Bästsäljare",
+        "heading": "Våra mest <em>älskade</em> produkter",
+        "subheading": "<p>Favoriterna som våra kunder återkommer till – om och om igen.</p>",
+        "heading_size": 42,
+        "heading_size_mobile": 30,
+        "source": "collection",
+        "collection": "",
+        "products": [],
+        "products_to_show": 8,
+        "show_sold_out": false,
+        "cards_per_view": 4,
+        "cards_per_view_mobile": 16,
+        "image_ratio": "4 / 5",
+        "title_style": "serif",
+        "card_align": "left",
+        "show_rank": true,
+        "show_rating": true,
+        "show_badge": true,
+        "show_secondary_image": true,
+        "show_quick_add": true,
+        "view_all_label": "Se alla",
+        "view_all_link": "",
+        "background_color": "#F6F4EE",
+        "text_color": "#000000",
+        "muted_color": "#4A4A4A",
+        "rank_color": "#000000",
+        "rank_text_color": "#FFFFFF",
+        "line_color": "#DFDFDF",
+        "accent_color": "#000000",
+        "accent_text_color": "#FFFFFF",
+        "container_width": "normal",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
     "ws_feature_banner_eNjPEk": {
       "type": "ws-feature-banner",
       "name": "WS · Feature banner",
@@ -439,6 +480,46 @@
         "padding_top": 48,
         "padding_bottom": 64,
         "padding_top_mobile": 24,
+        "padding_bottom_mobile": 40
+      }
+    },
+    "ws_best_sellers_Bs7q2K": {
+      "type": "ws-best-sellers",
+      "settings": {
+        "eyebrow": "Bästsäljare",
+        "heading": "Våra mest <em>älskade</em> produkter",
+        "subheading": "<p>Favoriterna som våra kunder återkommer till – om och om igen.</p>",
+        "heading_size": 42,
+        "heading_size_mobile": 30,
+        "source": "collection",
+        "collection": "",
+        "products": [],
+        "products_to_show": 8,
+        "show_sold_out": false,
+        "cards_per_view": 4,
+        "cards_per_view_mobile": 16,
+        "image_ratio": "4 / 5",
+        "title_style": "serif",
+        "card_align": "left",
+        "show_rank": true,
+        "show_rating": true,
+        "show_badge": true,
+        "show_secondary_image": true,
+        "show_quick_add": true,
+        "view_all_label": "Se alla",
+        "view_all_link": "",
+        "background_color": "#f6f4ee",
+        "text_color": "#000000",
+        "muted_color": "#4a4a4a",
+        "rank_color": "#000000",
+        "rank_text_color": "#ffffff",
+        "line_color": "#dfdfdf",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
         "padding_bottom_mobile": 40
       }
     },
@@ -2585,16 +2666,13 @@
         "padding-block-start": 40,
         "padding-block-end": 60
       }
-    },
-    "ws_best_sellers_Bs7q2K": {
-      "type": "ws-best-sellers",
-      "settings": {}
     }
   },
   "order": [
     "hero_jVaWmY",
     "ws_hero_tX4H9j",
     "ws_press_logos_rkFL9Y",
+    "ws_best_sellers_YNeVNM",
     "ws_feature_banner_eNjPEk",
     "ws_collection_tabs_bpC43r",
     "ws_collection_cards_E9LwQX",

@@ -1,0 +1,371 @@
+{%- comment -%}
+  WS · Best sellers — header (eyebrow, serif heading, intro, "view all" link, prev/next arrows)
+  above a swipeable row of ws- product cards with optional rank badges (#1, #2 …) and a thin
+  scroll-progress line. Products: a collection (sort it by "Best selling" in Shopify admin) or
+  hand-picked products. Brand fonts and colours by default.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign heading_id = 'ws-bs-h-' | append: section.id
+
+  if s.source == 'manual' and s.products != blank
+    assign items = s.products
+  elsif s.collection != blank
+    assign items = s.collection.products
+  else
+    assign items = collections.all.products
+  endif
+
+  assign view_all = s.view_all_link
+  if view_all == blank
+    if s.collection != blank
+      assign view_all = s.collection.url
+    else
+      assign view_all = routes.all_products_collection_url
+    endif
+  endif
+
+  assign count = 0
+  for product in items limit: s.products_to_show
+    if product.available or s.show_sold_out
+      assign count = count | plus: 1
+    endif
+  endfor
+  if count == 0 and request.design_mode
+    assign count = 4
+  endif
+-%}
+
+{%- if count > 0 -%}
+  {% render 'ws-assets', cart: true %}
+
+  <section
+    class="ws-section ws-bs"
+    style="{% render 'ws-section-style', settings: s %} --ws-bs-per-view: {{ s.cards_per_view }}; --ws-bs-per-view-m: {{ s.cards_per_view_mobile | divided_by: 10.0 }}; --ws-bs-heading-size: {{ s.heading_size }}px; --ws-bs-heading-size-m: {{ s.heading_size_mobile }}px; --ws-bs-muted: {{ s.muted_color }}; --ws-bs-rank-bg: {{ s.rank_color }}; --ws-bs-rank-fg: {{ s.rank_text_color }}; --ws-bs-line: {{ s.line_color }};{% if s.container_width == 'normal' %} --ws-max-width: calc(1320px + 2 * var(--ws-gutter));{% endif %}"
+    {% if s.heading != blank %}aria-labelledby="{{ heading_id }}"{% endif %}
+  >
+    <ws-best-sellers class="ws-container ws-bs__inner">
+      <div class="ws-bs__head">
+        <div class="ws-bs__titles">
+          {%- if s.eyebrow != blank -%}
+            <p class="ws-bs__eyebrow">
+              <span class="ws-bs__eyebrow-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="12" height="12" focusable="false"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.4 1.3 6.4L12 17l-5.6 3.2 1.3-6.4-4.8-4.4 6.4-.7z" fill="currentColor"/></svg>
+              </span>
+              {{ s.eyebrow | escape }}
+            </p>
+          {%- endif -%}
+          {%- if s.heading != blank -%}
+            <h2 id="{{ heading_id }}" class="ws-bs__heading">{{ s.heading }}</h2>
+          {%- endif -%}
+          {%- if s.subheading != blank -%}
+            <div class="ws-bs__sub">{{ s.subheading }}</div>
+          {%- endif -%}
+        </div>
+
+        <div class="ws-bs__actions">
+          {%- if s.view_all_label != blank -%}
+            <a href="{{ view_all }}" class="ws-bs__all">
+              {{ s.view_all_label | escape }}
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          {%- endif -%}
+          <div class="ws-bs__arrows" data-ws-arrows hidden>
+            <button type="button" class="ws-bs__arrow" data-ws-prev aria-label="{{ 'ws.a11y.previous' | t }}">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button type="button" class="ws-bs__arrow" data-ws-next aria-label="{{ 'ws.a11y.next' | t }}">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ul class="ws-bs__track" data-ws-track role="list" tabindex="0" aria-label="{{ s.heading | strip_html | default: s.eyebrow | escape }}">
+        {%- assign n = 0 -%}
+        {%- for product in items limit: s.products_to_show -%}
+          {%- unless product.available or s.show_sold_out -%}{%- continue -%}{%- endunless -%}
+          {%- assign n = n | plus: 1 -%}
+          {%- assign loading = 'lazy' -%}
+          {%- if section.index == 1 and n <= 2 -%}{%- assign loading = 'eager' -%}{%- endif -%}
+          <li class="ws-bs__item">
+            {%- if s.show_rank -%}
+              <span class="ws-bs__rank" aria-hidden="true">#{{ n }}</span>
+            {%- endif -%}
+            {% render 'ws-product-card',
+              product: product,
+              image_ratio: s.image_ratio,
+              title_style: s.title_style,
+              text_align: s.card_align,
+              show_rating: s.show_rating,
+              show_badge: s.show_badge,
+              show_quick_add: s.show_quick_add,
+              show_secondary_image: s.show_secondary_image,
+              show_recommended: false,
+              loading: loading,
+              sizes: '(min-width: 990px) 24vw, (min-width: 750px) 40vw, 62vw'
+            %}
+          </li>
+        {%- else -%}
+          {%- if request.design_mode -%}
+            {%- for i in (1..4) -%}
+              <li class="ws-bs__item">
+                {%- if s.show_rank -%}<span class="ws-bs__rank" aria-hidden="true">#{{ i }}</span>{%- endif -%}
+                {% render 'ws-product-card', placeholder_index: i, image_ratio: s.image_ratio, title_style: s.title_style, text_align: s.card_align %}
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      <div class="ws-bs__progress" data-ws-progress aria-hidden="true" hidden>
+        <span class="ws-bs__progress-bar" data-ws-progress-bar></span>
+      </div>
+    </ws-best-sellers>
+  </section>
+  <script src="{{ 'ws-best-sellers.js' | asset_url }}" type="module" defer></script>
+{%- endif -%}
+
+{% stylesheet %}
+  .ws-bs__inner { display: block; }
+
+  .ws-bs__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+    margin-bottom: 24px;
+  }
+
+  .ws-bs__titles { max-width: 46rem; }
+
+  .ws-bs__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    color: var(--ws-fg);
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .ws-bs__eyebrow-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--ws-bs-rank-bg);
+    color: var(--ws-bs-rank-fg);
+  }
+
+  .ws-bs__heading {
+    margin: 0;
+    color: var(--ws-fg);
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight, 400);
+    font-size: var(--ws-bs-heading-size-m, 30px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .ws-bs__heading em { font-style: italic; }
+
+  .ws-bs__sub {
+    margin-top: 12px;
+    color: var(--ws-bs-muted);
+    font-family: var(--font-body--family);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .ws-bs__sub p { margin: 0; }
+
+  .ws-bs__actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .ws-bs__all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding-block: 6px;
+    border-bottom: 1px solid currentColor;
+    color: var(--ws-fg);
+    font-family: var(--font-body--family);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .ws-bs__all svg { transition: transform 0.25s ease; }
+  .ws-bs__all:hover svg { transform: translateX(3px); }
+
+  .ws-bs__arrows { display: none; gap: 8px; }
+
+  .ws-bs__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid var(--ws-fg);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ws-fg);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .ws-bs__arrow:hover:not(:disabled) { background-color: var(--ws-fg); color: var(--ws-bg); }
+  .ws-bs__arrow:disabled { opacity: 0.3; cursor: default; }
+  .ws-bs__arrow:focus-visible, .ws-bs__all:focus-visible { outline: 2px solid var(--ws-fg); outline-offset: 3px; }
+
+  .ws-bs__track {
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(-1 * var(--ws-gutter));
+    padding: 0 var(--ws-gutter) 4px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--ws-gutter);
+    scrollbar-width: none;
+  }
+
+  .ws-bs__track::-webkit-scrollbar { display: none; }
+  .ws-bs__track:focus-visible { outline: 2px solid var(--ws-fg); outline-offset: 4px; }
+
+  .ws-bs__item {
+    position: relative;
+    flex: 0 0 calc((100% - 12px) / var(--ws-bs-per-view-m, 1.6));
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .ws-bs__item > .ws-card { height: 100%; }
+
+  .ws-bs__rank {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background-color: var(--ws-bs-rank-bg);
+    color: var(--ws-bs-rank-fg);
+    font-family: var(--font-body--family);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+
+  .ws-bs__progress {
+    position: relative;
+    height: 2px;
+    margin-top: 24px;
+    overflow: hidden;
+    background-color: var(--ws-bs-line);
+  }
+
+  .ws-bs__progress[hidden] { display: none; }
+
+  .ws-bs__progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 25%;
+    background-color: var(--ws-fg);
+    transition: transform 0.15s linear;
+  }
+
+  @media screen and (min-width: 750px) {
+    .ws-bs__heading { font-size: calc((var(--ws-bs-heading-size-m, 30px) + var(--ws-bs-heading-size, 42px)) / 2); }
+    .ws-bs__item { flex-basis: calc((100% - 32px) / 2.5); }
+    .ws-bs__track { gap: 16px; }
+  }
+
+  @media screen and (min-width: 990px) {
+    .ws-bs__head { margin-bottom: 36px; }
+    .ws-bs__heading { font-size: var(--ws-bs-heading-size, 42px); }
+    .ws-bs__sub { font-size: 16px; }
+    .ws-bs__arrows:not([hidden]) { display: inline-flex; }
+    .ws-bs__track { gap: 20px; margin: 0; padding: 0 0 4px; scroll-padding-inline: 0; }
+    .ws-bs__item { flex-basis: calc((100% - 20px * (var(--ws-bs-per-view, 4) - 1)) / var(--ws-bs-per-view, 4)); }
+    .ws-bs__progress { margin-top: 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ws-bs__progress-bar, .ws-bs__all svg { transition: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WS · Best sellers",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Bästsäljare" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Våra mest <em>älskade</em> produkter" },
+    { "type": "richtext", "id": "subheading", "label": "Intro text", "default": "<p>Favoriterna som våra kunder återkommer till – om och om igen.</p>" },
+    { "type": "range", "id": "heading_size", "label": "Desktop heading size", "min": 24, "max": 72, "step": 1, "unit": "px", "default": 42 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Mobile heading size", "min": 20, "max": 48, "step": 1, "unit": "px", "default": 30 },
+    { "type": "header", "content": "Products" },
+    { "type": "select", "id": "source", "label": "Product source", "default": "collection", "options": [{ "value": "collection", "label": "Collection" }, { "value": "manual", "label": "Hand-picked products" }] },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Tip: sort this collection by \"Best selling\" in Shopify admin so your top sellers come first. Empty = all products." },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 16, "info": "Used when source is Hand-picked products. Shown in this order." },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 3, "max": 16, "step": 1, "default": 8 },
+    { "type": "checkbox", "id": "show_sold_out", "label": "Include sold-out products", "default": false },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "cards_per_view", "label": "Cards visible (desktop)", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "cards_per_view_mobile", "label": "Cards visible (mobile)", "min": 10, "max": 25, "step": 1, "default": 16, "info": "16 = 1.6 cards, so the next one peeks in." },
+    { "type": "select", "id": "image_ratio", "label": "Image ratio", "default": "4 / 5", "options": [{ "value": "4 / 5", "label": "Portrait (4:5)" }, { "value": "3 / 4", "label": "Tall (3:4)" }, { "value": "1 / 1", "label": "Square" }] },
+    { "type": "select", "id": "title_style", "label": "Product title style", "default": "serif", "options": [{ "value": "uppercase", "label": "Small uppercase" }, { "value": "serif", "label": "Serif" }] },
+    { "type": "select", "id": "card_align", "label": "Card text alignment", "default": "left", "options": [{ "value": "center", "label": "Centre" }, { "value": "left", "label": "Left" }] },
+    { "type": "checkbox", "id": "show_rank", "label": "Show rank badges (#1, #2 …)", "default": true },
+    { "type": "checkbox", "id": "show_rating", "label": "Show star rating", "default": true },
+    { "type": "checkbox", "id": "show_badge", "label": "Show product badges", "default": true },
+    { "type": "checkbox", "id": "show_secondary_image", "label": "Show second image on hover", "default": true },
+    { "type": "checkbox", "id": "show_quick_add", "label": "Show quick add", "default": true },
+    { "type": "header", "content": "View all link" },
+    { "type": "text", "id": "view_all_label", "label": "Label", "default": "Se alla" },
+    { "type": "url", "id": "view_all_link", "label": "Link", "info": "Defaults to the selected collection." },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#F6F4EE" },
+    { "type": "color", "id": "text_color", "label": "Heading, links and arrows", "default": "#000000" },
+    { "type": "color", "id": "muted_color", "label": "Intro text", "default": "#4A4A4A" },
+    { "type": "color", "id": "rank_color", "label": "Rank badge", "default": "#000000" },
+    { "type": "color", "id": "rank_text_color", "label": "Rank badge text", "default": "#FFFFFF" },
+    { "type": "color", "id": "line_color", "label": "Scroll line", "default": "#DFDFDF" },
+    { "type": "color", "id": "accent_color", "label": "Button background", "default": "#000000" },
+    { "type": "color", "id": "accent_text_color", "label": "Button text", "default": "#FFFFFF" },
+    { "type": "select", "id": "container_width", "label": "Content width", "default": "normal", "options": [{ "value": "narrow", "label": "Narrow" }, { "value": "normal", "label": "Normal" }, { "value": "full", "label": "Full width" }] },
+    { "type": "header", "content": "Spacing – desktop" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "header", "content": "Spacing – mobile" },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "presets": [{ "name": "WS · Best sellers" }]
+}
+{% endschema %}

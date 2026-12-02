@@ -2585,6 +2585,10 @@
         "padding-block-start": 40,
         "padding-block-end": 60
       }
+    },
+    "ws_best_sellers_Bs7q2K": {
+      "type": "ws-best-sellers",
+      "settings": {}
     }
   },
   "order": [
@@ -2594,6 +2598,7 @@
     "ws_feature_banner_eNjPEk",
     "ws_collection_tabs_bpC43r",
     "ws_collection_cards_E9LwQX",
+    "ws_best_sellers_Bs7q2K",
     "ws_standards_kA86bL",
     "ws_ugc_strip_wJafFz",
     "ws_founder_story_mBF7Bw",

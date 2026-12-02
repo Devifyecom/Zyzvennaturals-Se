@@ -238,6 +238,37 @@
         "padding_bottom_mobile": 20
       }
     },
+    "ws_feature_banner_eNjPEk": {
+      "type": "ws-feature-banner",
+      "name": "WS · Feature banner",
+      "settings": {
+        "layout": "edge",
+        "panel_color": "#ece8e0",
+        "image": "shopify://shop_images/WhatsApp_Image_2026-07-22_at_1.31.58_PM.webp",
+        "image_link": "",
+        "image_ratio": "1 / 1",
+        "image_position": "right",
+        "mobile_image_first": false,
+        "text_align": "center",
+        "eyebrow": "",
+        "heading": "Grundarens berättelse",
+        "heading_size": "h2",
+        "heading_italic": false,
+        "text": "<p>Med rötter i arvet. Uppbyggt genom erfarenhet. Redo att skala upp.<br/><br/>En jamaicansk maroon från St. Thomas på Jamaica – författare, mamma och en person som fick ett djupt intresse för botaniskt välbefinnande, eftersom jag till en början behövde hitta svar för min egen skull. Min man, Lawrence Anderson, har varit en del av denna resa ända från början – från den tid då vi själva tillverkade och packade produkterna, till det internationella företag vi bygger idag.</p>",
+        "button_label": "Zyzven Naturals resa",
+        "button_link": "",
+        "button_style": "primary",
+        "background_color": "#f3f0eb",
+        "text_color": "#111111",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
     "ws_collection_tabs_bpC43r": {
       "type": "ws-collection-tabs",
       "blocks": {
@@ -2560,6 +2591,7 @@
     "hero_jVaWmY",
     "ws_hero_tX4H9j",
     "ws_press_logos_rkFL9Y",
+    "ws_feature_banner_eNjPEk",
     "ws_collection_tabs_bpC43r",
     "ws_collection_cards_E9LwQX",
     "ws_standards_kA86bL",

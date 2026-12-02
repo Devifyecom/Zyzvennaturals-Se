@@ -158,6 +158,7 @@
         "logo_hRMf46": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/voguelogopng.avif",
             "name": "Vogue",
             "link": "",
             "new_tab": true
@@ -166,6 +167,7 @@
         "logo_kUpcXA": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/ELLE_Magazine_Logo.svg_ac55d273-c21d-420f-aae4-8e1e4a60ced6.jxl",
             "name": "Elle",
             "link": "",
             "new_tab": true
@@ -174,6 +176,7 @@
         "logo_bVY9Cr": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/logo-expressen.avif",
             "name": "Expressen",
             "link": "",
             "new_tab": true
@@ -182,6 +185,7 @@
         "logo_GJ6ta8": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/femina_logo_d0952689-eb8e-4c16-9bb1-89f423b3b6f2.avif",
             "name": "Femina",
             "link": "",
             "new_tab": true
@@ -190,6 +194,7 @@
         "logo_UnY7TA": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/HA_LOGO_19e77410-e991-40e8-9e50-ca79bb3717d7.avif",
             "name": "Hälsa",
             "link": "",
             "new_tab": true
@@ -198,6 +203,7 @@
         "logo_Y6R8Ym": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/aftonbladet-logo-black-and-white-1_5c6d7752-2efe-46b4-8692-8f41324b5cab.avif",
             "name": "Amelia",
             "link": "",
             "new_tab": true

@@ -485,6 +485,7 @@
     },
     "ws_best_sellers_Bs7q2K": {
       "type": "ws-best-sellers",
+      "disabled": true,
       "settings": {
         "eyebrow": "Bästsäljare",
         "heading": "Våra mest <em>älskade</em> produkter",

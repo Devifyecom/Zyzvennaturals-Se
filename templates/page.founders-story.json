@@ -1,0 +1,322 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ws-hero",
+      "settings": {
+        "height": "medium",
+        "height_mobile": "medium",
+        "overlay_opacity": 0,
+        "text_position": "center",
+        "text_position_mobile": "center",
+        "eyebrow": "Vår berättelse",
+        "heading": "Rotad i arv. Byggd genom erfarenhet.",
+        "heading_size": "medium",
+        "heading_is_h1": true,
+        "text": "<p>Zyzven Naturals föddes inte ur en perfekt affärsplan – utan ur familj, arv, egna hälsoutmaningar och samtal med kunder.</p>",
+        "button_1_label": "Läs kapitlen",
+        "button_1_link": "#shopify-section-timeline",
+        "button_1_style": "primary",
+        "button_2_label": "",
+        "background_color": "#ECE8E0",
+        "text_color": "#000000",
+        "accent_color": "#000000",
+        "accent_text_color": "#FFFFFF",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0,
+        "heading_italic": false
+      }
+    },
+    "founder": {
+      "type": "ws-feature-banner",
+      "settings": {
+        "layout": "split",
+        "image": "shopify://shop_images/WhatsApp_Image_2026-07-22_at_1.31.58_PM.webp",
+        "image_ratio": "4 / 5",
+        "image_position": "right",
+        "text_align": "left",
+        "eyebrow": "Där allt började",
+        "heading": "Grundare & formulerare",
+        "heading_size": "h2",
+        "text": "<p>Jag heter Shawnafi Dynesen – jamaicansk maroon från St. Thomas, författare och mamma. Mitt intresse för botaniskt välbefinnande började när jag själv behövde hitta svar.</p><p>Min man, Lawrence Anderson, har varit med ända från början – från tiden då vi tillverkade och packade allt för hand, till det internationella företag vi bygger idag.</p>",
+        "button_label": "",
+        "background_color": "#FFFFFF",
+        "text_color": "#000000",
+        "accent_color": "#000000",
+        "accent_text_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "stats": {
+      "type": "ws-stats",
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": "5",
+            "label": "Länder vi levererar från"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": "Pro",
+            "label": "Kontraktstillverkning"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": "0",
+            "label": "Betalda annonser för att bygga vår kundbas"
+          }
+        },
+        "s4": {
+          "type": "stat",
+          "settings": {
+            "value": "1",
+            "label": "Produkt som fortfarande görs för hand"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "settings": {}
+    },
+    "quote": {
+      "type": "ws-quote",
+      "settings": {
+        "quote": "<p>De gjorde mig inte till läkare. De gjorde mig till <em>student</em>.</p>",
+        "name": "Shawnafi Dynesen",
+        "role": "Grundare & formulerare"
+      }
+    },
+    "timeline": {
+      "type": "ws-timeline",
+      "blocks": {
+        "chapter_01": {
+          "type": "chapter",
+          "settings": {
+            "label": "St. Thomas, Jamaica",
+            "title": "Rötter i St. Thomas",
+            "text": "<p>Jag växte upp på landsbygden i Jamaica, utan rinnande vatten och el. Huskurerna kom från min mormors trädgård – örter, rötter och kunskap som gått i arv i generationer.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_02": {
+          "type": "chapter",
+          "settings": {
+            "label": "",
+            "title": "Innan varumärket försökte jag förstå mig själv",
+            "text": "<p>Mina egna hälsoutmaningar fick mig att börja läsa, fråga och testa. Det var där nyfikenheten på växternas kraft blev på riktigt.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_03": {
+          "type": "chapter",
+          "settings": {
+            "label": "Sverige, 2016",
+            "title": "Butiken där det började",
+            "text": "<p>2016 öppnade vi vår första lilla butik i Sverige. Kundernas frågor och berättelser blev starten på allt vi gör idag.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_04": {
+          "type": "chapter",
+          "settings": {
+            "label": "",
+            "title": "Ett myggbett & vår första produkt",
+            "text": "<p>Vår första produkt var en tvål mot mygg – gjord för hand och inslagen i plastfolie. Enkel, men den fungerade, och kunderna kom tillbaka.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_05": {
+          "type": "chapter",
+          "settings": {
+            "label": "Jamaica, 2017–2018",
+            "title": "Ett litet kök i Jamaica & vårt första genombrott",
+            "text": "<p>I ett litet kök i Jamaica tog vi fram våra första hårprodukter. Ryktet spred sig – och det gjorde flaskorna också.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_06": {
+          "type": "chapter",
+          "settings": {
+            "label": "",
+            "title": "Från skönhet till välbefinnande",
+            "text": "<p>Med Alki Detox tog vi steget från skönhetsprodukter till välbefinnande – och började formulera för hela kroppen.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_07": {
+          "type": "chapter",
+          "settings": {
+            "label": "",
+            "title": "Facebook Live blev vårt klassrum",
+            "text": "<p>Genom regelbundna livesändningar delade vi kunskap och svarade på frågor. Ur dem växte också boken WombWise fram.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_08": {
+          "type": "chapter",
+          "settings": {
+            "label": "",
+            "title": "Från örtteer till avancerade kosttillskott",
+            "text": "<p>Teblandningarna från vårt kök utvecklades steg för steg till genomarbetade kosttillskott.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_09": {
+          "type": "chapter",
+          "settings": {
+            "label": "",
+            "title": "Från våra händer till professionell tillverkning",
+            "text": "<p>Vi började med plastfolie och ett köksbord. Idag tillverkas våra produkter av professionella kontraktstillverkare – med samma omtanke.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_10": {
+          "type": "chapter",
+          "settings": {
+            "label": "",
+            "title": "Vi har byggt varumärket mer än en gång",
+            "text": "<p>Motgångar har tvingat oss att börja om. Varje gång har vi byggt starkare – med kunderna vid vår sida.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_11": {
+          "type": "chapter",
+          "settings": {
+            "label": "",
+            "title": "Ett varumärke som skapar möjligheter",
+            "text": "<p>Vi vill att Zyzven Naturals ska öppna dörrar för andra, särskilt kvinnor som driver eget företag.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_12": {
+          "type": "chapter",
+          "settings": {
+            "label": "",
+            "title": "Internationella från dag ett",
+            "text": "<p>Idag levererar vi från lager i USA, Storbritannien, Kanada, Sverige, Jamaica och EU.</p>",
+            "highlight": false
+          }
+        },
+        "chapter_13": {
+          "type": "chapter",
+          "settings": {
+            "label": "Nu",
+            "title": "Nu är vi redo att växa",
+            "text": "<p>Rotad i arv. Förfinad av kunskap. Formulerad med syfte. Byggd för framtiden.</p>",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "chapter_01",
+        "chapter_02",
+        "chapter_03",
+        "chapter_04",
+        "chapter_05",
+        "chapter_06",
+        "chapter_07",
+        "chapter_08",
+        "chapter_09",
+        "chapter_10",
+        "chapter_11",
+        "chapter_12",
+        "chapter_13"
+      ],
+      "settings": {
+        "eyebrow": "Kapitlen",
+        "heading": "Resan, ett <em>kapitel</em> i taget",
+        "text": "<p>Från en trädgård i St. Thomas till lager på flera kontinenter – här är stegen som format Zyzven Naturals.</p>"
+      }
+    },
+    "values": {
+      "type": "ws-standards",
+      "blocks": {
+        "v1": {
+          "type": "card",
+          "settings": {
+            "badge": "A",
+            "title": "Rotad i arv",
+            "text": "<p>Kunskap om örter och växter som gått i arv i generationer.</p>"
+          }
+        },
+        "v2": {
+          "type": "card",
+          "settings": {
+            "badge": "K",
+            "title": "Förfinad av kunskap",
+            "text": "<p>År av läsande, frågor och samtal med kunder har format varje formula.</p>"
+          }
+        },
+        "v3": {
+          "type": "card",
+          "settings": {
+            "badge": "S",
+            "title": "Formulerad med syfte",
+            "text": "<p>Varje produkt har ett tydligt syfte i din vardag.</p>"
+          }
+        },
+        "v4": {
+          "type": "card",
+          "settings": {
+            "badge": "F",
+            "title": "Byggd för framtiden",
+            "text": "<p>Ett varumärke som ska hålla – för kunder, familj och nästa generation.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "settings": {
+        "eyebrow": "Vår filosofi",
+        "heading": "Från Jamaicas berg till din vardag.",
+        "intro": "<p>Vårt uppdrag är att hjälpa kvinnor och familjer att ta hand om sin hälsa på ett naturligt sätt.</p>",
+        "card_label": "ZN / Filosofi",
+        "background_color": "#F4F1EC",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    },
+    "products": {
+      "type": "ws-best-sellers",
+      "settings": {
+        "eyebrow": "Upptäck",
+        "heading": "Produkterna som växte ur <em>berättelsen</em>",
+        "subheading": "<p>Från köksbordet till dagens sortiment.</p>",
+        "view_all_label": "Se alla produkter",
+        "background_color": "#FFFFFF",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "founder",
+    "stats",
+    "quote",
+    "timeline",
+    "values",
+    "products"
+  ]
+}

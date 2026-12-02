@@ -1,0 +1,140 @@
+{%- comment -%}
+  WS · Key numbers — a band of large numbers with short labels (e.g. "5 / Länder vi levererar från").
+  2 columns on mobile, up to 4 on desktop, thin dividers. Dark brand band by default.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign count = 0
+  for block in section.blocks
+    if block.settings.value != blank
+      assign count = count | plus: 1
+    endif
+  endfor
+  assign cols = count | at_most: 4 | at_least: 1
+-%}
+
+{%- if count > 0 -%}
+  {% render 'ws-assets' %}
+
+  <section
+    class="ws-section ws-stats"
+    style="{% render 'ws-section-style', settings: s %} --ws-stats-cols: {{ cols }}; --ws-stats-muted: {{ s.muted_color }}; --ws-stats-line: {{ s.line_color }};{% if s.container_width == 'normal' %} --ws-max-width: calc(1320px + 2 * var(--ws-gutter));{% endif %}"
+    {% if s.heading != blank %}aria-label="{{ s.heading | strip_html | escape }}"{% endif %}
+  >
+    <div class="ws-container">
+      {%- if s.heading != blank -%}<h2 class="ws-stats__heading">{{ s.heading }}</h2>{%- endif -%}
+      <dl class="ws-stats__list">
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- if b.value == blank -%}{%- continue -%}{%- endif -%}
+          <div class="ws-stats__item" {{ block.shopify_attributes }}>
+            <dt class="ws-stats__label">{{ b.label | escape }}</dt>
+            <dd class="ws-stats__value">{{ b.value | escape }}</dd>
+            {%- if b.note != blank -%}<dd class="ws-stats__note">{{ b.note | escape }}</dd>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </dl>
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .ws-stats__heading {
+    margin: 0 0 28px;
+    color: var(--ws-stats-muted);
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .ws-stats__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+  }
+
+  .ws-stats__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px 12px;
+    text-align: center;
+  }
+
+  .ws-stats__item:nth-child(odd) { border-right: 1px solid var(--ws-stats-line); }
+  .ws-stats__item:nth-child(n + 3) { border-top: 1px solid var(--ws-stats-line); }
+
+  .ws-stats__value {
+    order: -1;
+    margin: 0;
+    color: var(--ws-fg);
+    font-family: var(--font-body--family);
+    font-weight: 300;
+    font-size: 42px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums;
+  }
+
+  .ws-stats__label {
+    margin-top: 10px;
+    color: var(--ws-fg);
+    font-family: var(--font-body--family);
+    font-size: 13px;
+    line-height: 1.35;
+    letter-spacing: 0.06em;
+  }
+
+  .ws-stats__note {
+    margin: 4px 0 0;
+    color: var(--ws-stats-muted);
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  @media screen and (min-width: 750px) {
+    .ws-stats__list { grid-template-columns: repeat(var(--ws-stats-cols, 4), minmax(0, 1fr)); }
+    .ws-stats__item { padding: 8px 24px; border-top: 0 !important; border-right: 0 !important; }
+    .ws-stats__item + .ws-stats__item { border-left: 1px solid var(--ws-stats-line); }
+    .ws-stats__value { font-size: 56px; }
+    .ws-stats__label { margin-top: 14px; font-size: 14px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WS · Key numbers",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Small heading" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#333333" },
+    { "type": "color", "id": "text_color", "label": "Numbers and labels", "default": "#FFFFFF" },
+    { "type": "color", "id": "muted_color", "label": "Notes and heading", "default": "#DFDFDF" },
+    { "type": "color", "id": "line_color", "label": "Dividers", "default": "#4A4A4A" },
+    { "type": "select", "id": "container_width", "label": "Content width", "default": "normal", "options": [{ "value": "narrow", "label": "Narrow" }, { "value": "normal", "label": "Normal" }, { "value": "full", "label": "Full width" }] },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 32 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 32 }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Number",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "value", "label": "Number", "default": "5", "info": "Short: \"5\", \"100%\", \"2016\"." },
+        { "type": "text", "id": "label", "label": "Label", "default": "Label" },
+        { "type": "text", "id": "note", "label": "Small note" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "WS · Key numbers", "blocks": [{ "type": "stat" }, { "type": "stat" }, { "type": "stat" }, { "type": "stat" }] }
+  ]
+}
+{% endschema %}

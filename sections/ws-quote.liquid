@@ -1,0 +1,105 @@
+{%- comment -%}
+  WS · Quote — one large centred serif quote with an attribution (name + role) and optional
+  round portrait. For founder or brand quotes.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if s.quote != blank -%}
+  {% render 'ws-assets' %}
+
+  <section
+    class="ws-section ws-quote"
+    style="{% render 'ws-section-style', settings: s %} --ws-quote-muted: {{ s.muted_color }}; --ws-quote-mark: {{ s.mark_color }}; --ws-quote-size: {{ s.quote_size }}px;"
+  >
+    <div class="ws-container">
+      <figure class="ws-quote__figure">
+        <span class="ws-quote__mark" aria-hidden="true">“</span>
+        <blockquote class="ws-quote__text">{{ s.quote }}</blockquote>
+        {%- if s.name != blank or s.role != blank -%}
+          <figcaption class="ws-quote__by">
+            {%- if s.portrait != blank -%}
+              {{ s.portrait | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', class: 'ws-quote__portrait' }}
+            {%- endif -%}
+            <span>
+              {%- if s.name != blank -%}<span class="ws-quote__name">{{ s.name | escape }}</span>{%- endif -%}
+              {%- if s.role != blank -%}<span class="ws-quote__role">{{ s.role | escape }}</span>{%- endif -%}
+            </span>
+          </figcaption>
+        {%- endif -%}
+      </figure>
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .ws-quote__figure {
+    max-width: 52rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .ws-quote__mark {
+    display: block;
+    height: 0.5em;
+    color: var(--ws-quote-mark);
+    font-family: var(--font-heading--family);
+    font-size: 96px;
+    line-height: 1;
+  }
+
+  .ws-quote__text {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: var(--ws-fg);
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight, 400);
+    font-size: calc(var(--ws-quote-size, 40px) * 0.68);
+    font-style: normal;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .ws-quote__text p { margin: 0; }
+  .ws-quote__text em { font-style: italic; }
+
+  .ws-quote__by {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+    text-align: left;
+    font-family: var(--font-body--family);
+  }
+
+  .ws-quote__portrait { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; }
+  .ws-quote__name { display: block; color: var(--ws-fg); font-size: 15px; font-weight: 600; letter-spacing: 0.02em; }
+  .ws-quote__role { display: block; margin-top: 2px; color: var(--ws-quote-muted); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  @media screen and (min-width: 990px) {
+    .ws-quote__mark { font-size: 128px; }
+    .ws-quote__text { font-size: var(--ws-quote-size, 40px); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WS · Quote",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "richtext", "id": "quote", "label": "Quote", "default": "<p>Ett citat som sammanfattar er historia.</p>" },
+    { "type": "text", "id": "name", "label": "Name" },
+    { "type": "text", "id": "role", "label": "Role" },
+    { "type": "image_picker", "id": "portrait", "label": "Portrait (optional)" },
+    { "type": "range", "id": "quote_size", "label": "Desktop quote size", "min": 24, "max": 64, "step": 1, "unit": "px", "default": 40 },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#F4F1EC" },
+    { "type": "color", "id": "text_color", "label": "Quote and name", "default": "#000000" },
+    { "type": "color", "id": "muted_color", "label": "Role", "default": "#4A4A4A" },
+    { "type": "color", "id": "mark_color", "label": "Quote mark", "default": "#B98E7F" },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 88 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [{ "name": "WS · Quote" }]
+}
+{% endschema %}

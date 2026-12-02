@@ -1,0 +1,247 @@
+{%- comment -%}
+  WS · Story timeline — numbered chapters on a vertical line. Desktop: intro (eyebrow, heading,
+  text) in a sticky left column, chapters on the right. Mobile: one column. Each chapter: small
+  label (e.g. "Jamaica, 2017"), title, text and an optional image with caption.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign heading_id = 'ws-tl-h-' | append: section.id
+  assign has_chapters = false
+  for block in section.blocks
+    if block.settings.title != blank or block.settings.text != blank
+      assign has_chapters = true
+      break
+    endif
+  endfor
+-%}
+
+{%- if has_chapters or request.design_mode -%}
+  {% render 'ws-assets' %}
+
+  <section
+    class="ws-section ws-tl"
+    style="{% render 'ws-section-style', settings: s %} --ws-tl-muted: {{ s.muted_color }}; --ws-tl-line: {{ s.line_color }}; --ws-tl-dot: {{ s.dot_color }}; --ws-tl-heading-size: {{ s.heading_size }}px;{% if s.container_width == 'normal' %} --ws-max-width: calc(1320px + 2 * var(--ws-gutter));{% endif %}"
+    {% if s.heading != blank %}aria-labelledby="{{ heading_id }}"{% endif %}
+  >
+    <div class="ws-container ws-tl__grid">
+      <div class="ws-tl__intro">
+        <div class="ws-tl__intro-inner">
+          {%- if s.eyebrow != blank -%}<p class="ws-tl__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+          {%- if s.heading != blank -%}<h2 id="{{ heading_id }}" class="ws-tl__heading">{{ s.heading }}</h2>{%- endif -%}
+          {%- if s.text != blank -%}<div class="ws-tl__lead">{{ s.text }}</div>{%- endif -%}
+        </div>
+      </div>
+
+      <ol class="ws-tl__list" role="list">
+        {%- assign n = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign b = block.settings -%}
+          {%- if b.title == blank and b.text == blank -%}{%- continue -%}{%- endif -%}
+          {%- assign n = n | plus: 1 -%}
+          {%- if b.number != blank -%}
+            {%- assign num = b.number -%}
+          {%- elsif n < 10 -%}
+            {%- assign num = '0' | append: n -%}
+          {%- else -%}
+            {%- assign num = n | append: '' -%}
+          {%- endif -%}
+          <li class="ws-tl__item{% if b.highlight %} ws-tl__item--highlight{% endif %}" {{ block.shopify_attributes }}>
+            <span class="ws-tl__dot" aria-hidden="true"></span>
+            <p class="ws-tl__meta">
+              <span class="ws-tl__num">{{ s.chapter_label | escape }} {{ num | escape }}</span>
+              {%- if b.label != blank -%}<span class="ws-tl__label">{{ b.label | escape }}</span>{%- endif -%}
+            </p>
+            {%- if b.title != blank -%}<h3 class="ws-tl__title">{{ b.title | escape }}</h3>{%- endif -%}
+            {%- if b.text != blank -%}<div class="ws-tl__text">{{ b.text }}</div>{%- endif -%}
+            {%- if b.image != blank -%}
+              <figure class="ws-tl__figure">
+                {%- assign alt = b.image.alt | default: b.title | escape -%}
+                {{ b.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 990px) 520px, 90vw', alt: alt, class: 'ws-tl__img' }}
+                {%- if b.caption != blank -%}<figcaption class="ws-tl__caption">{{ b.caption | escape }}</figcaption>{%- endif -%}
+              </figure>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .ws-tl .ws-tl__grid { display: grid; gap: 32px; }
+
+  .ws-tl__eyebrow {
+    margin: 0 0 12px;
+    color: var(--ws-tl-muted);
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .ws-tl__heading {
+    margin: 0;
+    color: var(--ws-fg);
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight, 400);
+    font-size: calc(var(--ws-tl-heading-size, 44px) * 0.72);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .ws-tl__heading em { font-style: italic; }
+
+  .ws-tl__lead {
+    margin-top: 16px;
+    color: var(--ws-tl-muted);
+    font-family: var(--font-body--family);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .ws-tl__lead p { margin: 0; }
+  .ws-tl__lead p + p { margin-top: 0.8em; }
+
+  .ws-tl__list {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 28px;
+    list-style: none;
+  }
+
+  /* the vertical line */
+  .ws-tl__list::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 5px;
+    width: 1px;
+    background-color: var(--ws-tl-line);
+  }
+
+  .ws-tl__item { position: relative; padding-bottom: 44px; }
+  .ws-tl__item:last-child { padding-bottom: 0; }
+
+  .ws-tl__dot {
+    position: absolute;
+    top: 4px;
+    left: -28px;
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--ws-tl-dot);
+    border-radius: 50%;
+    background-color: var(--ws-bg);
+  }
+
+  .ws-tl__item--highlight .ws-tl__dot { background-color: var(--ws-tl-dot); box-shadow: 0 0 0 4px var(--ws-bg), 0 0 0 5px var(--ws-tl-dot); }
+
+  .ws-tl__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 14px;
+    margin: 0 0 10px;
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .ws-tl__num { color: var(--ws-fg); }
+  .ws-tl__label { color: var(--ws-tl-muted); }
+
+  .ws-tl__title {
+    margin: 0;
+    color: var(--ws-fg);
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight, 400);
+    font-size: 23px;
+    line-height: 1.2;
+  }
+
+  .ws-tl__text {
+    max-width: 62ch;
+    margin-top: 10px;
+    color: var(--ws-tl-muted);
+    font-family: var(--font-body--family);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .ws-tl__text p { margin: 0; }
+  .ws-tl__text p + p { margin-top: 0.75em; }
+
+  .ws-tl__figure { max-width: 520px; margin: 20px 0 0; }
+  .ws-tl__img { display: block; width: 100%; height: auto; border-radius: 4px; }
+
+  .ws-tl__caption {
+    margin-top: 8px;
+    color: var(--ws-tl-muted);
+    font-family: var(--font-body--family);
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  @media screen and (min-width: 990px) {
+    .ws-tl .ws-tl__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 80px; }
+    .ws-tl__intro-inner { position: sticky; top: 120px; }
+    .ws-tl__heading { font-size: var(--ws-tl-heading-size, 44px); }
+    .ws-tl__lead { font-size: 17px; }
+    .ws-tl__list { padding-left: 44px; }
+    .ws-tl__dot { left: -44px; }
+    .ws-tl__item { padding-bottom: 64px; }
+    .ws-tl__title { font-size: 28px; }
+    .ws-tl__text { font-size: 16px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WS · Story timeline",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Kapitlen" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Resan, ett kapitel i taget" },
+    { "type": "richtext", "id": "text", "label": "Intro text" },
+    { "type": "text", "id": "chapter_label", "label": "Chapter word", "default": "Kapitel", "info": "Shown before each number, e.g. \"Kapitel 01\"." },
+    { "type": "range", "id": "heading_size", "label": "Desktop heading size", "min": 24, "max": 72, "step": 1, "unit": "px", "default": 44 },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#FFFFFF" },
+    { "type": "color", "id": "text_color", "label": "Headings", "default": "#000000" },
+    { "type": "color", "id": "muted_color", "label": "Text", "default": "#4A4A4A" },
+    { "type": "color", "id": "line_color", "label": "Line", "default": "#DFDFDF" },
+    { "type": "color", "id": "dot_color", "label": "Dots", "default": "#333333" },
+    { "type": "select", "id": "container_width", "label": "Content width", "default": "normal", "options": [{ "value": "narrow", "label": "Narrow" }, { "value": "normal", "label": "Normal" }, { "value": "full", "label": "Full width" }] },
+    { "type": "header", "content": "Spacing" },
+    { "type": "range", "id": "padding_top", "label": "Top padding (desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding (desktop)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 72 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Chapter",
+      "limit": 20,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Place / year", "info": "E.g. \"Sverige, 2016\"." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Kapitlets rubrik" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+        { "type": "text", "id": "caption", "label": "Image caption" },
+        { "type": "text", "id": "number", "label": "Number", "info": "Leave empty to number chapters 01, 02 …" },
+        { "type": "checkbox", "id": "highlight", "label": "Highlight this chapter", "default": false }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WS · Story timeline",
+      "blocks": [{ "type": "chapter" }, { "type": "chapter" }, { "type": "chapter" }]
+    }
+  ]
+}
+{% endschema %}

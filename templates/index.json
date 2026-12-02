@@ -1570,7 +1570,7 @@
         "heading_italic": false,
         "text": "<p>Upptäck vårt sortiment av örtteer, kosttillskott samt hud- och<br/>hårvård – utvecklade med omsorg och respekt för både kropp och<br/>natur.<br/>Alla produkter beställs enkelt online och levereras<br/>direkt till dig.</p>",
         "button_label": "UTFORSKA SORTIMENTET",
-        "button_link": "",
+        "button_link": "shopify://collections/bar-soap",
         "button_style": "primary",
         "background_color": "#f3f0eb",
         "text_color": "#111111",

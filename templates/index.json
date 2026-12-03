@@ -45,93 +45,6 @@
         "padding_bottom_mobile": 0
       }
     },
-    "ws_press_logos_rkFL9Y": {
-      "type": "ws-press-logos",
-      "blocks": {
-        "logo_hRMf46": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/voguelogopng.avif",
-            "name": "Vogue",
-            "link": "",
-            "new_tab": true
-          }
-        },
-        "logo_kUpcXA": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/ELLE_Magazine_Logo.svg_ac55d273-c21d-420f-aae4-8e1e4a60ced6.jxl",
-            "name": "Elle",
-            "link": "",
-            "new_tab": true
-          }
-        },
-        "logo_bVY9Cr": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/logo-expressen.avif",
-            "name": "Expressen",
-            "link": "",
-            "new_tab": true
-          }
-        },
-        "logo_GJ6ta8": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/femina_logo_d0952689-eb8e-4c16-9bb1-89f423b3b6f2.avif",
-            "name": "Femina",
-            "link": "",
-            "new_tab": true
-          }
-        },
-        "logo_UnY7TA": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/HA_LOGO_19e77410-e991-40e8-9e50-ca79bb3717d7.avif",
-            "name": "Hälsa",
-            "link": "",
-            "new_tab": true
-          }
-        },
-        "logo_Y6R8Ym": {
-          "type": "logo",
-          "settings": {
-            "logo": "shopify://shop_images/aftonbladet-logo-black-and-white-1_5c6d7752-2efe-46b4-8692-8f41324b5cab.avif",
-            "name": "Amelia",
-            "link": "",
-            "new_tab": true
-          }
-        }
-      },
-      "block_order": [
-        "logo_hRMf46",
-        "logo_kUpcXA",
-        "logo_bVY9Cr",
-        "logo_GJ6ta8",
-        "logo_UnY7TA",
-        "logo_Y6R8Ym"
-      ],
-      "name": "WS · Press logos",
-      "settings": {
-        "heading": "",
-        "aria_label": "Som sett i",
-        "desktop_layout": "static",
-        "speed": 30,
-        "grayscale": true,
-        "logo_height": 30,
-        "logo_height_mobile": 22,
-        "background_color": "#ffffff",
-        "text_color": "#111111",
-        "accent_color": "#000000",
-        "accent_text_color": "#ffffff",
-        "container_width": "normal",
-        "padding_top": 28,
-        "padding_bottom": 28,
-        "padding_top_mobile": 20,
-        "padding_bottom_mobile": 20
-      },
-      "disabled": true
-    },
     "ws_collection_cards_E9LwQX": {
       "type": "ws-collection-cards",
       "blocks": {
@@ -184,6 +97,16 @@
             "letter": "",
             "style": "white"
           }
+        },
+        "collection_q8ArUH": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "title": "",
+            "link": "",
+            "letter": "",
+            "style": "light"
+          }
         }
       },
       "block_order": [
@@ -191,7 +114,8 @@
         "tile_kosttillskott",
         "tile_hudvard",
         "tile_harvard",
-        "tile_klimakteriet"
+        "tile_klimakteriet",
+        "collection_q8ArUH"
       ],
       "name": "WS · Collection cards",
       "settings": {
@@ -272,6 +196,37 @@
         "padding_bottom_mobile": 48
       }
     },
+    "ws_feature_banner_eNjPEk": {
+      "type": "ws-feature-banner",
+      "name": "WS · Feature banner",
+      "settings": {
+        "layout": "edge",
+        "panel_color": "#ece8e0",
+        "image": "shopify://shop_images/WhatsApp_Image_2026-07-22_at_1.31.58_PM.webp",
+        "image_link": "",
+        "image_ratio": "1 / 1",
+        "image_position": "right",
+        "mobile_image_first": false,
+        "text_align": "center",
+        "eyebrow": "",
+        "heading": "Grundarens berättelse",
+        "heading_size": "h2",
+        "heading_italic": false,
+        "text": "<p>Med rötter i arvet. Uppbyggt genom erfarenhet. Redo att skala upp.<br/><br/>En jamaicansk maroon från St. Thomas på Jamaica – författare, mamma och en person som fick ett djupt intresse för botaniskt välbefinnande, eftersom jag till en början behövde hitta svar för min egen skull. Min man, Lawrence Anderson, har varit en del av denna resa ända från början – från den tid då vi själva tillverkade och packade produkterna, till det internationella företag vi bygger idag.</p>",
+        "button_label": "Zyzven Naturals resa",
+        "button_link": "/pages/founders-story",
+        "button_style": "primary",
+        "background_color": "#ffffff",
+        "text_color": "#111111",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
     "ws_standards_kA86bL": {
       "type": "ws-standards",
       "blocks": {
@@ -349,87 +304,6 @@
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
       }
-    },
-    "ws_feature_banner_eNjPEk": {
-      "type": "ws-feature-banner",
-      "name": "WS · Feature banner",
-      "settings": {
-        "layout": "edge",
-        "panel_color": "#ece8e0",
-        "image": "shopify://shop_images/WhatsApp_Image_2026-07-22_at_1.31.58_PM.webp",
-        "image_link": "",
-        "image_ratio": "1 / 1",
-        "image_position": "right",
-        "mobile_image_first": false,
-        "text_align": "center",
-        "eyebrow": "",
-        "heading": "Grundarens berättelse",
-        "heading_size": "h2",
-        "heading_italic": false,
-        "text": "<p>Med rötter i arvet. Uppbyggt genom erfarenhet. Redo att skala upp.<br/><br/>En jamaicansk maroon från St. Thomas på Jamaica – författare, mamma och en person som fick ett djupt intresse för botaniskt välbefinnande, eftersom jag till en början behövde hitta svar för min egen skull. Min man, Lawrence Anderson, har varit en del av denna resa ända från början – från den tid då vi själva tillverkade och packade produkterna, till det internationella företag vi bygger idag.</p>",
-        "button_label": "Zyzven Naturals resa",
-        "button_link": "/pages/founders-story",
-        "button_style": "primary",
-        "background_color": "#ffffff",
-        "text_color": "#111111",
-        "accent_color": "#000000",
-        "accent_text_color": "#ffffff",
-        "container_width": "normal",
-        "padding_top": 0,
-        "padding_bottom": 0,
-        "padding_top_mobile": 0,
-        "padding_bottom_mobile": 0
-      }
-    },
-    "ws_collection_tabs_bpC43r": {
-      "type": "ws-collection-tabs",
-      "blocks": {
-        "collection_n7thP7": {
-          "type": "collection",
-          "settings": {
-            "collection": "all",
-            "label": ""
-          }
-        }
-      },
-      "block_order": [
-        "collection_n7thP7"
-      ],
-      "name": "WS · Collection tabs",
-      "settings": {
-        "eyebrow": "",
-        "heading": "Utforska våra kollektioner",
-        "heading_style": "serif",
-        "aria_label": "Kollektioner",
-        "show_counts": false,
-        "show_count_text": false,
-        "products_per_page": 8,
-        "columns": 4,
-        "columns_mobile": "2",
-        "image_ratio": "4 / 5",
-        "show_secondary_image": true,
-        "show_rating": true,
-        "show_badge": true,
-        "show_quick_add": true,
-        "open_drawer": true,
-        "title_style": "uppercase",
-        "card_align": "center",
-        "footer_buttons": "link",
-        "load_more_label": "Visa fler",
-        "view_all_label": "Gå till [collection]",
-        "view_all_style": "pill",
-        "empty_text": "Inga produkter i den här kollektionen ännu.",
-        "background_color": "#f4f1ec",
-        "text_color": "#111111",
-        "accent_color": "#000000",
-        "accent_text_color": "#ffffff",
-        "container_width": "normal",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "padding_top_mobile": 48,
-        "padding_bottom_mobile": 48
-      },
-      "disabled": true
     },
     "ws_feature_banner_eXdLfX": {
       "type": "ws-feature-banner",
@@ -550,6 +424,143 @@
         "padding_bottom": 40,
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 32
+      }
+    },
+    "ws_press_logos_rkFL9Y": {
+      "type": "ws-press-logos",
+      "blocks": {
+        "logo_hRMf46": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/voguelogopng.avif",
+            "name": "Vogue",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "logo_kUpcXA": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/ELLE_Magazine_Logo.svg_ac55d273-c21d-420f-aae4-8e1e4a60ced6.jxl",
+            "name": "Elle",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "logo_bVY9Cr": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/logo-expressen.avif",
+            "name": "Expressen",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "logo_GJ6ta8": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/femina_logo_d0952689-eb8e-4c16-9bb1-89f423b3b6f2.avif",
+            "name": "Femina",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "logo_UnY7TA": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/HA_LOGO_19e77410-e991-40e8-9e50-ca79bb3717d7.avif",
+            "name": "Hälsa",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "logo_Y6R8Ym": {
+          "type": "logo",
+          "settings": {
+            "logo": "shopify://shop_images/aftonbladet-logo-black-and-white-1_5c6d7752-2efe-46b4-8692-8f41324b5cab.avif",
+            "name": "Amelia",
+            "link": "",
+            "new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "logo_hRMf46",
+        "logo_kUpcXA",
+        "logo_bVY9Cr",
+        "logo_GJ6ta8",
+        "logo_UnY7TA",
+        "logo_Y6R8Ym"
+      ],
+      "disabled": true,
+      "name": "WS · Press logos",
+      "settings": {
+        "heading": "",
+        "aria_label": "Som sett i",
+        "desktop_layout": "static",
+        "speed": 30,
+        "grayscale": true,
+        "logo_height": 30,
+        "logo_height_mobile": 22,
+        "background_color": "#ffffff",
+        "text_color": "#111111",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20
+      }
+    },
+    "ws_collection_tabs_bpC43r": {
+      "type": "ws-collection-tabs",
+      "blocks": {
+        "collection_n7thP7": {
+          "type": "collection",
+          "settings": {
+            "collection": "all",
+            "label": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_n7thP7"
+      ],
+      "disabled": true,
+      "name": "WS · Collection tabs",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Utforska våra kollektioner",
+        "heading_style": "serif",
+        "aria_label": "Kollektioner",
+        "show_counts": false,
+        "show_count_text": false,
+        "products_per_page": 8,
+        "columns": 4,
+        "columns_mobile": "2",
+        "image_ratio": "4 / 5",
+        "show_secondary_image": true,
+        "show_rating": true,
+        "show_badge": true,
+        "show_quick_add": true,
+        "open_drawer": true,
+        "title_style": "uppercase",
+        "card_align": "center",
+        "footer_buttons": "link",
+        "load_more_label": "Visa fler",
+        "view_all_label": "Gå till [collection]",
+        "view_all_style": "pill",
+        "empty_text": "Inga produkter i den här kollektionen ännu.",
+        "background_color": "#f4f1ec",
+        "text_color": "#111111",
+        "accent_color": "#000000",
+        "accent_text_color": "#ffffff",
+        "container_width": "normal",
+        "padding_top": 72,
+        "padding_bottom": 72,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 48
       }
     },
     "hero_jVaWmY": {

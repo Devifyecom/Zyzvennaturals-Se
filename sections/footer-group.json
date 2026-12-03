@@ -190,7 +190,7 @@
             "horizontal_alignment": "flex-start",
             "vertical_alignment": "center",
             "align_baseline": false,
-            "horizontal_alignment_flex_direction_column": "flex-start",
+            "horizontal_alignment_flex_direction_column": "center",
             "vertical_alignment_flex_direction_column": "flex-start",
             "gap": 8,
             "width": "custom",
@@ -246,7 +246,7 @@
               "type": "text",
               "name": "t:names.description",
               "settings": {
-                "text": "<p>Zyzven Naturals – Strålande inifrån och ut. <br/><br/>Örtteer, kosttillskott och hudvård som återställer balansen inifrån – så att du kan känna den, leva den och lysa igenom den.</p>",
+                "text": "<p>Zyzven Naturals – Strålande inifrån och ut.&nbsp;<br/><br/>Örtteer, kosttillskott och hudvård som återställer balansen inifrån – så att du kan känna den, leva den och lysa igenom den.</p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",

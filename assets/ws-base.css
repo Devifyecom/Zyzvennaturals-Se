@@ -402,6 +402,10 @@ a.ws-stars:hover .ws-stars__count { text-decoration: underline; text-underline-o
 
 .ws-card__img--secondary { opacity: 0; }
 
+/* touch screens: ws-card-hover.js marks the touched card */
+.ws-card--has-hover.ws-card--touch-active .ws-card__img--secondary { opacity: 1; }
+.ws-card--has-hover.ws-card--touch-active .ws-card__img--primary { opacity: 0; }
+
 @media (hover: hover) {
   .ws-card--has-hover:hover .ws-card__img--secondary { opacity: 1; }
   .ws-card--has-hover:hover .ws-card__img--primary { opacity: 0; }

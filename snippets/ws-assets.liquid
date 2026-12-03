@@ -1,5 +1,5 @@
 {%- doc -%}
-  Loads the shared ws- stylesheet (and optionally ws-cart.js) from inside a ws- section, so
+  Loads the shared ws- stylesheet, ws-card-hover.js (second card image on touch) and optionally ws-cart.js from inside a ws- section, so
   layout/theme.liquid never needs editing. Browsers fetch each file once even if several
   sections render this snippet.
 
@@ -10,6 +10,7 @@
 {%- enddoc -%}
 
 {{ 'ws-base.css' | asset_url | stylesheet_tag: preload: true }}
+<script src="{{ 'ws-card-hover.js' | asset_url }}" type="module" defer></script>
 {%- if cart -%}
   <script src="{{ 'ws-cart.js' | asset_url }}" type="module" defer></script>
 {%- endif -%}

@@ -71,7 +71,7 @@
         "tile_hudvard": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "aromatherapy",
             "title": "Hudvård",
             "link": "shopify://collections/all",
             "letter": "",
@@ -81,7 +81,7 @@
         "tile_harvard": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "bar-soap",
             "title": "Hårvård",
             "link": "shopify://collections/all",
             "letter": "",

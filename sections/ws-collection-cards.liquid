@@ -80,6 +80,9 @@
               assign url = routes.collections_url
               assign count = 0
             endif
+            if b.link != blank
+              assign url = b.link
+            endif
           -%}
           <li class="ws-cc__item" {{ block.shopify_attributes }}>
             <a href="{{ url }}" class="ws-cc__card ws-cc__card--{{ b.style }}">
@@ -350,6 +353,7 @@
       "settings": [
         { "type": "collection", "id": "collection", "label": "Collection" },
         { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the collection's name. A card shows once it has a collection or a title." },
+        { "type": "url", "id": "link", "label": "Link (optional)", "info": "Overrides the collection link. Use it for a category without its own collection." },
         { "type": "text", "id": "letter", "label": "Big letter", "info": "Leave empty to use the first letter of the title." },
         { "type": "select", "id": "style", "label": "Card style", "default": "light", "options": [
           { "value": "light", "label": "Light" }, { "value": "white", "label": "White" }, { "value": "dark", "label": "Dark (highlighted)" }

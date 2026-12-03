@@ -18,7 +18,7 @@
           "type": "message",
           "settings": {
             "icon": "return",
-            "text": "Fri retur inom 30 dagar"
+            "text": "14 dagars ångerrätt"
           }
         }
       },
@@ -224,7 +224,7 @@
           "settings": {
             "icon": "return",
             "title": "Enkla returer",
-            "text": "<p>30 dagars öppet köp</p>"
+            "text": "<p>14 dagars ångerrätt</p>"
           }
         },
         "usp_4": {

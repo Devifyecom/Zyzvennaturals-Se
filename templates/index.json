@@ -23,12 +23,12 @@
         "text_position": "left",
         "text_position_mobile": "bottom-center",
         "eyebrow": "",
-        "heading": "För ett liv i synk med din kvinnliga biologi",
+        "heading": "Örtteer, kosttillskott, hudvård och hårvård",
         "heading_size": "medium",
         "heading_italic": false,
-        "heading_is_h1": false,
-        "text": "",
-        "button_1_label": "Se produkter",
+        "heading_is_h1": true,
+        "text": "<p>Upptäck Zyzven Naturals, med jamaicanska rötter och bas i Karlshamn.</p>",
+        "button_1_label": "Handla sortimentet",
         "button_1_link": "shopify://collections/all",
         "button_1_style": "primary",
         "button_2_label": "",
@@ -129,99 +129,75 @@
         "padding_bottom": 28,
         "padding_top_mobile": 20,
         "padding_bottom_mobile": 20
-      }
+      },
+      "disabled": true
     },
     "ws_collection_cards_E9LwQX": {
       "type": "ws-collection-cards",
       "blocks": {
-        "collection_HJdpAc": {
+        "tile_orttear": {
           "type": "collection",
           "settings": {
-            "collection": "aromatherapy",
-            "title": "",
+            "collection": "teas",
+            "title": "Örtteer",
+            "link": "",
             "letter": "",
             "style": "dark"
           }
         },
-        "collection_PnKGK9": {
+        "tile_kosttillskott": {
           "type": "collection",
           "settings": {
-            "collection": "menopause-wellness",
-            "title": "",
+            "collection": "supplements",
+            "title": "Kosttillskott",
+            "link": "",
             "letter": "",
             "style": "light"
           }
         },
-        "collection_WMcKqk": {
+        "tile_hudvard": {
           "type": "collection",
           "settings": {
-            "collection": "bar-soap",
-            "title": "",
+            "collection": "",
+            "title": "Hudvård",
+            "link": "shopify://collections/all",
             "letter": "",
             "style": "light"
           }
         },
-        "collection_maLifw": {
+        "tile_harvard": {
           "type": "collection",
           "settings": {
-            "collection": "diabetic-care",
-            "title": "",
+            "collection": "",
+            "title": "Hårvård",
+            "link": "shopify://collections/all",
+            "letter": "",
+            "style": "light"
+          }
+        },
+        "tile_klimakteriet": {
+          "type": "collection",
+          "settings": {
+            "collection": "menopause-skincare",
+            "title": "Hudvård i klimakteriet",
+            "link": "",
             "letter": "",
             "style": "white"
-          }
-        },
-        "collection_pqzLzD": {
-          "type": "collection",
-          "settings": {
-            "collection": "eye-care",
-            "title": "",
-            "letter": "",
-            "style": "light"
-          }
-        },
-        "collection_QgeabV": {
-          "type": "collection",
-          "settings": {
-            "collection": "face-serums",
-            "title": "",
-            "letter": "",
-            "style": "light"
-          }
-        },
-        "collection_eWJxzg": {
-          "type": "collection",
-          "settings": {
-            "collection": "nafi-collection",
-            "title": "",
-            "letter": "",
-            "style": "white"
-          }
-        },
-        "collection_wt93Bk": {
-          "type": "collection",
-          "settings": {
-            "collection": "harolja",
-            "title": "",
-            "letter": "",
-            "style": "light"
           }
         }
       },
       "block_order": [
-        "collection_HJdpAc",
-        "collection_PnKGK9",
-        "collection_WMcKqk",
-        "collection_maLifw",
-        "collection_pqzLzD",
-        "collection_QgeabV",
-        "collection_eWJxzg",
-        "collection_wt93Bk"
+        "tile_orttear",
+        "tile_kosttillskott",
+        "tile_hudvard",
+        "tile_harvard",
+        "tile_klimakteriet"
       ],
       "name": "WS · Collection cards",
       "settings": {
         "eyebrow": "Utforska sortimentet",
-        "heading": "Hitta dina vardagsfavoriter",
-        "subheading": "<p>Noga utvalda kosttillskott för din dagliga rutin.</p>",
+        "heading": "Handla efter kategori",
+        "subheading": "<p>Örtteer, kosttillskott, hud- och hårvård – hitta rätt för din vardag.</p>",
         "heading_font": "heading",
         "heading_size": 46,
         "heading_size_mobile": 30,
@@ -231,7 +207,7 @@
         "show_badge": true,
         "show_letter": true,
         "letter_opacity": 6,
-        "columns": 4,
+        "columns": 5,
         "columns_mobile": "2",
         "card_height": 242,
         "card_height_mobile": 184,
@@ -267,7 +243,7 @@
         "source": "collection",
         "collection": "",
         "products": [],
-        "products_to_show": 8,
+        "products_to_show": 4,
         "show_sold_out": false,
         "cards_per_view": 4,
         "cards_per_view_mobile": 16,
@@ -452,7 +428,8 @@
         "padding_bottom": 72,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 48
-      }
+      },
+      "disabled": true
     },
     "ws_feature_banner_eXdLfX": {
       "type": "ws-feature-banner",
@@ -538,8 +515,8 @@
           "type": "usp",
           "settings": {
             "icon": "return",
-            "title": "Enkla returer",
-            "text": "<p>30 dagars öppet köp</p>"
+            "title": "Returer",
+            "text": "<p>14 dagars ångerrätt</p>"
           }
         },
         "usp_HJMQNE": {
@@ -2671,15 +2648,15 @@
   },
   "order": [
     "ws_hero_tX4H9j",
-    "ws_press_logos_rkFL9Y",
     "ws_collection_cards_E9LwQX",
     "ws_best_sellers_YNeVNM",
-    "ws_standards_kA86bL",
     "ws_feature_banner_eNjPEk",
-    "ws_collection_tabs_bpC43r",
+    "ws_standards_kA86bL",
     "ws_feature_banner_eXdLfX",
     "ws_blog_cards_emCCmC",
     "ws_usp_bar_EgHWzr",
+    "ws_press_logos_rkFL9Y",
+    "ws_collection_tabs_bpC43r",
     "hero_jVaWmY",
     "ws_best_sellers_Bs7q2K",
     "ws_ugc_strip_wJafFz",

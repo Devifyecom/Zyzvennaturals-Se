@@ -110,7 +110,7 @@
           "type": "message",
           "settings": {
             "icon": "return",
-            "text": "Fri retur inom 30 dagar",
+            "text": "14 dagars ångerrätt",
             "link": ""
           }
         }
@@ -227,7 +227,7 @@
         "bubble_style": "default",
         "bubble_background_color": "",
         "bubble_text_color": "",
-        "enable_transparent_header_home": true,
+        "enable_transparent_header_home": false,
         "home_inverse_logo": false,
         "text_color_transparent_home": "{{ settings.color_palette.background }}",
         "enable_transparent_header_product": false,

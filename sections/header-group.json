@@ -244,8 +244,8 @@
         "item_orttear": {
           "type": "item",
           "settings": {
-            "title": "Örtteer",
-            "link": "shopify://collections/nafi-collection",
+            "title": "Hem",
+            "link": "",
             "intro": "Lösa örtteer inspirerade av jamaicanska traditioner – för varje stund på dagen.",
             "button_label": "Handla alla",
             "content": "cards",
@@ -268,12 +268,10 @@
             "label_8": "",
             "url_8": "",
             "cards": 2,
-            "image_1": "shopify://shop_images/pressure-balance-cardiovascular-circulation-blood-pressure-support-capsules1.jpg",
             "badge_1": "",
             "card_heading_1": "Örtteer för vardagen",
             "card_text_1": "Lösa örtteer att njuta av varje dag.",
             "card_link_1": "",
-            "image_2": "shopify://shop_images/Gemini_Generated_Image_h1kjibh1kjibh1kj.png",
             "badge_2": "",
             "card_heading_2": "",
             "card_text_2": "",
@@ -492,9 +490,7 @@
         "image_ratio": "4 / 5",
         "card_width": 270,
         "card_link_label": "Upptäck",
-        "show_on_mobile": false,
-        "menu": "",
-        "default_button_label": "Visa alla"
+        "show_on_mobile": false
       }
     }
   },

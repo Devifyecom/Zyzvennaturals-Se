@@ -199,6 +199,7 @@
     },
     "ws_feature_banner_eNjPEk": {
       "type": "ws-feature-banner",
+      "disabled": true,
       "name": "WS · Feature banner",
       "settings": {
         "layout": "edge",

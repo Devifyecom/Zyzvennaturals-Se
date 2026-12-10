@@ -193,6 +193,7 @@
           "blocks": {}
         }
       },
+      "disabled": true,
       "settings": {
         "logo_position": "center",
         "menu_position": "left",
@@ -245,7 +246,6 @@
           "type": "card",
           "settings": {
             "menu_item": "Hudvård",
-            "image": "",
             "badge": "",
             "heading": "Hudvård för alla hudtoner",
             "text": "Ansiktsvård, kroppsvård och ögonvård med växtbaserade ingredienser.",
@@ -257,7 +257,6 @@
           "type": "card",
           "settings": {
             "menu_item": "Örtteer",
-            "image": "",
             "badge": "",
             "heading": "Örtteer för vardagen",
             "text": "Lösa örtteer att njuta av varje dag.",
@@ -269,7 +268,6 @@
           "type": "card",
           "settings": {
             "menu_item": "Kosttillskott",
-            "image": "",
             "badge": "",
             "heading": "Kosttillskott",
             "text": "Utvalda kosttillskott för din dagliga rutin.",
@@ -281,7 +279,6 @@
           "type": "card",
           "settings": {
             "menu_item": "Hårvård",
-            "image": "",
             "badge": "",
             "heading": "Hårvård",
             "text": "Schampo, balsam och håroljor för alla hårtyper.",
@@ -293,7 +290,6 @@
           "type": "card",
           "settings": {
             "menu_item": "Hudvård i klimakteriet",
-            "image": "",
             "badge": "",
             "heading": "Hud i klimakteriet",
             "text": "Hudvård anpassad efter hudens förändringar.",
@@ -315,7 +311,7 @@
         "card_width": 260,
         "image_radius": 4,
         "accent_color": "#000000",
-        "show_on_mobile": true
+        "show_on_mobile": false
       }
     }
   },

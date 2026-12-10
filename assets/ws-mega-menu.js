@@ -1,8 +1,12 @@
 /**
  * WS · Mega menu.
  * Puts the menu built in the "WS · Mega menu" section into the header (desktop) and the menu drawer
- * (mobile), in place of Horizon's menu, which stays in the DOM hidden so the header's own layout
- * logic keeps working. Handles hover / click / keyboard opening of the full-width dropdowns.
+ * (mobile). Horizon's own menu stays in the DOM, hidden, so the header's layout logic keeps working.
+ *
+ * Horizon re-renders ("hydrates") the header menu and drawer shortly after page load, which removes
+ * anything added inside them, so a MutationObserver re-mounts the menu whenever its nodes disappear.
+ * Horizon's header uses `contain: layout`, so dropdowns are positioned with a probe element instead
+ * of position: fixed.
  */
 const OPEN_DELAY = 90;
 const CLOSE_DELAY = 160;
@@ -15,60 +19,154 @@ class WsMegaMenu extends HTMLElement {
     this.mount();
     document.addEventListener('shopify:section:load', this.mount);
     document.addEventListener('keydown', this.onKeydown);
+    this.onResize = () => {
+      clearTimeout(this.resizeTimer);
+      this.resizeTimer = setTimeout(() => this.fit(), 120);
+    };
+    window.addEventListener('resize', this.onResize);
+
+    const header = document.querySelector('#header-component');
+    if (header) {
+      this.observer = new MutationObserver(() => {
+        if (this.remountQueued || !this.needsRemount()) return;
+        this.remountQueued = true;
+        requestAnimationFrame(() => {
+          this.remountQueued = false;
+          if (this.needsRemount()) this.mount();
+        });
+      });
+      this.observer.observe(header, { childList: true, subtree: true });
+    }
   }
 
   disconnectedCallback() {
     document.removeEventListener('shopify:section:load', this.mount);
     document.removeEventListener('keydown', this.onKeydown);
+    window.removeEventListener('resize', this.onResize);
+    this.observer?.disconnect();
     this.unmount();
+  }
+
+  get header() {
+    return document.querySelector('#header-component');
   }
 
   get backdrop() {
     return document.querySelector('[data-ws-mm-backdrop]');
   }
 
+  get desktopHost() {
+    return [...document.querySelectorAll('#header-component header-menu')].find(
+      (el) => !el.closest('.menu-drawer') && el.querySelector('.header-menu__inner')
+    );
+  }
+
+  needsRemount() {
+    const header = this.header;
+    if (!header || !this.isConnected) return false;
+    if (this.desktopHost && !(this.nav && this.nav.isConnected)) return true;
+    if (document.querySelector('.menu-drawer__navigation') && !(this.drawerList && this.drawerList.isConnected)) return true;
+    if (!header.classList.contains('ws-mm-on')) return true;
+    return false;
+  }
+
   unmount() {
     document.querySelectorAll('[data-ws-mm-mounted]').forEach((el) => el.remove());
     document.querySelectorAll('.ws-mm-host').forEach((el) => el.classList.remove('ws-mm-host'));
+    this.header?.classList.remove('ws-mm-on', 'ws-mm-drawer');
     window.removeEventListener('scroll', this.position);
     window.removeEventListener('resize', this.position);
+    this.current = null;
   }
 
   mount() {
     if (!this.isConnected) return;
     this.unmount();
+    const style = this.getAttribute('style') || '';
 
-    // Desktop: the header's main menu (not the one inside the drawer)
+    // Desktop: next to the header's main menu (outside Horizon's re-rendered element)
     const desktopTpl = this.querySelector('template[data-ws-mm-desktop]');
-    const host = [...document.querySelectorAll('#header-component header-menu')].find(
-      (el) => !el.closest('.menu-drawer') && el.querySelector('.header-menu__inner')
-    );
+    const host = this.desktopHost;
     if (desktopTpl && host) {
-      const nav = desktopTpl.content.firstElementChild.cloneNode(true);
+      const nav = /** @type {HTMLElement} */ (desktopTpl.content.firstElementChild.cloneNode(true));
       nav.dataset.wsMmMounted = '';
-      nav.setAttribute('style', this.getAttribute('style') || '');
-      host.classList.add('ws-mm-host');
-      host.append(nav);
+      nav.setAttribute('style', style);
+      if (getComputedStyle(host.parentElement).position === 'static') host.parentElement.style.position = 'relative';
+      host.after(nav);
       this.nav = nav;
       this.bindDesktop(nav);
+      this.fit();
+      document.fonts?.ready.then(() => this.fit());
     }
 
     // Mobile drawer
     const drawerTpl = this.querySelector('template[data-ws-mm-drawer]');
     const drawerNav = document.querySelector('.menu-drawer__navigation');
     if (drawerTpl && drawerNav) {
-      const list = drawerTpl.content.firstElementChild.cloneNode(true);
+      const list = /** @type {HTMLElement} */ (drawerTpl.content.firstElementChild.cloneNode(true));
       list.dataset.wsMmMounted = '';
-      list.setAttribute('style', this.getAttribute('style') || '');
+      list.setAttribute('style', style);
       drawerNav.classList.add('ws-mm-host');
       drawerNav.prepend(list);
+      this.drawerList = list;
     }
 
-    // Backdrop lives at the end of <body> so it can sit over the page (keep only the newest one)
+    this.header?.classList.add('ws-mm-on');
+
+    // Backdrop lives at the end of <body> (keep only the newest one)
     const backdrops = [...document.querySelectorAll('[data-ws-mm-backdrop]')];
     const backdrop = backdrops.pop();
     backdrops.forEach((el) => el.remove());
     if (backdrop && backdrop.parentElement !== document.body) document.body.append(backdrop);
+  }
+
+  /** Steps the bar down (compact → tight → drawer) until it clears the logo and header icons. */
+  fit() {
+    const nav = this.nav;
+    const header = this.header;
+    if (!nav || !header || !nav.isConnected) return;
+    const levels = ['', 'ws-nav--compact', 'ws-nav--compact ws-nav--tight'];
+    header.classList.remove('ws-mm-drawer');
+    nav.classList.remove('ws-nav--compact', 'ws-nav--tight');
+    if (getComputedStyle(nav).display === 'none') return; // tablet/touch: drawer is used anyway
+    for (const level of levels) {
+      nav.classList.remove('ws-nav--compact', 'ws-nav--tight');
+      if (level) nav.classList.add(...level.split(' '));
+      if (!this.collides()) return;
+    }
+    header.classList.add('ws-mm-drawer');
+  }
+
+  collides() {
+    const nav = this.nav;
+    const links = [...nav.querySelectorAll('.ws-nav__item')];
+    if (!links.length) return false;
+    const first = links[0].getBoundingClientRect();
+    const last = links[links.length - 1].getBoundingClientRect();
+    if (Math.abs(first.top - last.top) > 4) return true; // wrapped onto two lines
+    const row = nav.closest('.header__columns') || nav.closest('.header__row') || this.header;
+    const skip = (node) => {
+      const el = node.nodeType === 1 ? node : node.parentElement;
+      return !el || nav.contains(el) || el.closest('header-menu, .header__drawer, .menu-drawer, [hidden]') || el.offsetParent === null;
+    };
+    // What is actually drawn: images, icons and text (not the boxes around them, which can be wide)
+    const rects = [];
+    row.querySelectorAll('img, svg').forEach((el) => {
+      if (!skip(el)) rects.push(el.getBoundingClientRect());
+    });
+    const walker = document.createTreeWalker(row, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => (node.textContent.trim() && !skip(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    const range = document.createRange();
+    while (walker.nextNode()) {
+      range.selectNodeContents(walker.currentNode);
+      rects.push(...range.getClientRects());
+    }
+    const gap = 16;
+    return rects.some((r) => {
+      if (!r.width || !r.height || r.bottom < first.top || r.top > first.bottom) return false;
+      return r.left < last.right + gap && r.right > first.left - gap;
+    });
   }
 
   bindDesktop(nav) {
@@ -92,19 +190,30 @@ class WsMegaMenu extends HTMLElement {
     });
   }
 
+  /** Places the open panel full-width directly under the header, whatever its containing block is. */
   position() {
-    const header = document.querySelector('#header-component');
-    if (!header || !this.nav) return;
-    const bottom = Math.max(0, Math.round(header.getBoundingClientRect().bottom));
-    this.nav.style.setProperty('--ws-mm-top', `${bottom}px`);
+    const header = this.header;
+    const item = this.current;
+    if (!header || !item || !this.nav) return;
+    const panel = /** @type {HTMLElement} */ (item.querySelector('[data-ws-mm-panel]'));
+    const probe = this.nav.querySelector('.ws-mm__probe');
+    if (!panel || !probe) return;
+    const origin = probe.getBoundingClientRect();
+    const headerBottom = Math.round(header.getBoundingClientRect().bottom);
+    const width = document.documentElement.clientWidth;
+    panel.style.top = `${headerBottom - origin.top}px`;
+    panel.style.left = `${-origin.left}px`;
+    panel.style.width = `${width}px`;
+    panel.style.maxHeight = `${Math.max(240, window.innerHeight - headerBottom)}px`;
+    this.backdrop?.style.setProperty('--ws-mm-top', `${headerBottom}px`);
   }
 
   open(item) {
     if (this.current && this.current !== item) this.close(this.current, true);
+    this.current = item;
     this.position();
     item.classList.add('is-open');
     item.querySelector('.ws-nav__toggle')?.setAttribute('aria-expanded', 'true');
-    this.current = item;
     window.addEventListener('scroll', this.position, { passive: true });
     window.addEventListener('resize', this.position);
     const backdrop = this.backdrop;

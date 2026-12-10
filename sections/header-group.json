@@ -194,9 +194,9 @@
         }
       },
       "settings": {
-        "logo_position": "center",
+        "logo_position": "left",
         "menu_position": "center",
-        "menu_row": "bottom",
+        "menu_row": "top",
         "customer_account_menu": "customer-account-main-menu",
         "show_search": true,
         "search_position": "right",
@@ -246,10 +246,7 @@
           "settings": {
             "title": "Örtteer",
             "link": "shopify://collections/teas",
-            "intro": "Lösa örtteer för varje stund på dagen.",
-            "column_heading": "Kategorier",
-            "view_all_label": "Visa alla",
-            "cards": 1,
+            "intro": "Lösa örtteer inspirerade av jamaicanska traditioner – för varje stund på dagen.",
             "label_1": "Alla örtteer",
             "url_1": "shopify://collections/teas",
             "label_2": "",
@@ -266,6 +263,7 @@
             "url_7": "",
             "label_8": "",
             "url_8": "",
+            "cards": 1,
             "image_1": "shopify://shop_images/pressure-balance-cardiovascular-circulation-blood-pressure-support-capsules1.jpg",
             "badge_1": "",
             "card_heading_1": "Örtteer för vardagen",
@@ -275,7 +273,11 @@
             "badge_2": "",
             "card_heading_2": "",
             "card_text_2": "",
-            "card_link_2": ""
+            "card_link_2": "",
+            "button_label": "Handla alla örtteer",
+            "content": "products",
+            "collection": "teas",
+            "product_count": 4
           }
         },
         "item_kosttillskott": {
@@ -284,9 +286,6 @@
             "title": "Kosttillskott",
             "link": "shopify://collections/supplements",
             "intro": "Utvalda kosttillskott för din dagliga rutin.",
-            "column_heading": "Kategorier",
-            "view_all_label": "Visa alla",
-            "cards": 1,
             "label_1": "Alla kosttillskott",
             "url_1": "shopify://collections/supplements",
             "label_2": "Välmående i klimakteriet",
@@ -303,6 +302,7 @@
             "url_7": "",
             "label_8": "",
             "url_8": "",
+            "cards": 1,
             "image_1": "",
             "badge_1": "",
             "card_heading_1": "Kosttillskott",
@@ -312,7 +312,11 @@
             "badge_2": "",
             "card_heading_2": "",
             "card_text_2": "",
-            "card_link_2": ""
+            "card_link_2": "",
+            "button_label": "Handla alla kosttillskott",
+            "content": "products",
+            "collection": "supplements",
+            "product_count": 4
           }
         },
         "item_hudvard": {
@@ -320,10 +324,7 @@
           "settings": {
             "title": "Hudvård",
             "link": "shopify://collections/all",
-            "intro": "Växtbaserad hudvård för alla hudtoner.",
-            "column_heading": "Kategorier",
-            "view_all_label": "Visa alla",
-            "cards": 2,
+            "intro": "Växtbaserad hudvård för ansikte, kropp och ögon – för alla hudtoner.",
             "label_1": "Ansiktsvård",
             "url_1": "shopify://collections/face-serums",
             "label_2": "Kroppsvård",
@@ -340,6 +341,7 @@
             "url_7": "",
             "label_8": "",
             "url_8": "",
+            "cards": 2,
             "image_1": "shopify://shop_images/pressure-balance-cardiovascular-circulation-blood-pressure-support-capsules3.jpg",
             "badge_1": "",
             "card_heading_1": "Ansiktsvård",
@@ -349,7 +351,11 @@
             "badge_2": "",
             "card_heading_2": "Kroppsvård",
             "card_text_2": "Lotioner och krämer för kroppen.",
-            "card_link_2": "shopify://collections/lotions-moisturizers"
+            "card_link_2": "shopify://collections/lotions-moisturizers",
+            "button_label": "Handla all hudvård",
+            "content": "products",
+            "collection": "face-serums",
+            "product_count": 4
           }
         },
         "item_harvard": {
@@ -357,10 +363,7 @@
           "settings": {
             "title": "Hårvård",
             "link": "shopify://collections/hair-oils-scalp-care",
-            "intro": "Vård för hår och hårbotten.",
-            "column_heading": "Kategorier",
-            "view_all_label": "Visa alla",
-            "cards": 1,
+            "intro": "Oljor och vård för hår och hårbotten.",
             "label_1": "Håroljor & hårbottenvård",
             "url_1": "shopify://collections/hair-oils-scalp-care",
             "label_2": "",
@@ -377,6 +380,7 @@
             "url_7": "",
             "label_8": "",
             "url_8": "",
+            "cards": 1,
             "image_1": "",
             "badge_1": "",
             "card_heading_1": "Hårvård",
@@ -386,7 +390,11 @@
             "badge_2": "",
             "card_heading_2": "",
             "card_text_2": "",
-            "card_link_2": ""
+            "card_link_2": "",
+            "button_label": "Handla all hårvård",
+            "content": "products",
+            "collection": "hair-oils-scalp-care",
+            "product_count": 4
           }
         },
         "item_klimakteriet": {
@@ -394,10 +402,7 @@
           "settings": {
             "title": "Hudvård i klimakteriet",
             "link": "shopify://collections/menopause-skincare",
-            "intro": "Hudvård anpassad efter hudens förändringar.",
-            "column_heading": "Kategorier",
-            "view_all_label": "Visa alla",
-            "cards": 1,
+            "intro": "Hudvård anpassad efter hudens förändringar i klimakteriet.",
             "label_1": "Hudvård i klimakteriet",
             "url_1": "shopify://collections/menopause-skincare",
             "label_2": "Välmående i klimakteriet",
@@ -414,6 +419,7 @@
             "url_7": "",
             "label_8": "",
             "url_8": "",
+            "cards": 1,
             "image_1": "",
             "badge_1": "",
             "card_heading_1": "Hud i klimakteriet",
@@ -423,7 +429,11 @@
             "badge_2": "",
             "card_heading_2": "",
             "card_text_2": "",
-            "card_link_2": ""
+            "card_link_2": "",
+            "button_label": "Handla hela serien",
+            "content": "products",
+            "collection": "menopause-skincare",
+            "product_count": 4
           }
         },
         "item_om_oss": {
@@ -431,10 +441,7 @@
           "settings": {
             "title": "Om oss",
             "link": "/pages/founders-story",
-            "intro": "Jamaicanska rötter, bas i Karlshamn.",
-            "column_heading": "Lär känna oss",
-            "view_all_label": "Visa alla",
-            "cards": 0,
+            "intro": "Zyzven Naturals – jamaicanska rötter, med bas i Karlshamn.",
             "label_1": "Grundarens berättelse",
             "url_1": "/pages/founders-story",
             "label_2": "Kontakta oss",
@@ -451,6 +458,7 @@
             "url_7": "",
             "label_8": "",
             "url_8": "",
+            "cards": 0,
             "image_1": "",
             "badge_1": "",
             "card_heading_1": "",
@@ -460,7 +468,11 @@
             "badge_2": "",
             "card_heading_2": "",
             "card_text_2": "",
-            "card_link_2": ""
+            "card_link_2": "",
+            "button_label": "Läs vår historia",
+            "content": "none",
+            "collection": "",
+            "product_count": 4
           }
         }
       },
@@ -473,19 +485,23 @@
         "item_om_oss"
       ],
       "settings": {
-        "top_size": 14,
-        "uppercase": false,
+        "top_size": 15,
+        "uppercase": true,
         "panel_bg": "#FFFFFF",
         "panel_text": "#000000",
         "panel_muted": "#4A4A4A",
+        "tile_color_1": "#F4F1EC",
+        "tile_color_2": "#E1CFC7",
+        "image_radius": 0,
         "text_position": "below",
         "image_ratio": "4 / 5",
         "card_width": 270,
-        "image_radius": 4,
         "card_link_label": "Upptäck",
-        "tile_color_1": "#ECE8E0",
-        "tile_color_2": "#E1CFC7",
-        "show_on_mobile": false
+        "show_on_mobile": false,
+        "button_bg": "#000000",
+        "button_text": "#FFFFFF",
+        "show_rating": true,
+        "show_price": false
       }
     }
   },

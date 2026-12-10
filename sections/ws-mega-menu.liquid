@@ -1,9 +1,13 @@
 {%- comment -%}
-  WS · Mega menu — a complete editorial header menu built in this section (no Navigation menu
-  needed): top-level items, each with an optional full-width dropdown holding a title, sub-links and
-  up to two image cards. Replaces Horizon's header menu on desktop and the list in the mobile drawer
-  (ws-mega-menu.js moves it into place; Horizon's own menu stays in the DOM, hidden, so the header's
-  layout logic keeps working). Cards without a photo show a brand-colour tile until one is added.
+  WS · Mega menu — the header menu built in this section (no Navigation menu needed). Each top-level
+  item can open a full-width dropdown: on the left a title, short text, optional sub-links and a
+  pill button; on the right either the first products of a collection (photo, stars, name) or up to
+  two image cards. Replaces Horizon's header menu on desktop and the list in the mobile drawer.
+
+  How it is mounted (ws-mega-menu.js): the desktop nav is placed next to Horizon's <header-menu>
+  (which stays in the layout, invisible, so the header's own layout logic keeps working); the
+  mobile list goes into the drawer. Horizon re-renders parts of the header after load, so the
+  script re-mounts whenever its nodes are removed.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -17,15 +21,16 @@
 -%}
 
 {%- if item_count > 0 -%}
+  {% render 'ws-assets' %}
   <ws-mega-menu
     class="ws-mm"
     hidden
-    data-show-mobile="{{ s.show_on_mobile }}"
-    style="--ws-mm-bg: {{ s.panel_bg }}; --ws-mm-fg: {{ s.panel_text }}; --ws-mm-muted: {{ s.panel_muted }}; --ws-mm-card-width: {{ s.card_width }}px; --ws-mm-ratio: {{ s.image_ratio }}; --ws-mm-radius: {{ s.image_radius }}px; --ws-mm-top-size: {{ s.top_size }}px;"
+    style="--ws-mm-bg: {{ s.panel_bg }}; --ws-mm-fg: {{ s.panel_text }}; --ws-mm-muted: {{ s.panel_muted }}; --ws-mm-btn: {{ s.button_bg }}; --ws-mm-btn-text: {{ s.button_text }}; --ws-mm-card-width: {{ s.card_width }}px; --ws-mm-ratio: {{ s.image_ratio }}; --ws-mm-radius: {{ s.image_radius }}px; --ws-mm-top-size: {{ s.top_size }}px; --ws-mm-tile: {{ s.tile_color_1 }};"
   >
     {%- comment -%} Desktop bar + dropdowns {%- endcomment -%}
     <template data-ws-mm-desktop>
       <nav class="ws-nav{% if s.uppercase %} ws-nav--upper{% endif %}" aria-label="{{ 'accessibility.header_navigation_label' | t | escape }}">
+        <span class="ws-mm__probe" aria-hidden="true"></span>
         <ul class="ws-nav__list" role="list">
           {%- for block in section.blocks -%}
             {%- assign b = block.settings -%}
@@ -39,8 +44,16 @@
                   break
                 endif
               endfor
+              assign show_products = false
+              if b.content == 'products' and b.collection != blank and b.collection.products_count > 0
+                assign show_products = true
+              endif
+              assign show_cards = false
+              if b.content == 'cards' and b.cards > 0
+                assign show_cards = true
+              endif
               assign has_panel = false
-              if has_links or b.cards > 0
+              if has_links or show_products or show_cards or b.intro != blank
                 assign has_panel = true
               endif
               assign panel_id = 'ws-mm-panel-' | append: block.id
@@ -53,12 +66,11 @@
                   <svg aria-hidden="true" focusable="false" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
                 </button>
                 <div class="ws-mm__panel" id="{{ panel_id }}" data-ws-mm-panel>
-                  <div class="ws-mm__inner">
+                  <div class="ws-mm__inner{% unless show_products or show_cards %} ws-mm__inner--links-only{% endunless %}">
                     <div class="ws-mm__links">
                       <p class="ws-mm__title">{{ b.title | escape }}</p>
                       {%- if b.intro != blank -%}<p class="ws-mm__intro">{{ b.intro | escape }}</p>{%- endif -%}
                       {%- if has_links -%}
-                        {%- if b.column_heading != blank -%}<p class="ws-mm__col-heading">{{ b.column_heading | escape }}</p>{%- endif -%}
                         <ul class="ws-mm__list" role="list">
                           {%- for i in (1..8) -%}
                             {%- assign lk = 'label_' | append: i -%}
@@ -67,11 +79,35 @@
                           {%- endfor -%}
                         </ul>
                       {%- endif -%}
-                      {%- if b.view_all_label != blank and b.link != blank -%}
-                        <a class="ws-mm__all" href="{{ b.link }}">{{ b.view_all_label | escape }}<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a>
+                      {%- if b.button_label != blank and b.link != blank -%}
+                        <a class="ws-mm__button" href="{{ b.link }}">{{ b.button_label | escape }}</a>
                       {%- endif -%}
                     </div>
-                    {%- if b.cards > 0 -%}
+
+                    {%- if show_products -%}
+                      <ul class="ws-mm__products" role="list" style="--ws-mm-cols: {{ b.product_count }};">
+                        {%- assign shown = 0 -%}
+                        {%- for product in b.collection.products -%}
+                          {%- if shown >= b.product_count -%}{%- break -%}{%- endif -%}
+                          {%- unless product.available -%}{%- continue -%}{%- endunless -%}
+                          {%- assign shown = shown | plus: 1 -%}
+                          <li>
+                            <a class="ws-mm__product" href="{{ product.url }}">
+                              <span class="ws-mm__product-media">
+                                {%- if product.featured_image != blank -%}
+                                  {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 300, 400, 600', sizes: '(min-width: 990px) 240px, 40vw', alt: product.featured_image.alt | default: product.title, class: 'ws-mm__product-img' }}
+                                {%- else -%}
+                                  {{ 'product-1' | placeholder_svg_tag: 'ws-mm__product-img ws-mm__placeholder' }}
+                                {%- endif -%}
+                              </span>
+                              {%- if s.show_rating -%}{%- render 'ws-stars', product: product, class: 'ws-mm__stars' -%}{%- endif -%}
+                              <span class="ws-mm__product-title">{{ product.title | escape }}</span>
+                              {%- if s.show_price -%}<span class="ws-mm__product-price">{{ product.price | money }}</span>{%- endif -%}
+                            </a>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- elsif show_cards -%}
                       <div class="ws-mm__cards">
                         {%- for i in (1..b.cards) -%}
                           {%- render 'ws-mega-menu-card', b: b, i: i, s: s, tile_colors: tile_colors -%}
@@ -102,9 +138,13 @@
                 break
               endif
             endfor
+            assign show_products = false
+            if s.show_on_mobile and b.content == 'products' and b.collection != blank and b.collection.products_count > 0
+              assign show_products = true
+            endif
           -%}
           <li class="ws-dnav__item">
-            {%- if has_links or b.cards > 0 -%}
+            {%- if has_links or show_products -%}
               <details class="ws-dnav__details">
                 <summary class="ws-dnav__summary">
                   <span>{{ b.title | escape }}</span>
@@ -117,14 +157,27 @@
                       {%- assign uk = 'url_' | append: i -%}
                       {%- if b[lk] != blank -%}<li><a href="{{ b[uk] | default: b.link | default: '#' }}">{{ b[lk] | escape }}</a></li>{%- endif -%}
                     {%- endfor -%}
-                    {%- if b.view_all_label != blank and b.link != blank -%}<li><a class="ws-dnav__all" href="{{ b.link }}">{{ b.view_all_label | escape }}</a></li>{%- endif -%}
+                    {%- if b.button_label != blank and b.link != blank -%}<li><a class="ws-dnav__all" href="{{ b.link }}">{{ b.button_label | escape }}</a></li>{%- endif -%}
                   </ul>
-                  {%- if b.cards > 0 and s.show_on_mobile -%}
-                    <div class="ws-dnav__cards">
-                      {%- for i in (1..b.cards) -%}
-                        {%- render 'ws-mega-menu-card', b: b, i: i, s: s, tile_colors: tile_colors -%}
+                  {%- if show_products -%}
+                    <ul class="ws-dnav__products" role="list">
+                      {%- assign shown = 0 -%}
+                      {%- for product in b.collection.products -%}
+                        {%- if shown >= b.product_count -%}{%- break -%}{%- endif -%}
+                        {%- unless product.available -%}{%- continue -%}{%- endunless -%}
+                        {%- assign shown = shown | plus: 1 -%}
+                        <li>
+                          <a class="ws-mm__product" href="{{ product.url }}">
+                            <span class="ws-mm__product-media">
+                              {%- if product.featured_image != blank -%}
+                                {{ product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '45vw', alt: product.featured_image.alt | default: product.title, class: 'ws-mm__product-img' }}
+                              {%- endif -%}
+                            </span>
+                            <span class="ws-mm__product-title">{{ product.title | escape }}</span>
+                          </a>
+                        </li>
                       {%- endfor -%}
-                    </div>
+                    </ul>
                   {%- endif -%}
                 </div>
               </details>
@@ -141,50 +194,70 @@
 {%- endif -%}
 
 {% stylesheet %}
-  /* Horizon's menu stays in place (its layout logic measures it) but is invisible under ours */
-  header-menu.ws-mm-host { position: relative; }
-  header-menu.ws-mm-host > .header-menu__inner {
-    position: absolute;
+  /* Horizon's menu stays in the layout (its overflow logic measures it) but is hidden under ours */
+  #header-component.ws-mm-on header-menu.header-menu {
+    position: absolute !important;
     inset: 0;
     overflow: hidden;
     visibility: hidden;
     pointer-events: none;
   }
 
-  .ws-nav { display: flex; align-items: stretch; height: 100%; }
+  .ws-nav { display: none; align-items: center; justify-content: center; }
+
+  @media screen and (min-width: 990px) {
+    #header-component[data-menu-style='menu'] .ws-nav { display: flex; }
+  }
+
+  /* 750–989px: too narrow for the full menu bar, so use the menu drawer instead */
+  @media screen and (min-width: 750px) and (max-width: 989px) {
+    #header-component.ws-mm-on .header__drawer { display: flex !important; }
+  }
+
+  /* auto-fit levels set by ws-mega-menu.js when the bar would touch the logo or icons */
+  .ws-nav.ws-nav--compact .ws-nav__list { column-gap: 20px; }
+  .ws-nav.ws-nav--compact .ws-nav__link { font-size: 14px; letter-spacing: 0.02em; text-transform: none; }
+  .ws-nav.ws-nav--compact .ws-nav__toggle { width: 12px; }
+  .ws-nav.ws-nav--tight .ws-nav__list { column-gap: 14px; }
+  .ws-nav.ws-nav--tight .ws-nav__link { font-size: 13px; }
+  .ws-nav.ws-nav--tight .ws-nav__toggle { width: 0; overflow: hidden; }
+  #header-component.ws-mm-drawer .ws-nav { display: none !important; }
+  #header-component.ws-mm-drawer .header__drawer { display: flex !important; }
+
+  .ws-mm__probe { position: absolute; top: 0; left: 0; width: 0; height: 0; }
 
   .ws-nav__list {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 4px 26px;
+    gap: 0 clamp(18px, 2.2vw, 40px);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .ws-nav__item { display: flex; align-items: center; gap: 4px; }
+  .ws-nav__item { display: flex; align-items: center; gap: 2px; }
 
   .ws-nav__link {
     position: relative;
     padding: 10px 0;
     color: inherit;
     font-family: var(--font-body--family);
-    font-size: var(--ws-mm-top-size, 14px);
+    font-size: var(--ws-mm-top-size, 15px);
     letter-spacing: 0.02em;
     text-decoration: none;
     white-space: nowrap;
   }
 
-  .ws-nav--upper .ws-nav__link { font-size: calc(var(--ws-mm-top-size, 14px) - 1px); letter-spacing: 0.1em; text-transform: uppercase; }
+  .ws-nav--upper .ws-nav__link { font-size: calc(var(--ws-mm-top-size, 15px) - 1px); letter-spacing: 0.08em; text-transform: uppercase; }
 
   .ws-nav__link::after {
     content: '';
     position: absolute;
     right: 0;
-    bottom: 4px;
+    bottom: 5px;
     left: 0;
-    height: 1px;
+    height: 1.5px;
     background: currentColor;
     transform: scaleX(0);
     transform-origin: left;
@@ -198,13 +271,14 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 18px;
+    width: 16px;
     height: 24px;
     padding: 0;
     border: 0;
     background: none;
     color: inherit;
     cursor: pointer;
+    opacity: 0.7;
   }
 
   .ws-nav__toggle svg { transition: transform 0.3s ease; }
@@ -212,123 +286,127 @@
 
   /* ---------- dropdown panel ---------- */
   .ws-mm__panel {
-    position: fixed;
+    position: absolute;
     z-index: 30;
-    top: var(--ws-mm-top, 80px);
-    right: 0;
-    left: 0;
-    max-height: calc(100vh - var(--ws-mm-top, 80px));
     overflow: auto;
     background: var(--ws-mm-bg, #fff);
     color: var(--ws-mm-fg, #000);
-    box-shadow: 0 24px 40px -28px rgb(0 0 0 / 0.35);
-    border-top: 1px solid rgb(0 0 0 / 0.06);
+    border-top: 1px solid rgb(0 0 0 / 0.08);
+    box-shadow: 0 30px 40px -30px rgb(0 0 0 / 0.3);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-8px);
-    transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.45s;
+    transform: translateY(-6px);
+    transition: opacity 0.28s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.4s;
   }
 
   .ws-nav__item.is-open .ws-mm__panel {
     opacity: 1;
     visibility: visible;
     transform: none;
-    transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+    transition: opacity 0.28s ease, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
   }
 
   .ws-mm__inner {
-    display: flex;
-    gap: 64px;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(240px, 360px) minmax(0, 1fr);
+    gap: clamp(40px, 5vw, 96px);
+    align-items: start;
     max-width: calc(1320px + 2 * var(--ws-gutter, 40px));
     margin: 0 auto;
-    padding: 40px var(--ws-gutter, 40px) 44px;
+    padding: 44px var(--ws-gutter, 40px) 52px;
   }
 
-  .ws-mm__links { flex: 1 1 auto; min-width: 220px; max-width: 520px; }
+  .ws-mm__inner--links-only { grid-template-columns: minmax(0, 560px); }
 
   .ws-mm__title {
     margin: 0;
-    font-family: var(--font-heading--family);
-    font-weight: var(--font-heading--weight, 400);
-    font-size: 34px;
-    line-height: 1.1;
+    font-family: var(--font-body--family);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-transform: uppercase;
   }
 
-  .ws-mm__intro { max-width: 40ch; margin: 10px 0 0; color: var(--ws-mm-muted); font-family: var(--font-body--family); font-size: 14px; line-height: 1.6; }
-
-  .ws-mm__col-heading {
-    margin: 28px 0 12px;
-    color: var(--ws-mm-muted);
+  .ws-mm__intro {
+    margin: 16px 0 0;
+    color: var(--ws-mm-fg);
     font-family: var(--font-body--family);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
+    font-size: 16px;
+    line-height: 1.7;
   }
 
   .ws-mm__list {
     display: grid;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(5, auto);
-    gap: 10px 40px;
-    justify-content: start;
-    margin: 0;
+    grid-template-columns: repeat(2, max-content);
+    gap: 10px 36px;
+    margin: 22px 0 0;
     padding: 0;
     list-style: none;
   }
 
   .ws-mm__list a {
-    color: inherit;
+    color: var(--ws-mm-muted);
     font-family: var(--font-body--family);
     font-size: 15px;
     line-height: 1.5;
     text-decoration: none;
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
-    transition: background-size 0.35s ease;
+    transition: background-size 0.35s ease, color 0.2s ease;
   }
 
-  .ws-mm__list a:hover { background-size: 100% 1px; }
+  .ws-mm__list a:hover { color: var(--ws-mm-fg); background-size: 100% 1px; }
 
-  .ws-mm__all {
+  .ws-mm__button {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    margin-top: 26px;
-    padding-bottom: 3px;
-    border-bottom: 1px solid currentColor;
-    color: inherit;
+    justify-content: center;
+    min-height: 54px;
+    margin-top: 30px;
+    padding: 0 34px;
+    border-radius: 999px;
+    background: var(--ws-mm-btn, #000);
+    color: var(--ws-mm-btn-text, #fff);
     font-family: var(--font-body--family);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
     text-decoration: none;
-    text-transform: uppercase;
+    transition: transform 0.25s ease, opacity 0.25s ease;
   }
 
-  .ws-mm__all svg, .ws-mm__cta svg { transition: transform 0.3s ease; }
-  .ws-mm__all:hover svg { transform: translateX(4px); }
+  .ws-mm__button:hover { transform: translateY(-1px); opacity: 0.88; }
 
-  .ws-mm__cards {
+  /* products */
+  .ws-mm__products {
     display: grid;
-    flex: 0 0 auto;
-    grid-auto-flow: column;
-    grid-auto-columns: var(--ws-mm-card-width, 280px);
-    gap: 20px;
+    grid-template-columns: repeat(var(--ws-mm-cols, 4), minmax(0, 1fr));
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  /* cards */
-  .ws-mm__card { display: flex; flex-direction: column; gap: 14px; color: inherit; text-decoration: none; }
+  .ws-mm__product {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    color: inherit;
+    text-align: center;
+    text-decoration: none;
+  }
 
-  .ws-mm__media {
-    position: relative;
+  .ws-mm__product-media {
     display: block;
+    width: 100%;
     overflow: hidden;
-    aspect-ratio: var(--ws-mm-ratio, 4 / 5);
-    border-radius: var(--ws-mm-radius, 4px);
-    background: var(--ws-mm-tile, #ece8e0);
+    aspect-ratio: 1;
+    border-radius: var(--ws-mm-radius, 0);
+    background: var(--ws-mm-tile, #f4f1ec);
   }
 
-  .ws-mm__img {
+  .ws-mm__product-img {
     display: block;
     width: 100%;
     height: 100%;
@@ -336,53 +414,34 @@
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
-  .ws-mm__card:hover .ws-mm__img,
-  .ws-mm__card:hover .ws-mm__letter { transform: scale(1.04); }
+  .ws-mm__product:hover .ws-mm__product-img { transform: scale(1.05); }
+  .ws-mm__placeholder { fill: rgb(0 0 0 / 0.2); }
 
-  .ws-mm__letter {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    color: rgb(0 0 0 / 0.08);
-    font-family: var(--font-heading--family);
-    font-size: 220px;
-    line-height: 1;
-    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
+  .ws-mm__stars { justify-content: center; margin-top: 6px; }
 
-  .ws-mm__badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: #fff;
-    color: #000;
+  .ws-mm__product-title {
     font-family: var(--font-body--family);
-    font-size: 11px;
-    letter-spacing: 0.1em;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
     text-transform: uppercase;
   }
 
+  .ws-mm__product-price { margin-top: -4px; color: var(--ws-mm-muted); font-family: var(--font-body--family); font-size: 14px; }
+
+  /* image cards (alternative content) */
+  .ws-mm__cards { display: grid; grid-auto-flow: column; grid-auto-columns: var(--ws-mm-card-width, 280px); gap: 20px; justify-content: end; }
+  .ws-mm__card { display: flex; flex-direction: column; gap: 14px; color: inherit; text-decoration: none; }
+  .ws-mm__media { position: relative; display: block; overflow: hidden; aspect-ratio: var(--ws-mm-ratio, 4 / 5); border-radius: var(--ws-mm-radius, 4px); background: var(--ws-mm-tile, #ece8e0); }
+  .ws-mm__img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .ws-mm__card:hover .ws-mm__img, .ws-mm__card:hover .ws-mm__letter { transform: scale(1.04); }
+  .ws-mm__letter { position: absolute; inset: 0; display: grid; place-items: center; color: rgb(0 0 0 / 0.08); font-family: var(--font-heading--family); font-size: 220px; line-height: 1; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .ws-mm__badge { position: absolute; top: 12px; left: 12px; padding: 5px 10px; border-radius: 999px; background: #fff; color: #000; font-family: var(--font-body--family); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
   .ws-mm__body { display: flex; flex-direction: column; gap: 4px; }
   .ws-mm__heading { font-family: var(--font-heading--family); font-weight: var(--font-heading--weight, 400); font-size: 20px; line-height: 1.2; }
   .ws-mm__text { color: var(--ws-mm-muted, #4a4a4a); font-family: var(--font-body--family); font-size: 13px; line-height: 1.5; }
-
-  .ws-mm__cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 6px;
-    font-family: var(--font-body--family);
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .ws-mm__card:hover .ws-mm__cta svg { transform: translateX(4px); }
-
+  .ws-mm__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font-family: var(--font-body--family); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
   .ws-mm__card--overlay { position: relative; gap: 0; }
   .ws-mm__card--overlay .ws-mm__media::after { content: ''; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent); pointer-events: none; }
   .ws-mm__card--overlay .ws-mm__body { position: absolute; right: 18px; bottom: 16px; left: 18px; color: #fff; }
@@ -390,6 +449,7 @@
 
   /* staggered reveal */
   .ws-mm__panel .ws-mm__links,
+  .ws-mm__panel .ws-mm__products > li,
   .ws-mm__panel .ws-mm__card {
     opacity: 0;
     transform: translateY(10px);
@@ -397,15 +457,23 @@
   }
 
   .ws-nav__item.is-open .ws-mm__links,
+  .ws-nav__item.is-open .ws-mm__products > li,
   .ws-nav__item.is-open .ws-mm__card { opacity: 1; transform: none; }
-  .ws-nav__item.is-open .ws-mm__card:nth-child(1) { transition-delay: 0.06s; }
-  .ws-nav__item.is-open .ws-mm__card:nth-child(2) { transition-delay: 0.12s; }
+  .ws-nav__item.is-open .ws-mm__products > li:nth-child(1),
+  .ws-nav__item.is-open .ws-mm__card:nth-child(1) { transition-delay: 0.05s; }
+  .ws-nav__item.is-open .ws-mm__products > li:nth-child(2),
+  .ws-nav__item.is-open .ws-mm__card:nth-child(2) { transition-delay: 0.1s; }
+  .ws-nav__item.is-open .ws-mm__products > li:nth-child(3) { transition-delay: 0.15s; }
+  .ws-nav__item.is-open .ws-mm__products > li:nth-child(4) { transition-delay: 0.2s; }
 
   .ws-mm__backdrop {
     position: fixed;
-    z-index: 2;
-    inset: 0;
-    background: rgb(0 0 0 / 0.22);
+    z-index: 3;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    top: var(--ws-mm-top, 0);
+    background: rgb(0 0 0 / 0.2);
     opacity: 0;
     transition: opacity 0.35s ease;
     pointer-events: none;
@@ -413,21 +481,15 @@
 
   .ws-mm__backdrop.is-visible { opacity: 1; }
 
-  .header__row--bottom header-menu.ws-mm-host .ws-nav__list { justify-content: center; }
-
-  @media screen and (max-width: 989px) {
-    .ws-nav__list { column-gap: 14px; }
-  }
-
   @media screen and (max-width: 1199px) {
-    .ws-nav__list { column-gap: 18px; }
-    .ws-mm__inner { gap: 40px; }
-    .ws-mm__cards { grid-auto-columns: calc(var(--ws-mm-card-width, 280px) * 0.8); }
+    .ws-mm__inner { grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); }
+    .ws-mm__products { gap: 18px; }
+    .ws-mm__product-title { font-size: 13px; letter-spacing: 0.05em; }
     .ws-mm__cards .ws-mm__card:nth-child(n + 2) { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .ws-mm__panel, .ws-mm__panel .ws-mm__links, .ws-mm__panel .ws-mm__card, .ws-mm__img, .ws-mm__letter { transition: none; transform: none; }
+    .ws-mm__panel, .ws-mm__panel .ws-mm__links, .ws-mm__panel .ws-mm__products > li, .ws-mm__panel .ws-mm__card, .ws-mm__product-img, .ws-mm__img { transition: none; transform: none; }
   }
 
   /* ---------- mobile drawer ---------- */
@@ -442,10 +504,12 @@
     justify-content: space-between;
     padding: 16px 0;
     color: inherit;
-    font-family: var(--font-heading--family);
-    font-size: 22px;
-    line-height: 1.2;
+    font-family: var(--font-body--family);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
     text-decoration: none;
+    text-transform: uppercase;
     list-style: none;
     cursor: pointer;
   }
@@ -460,25 +524,18 @@
 
   .ws-dnav__links { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
   .ws-dnav__links a { color: inherit; font-family: var(--font-body--family); font-size: 15px; text-decoration: none; }
-  .ws-dnav__all { text-decoration: underline !important; text-underline-offset: 3px; }
+  .ws-dnav__all { font-weight: 600; text-decoration: underline !important; text-underline-offset: 3px; }
 
-  .ws-dnav__cards {
+  .ws-dnav__products {
     display: grid;
-    grid-auto-columns: 64%;
-    grid-auto-flow: column;
-    gap: 12px;
-    margin: 18px calc(-1 * var(--drawer-padding, 0px)) 0 0;
-    padding-bottom: 4px;
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .ws-dnav__cards::-webkit-scrollbar { display: none; }
-  .ws-dnav__cards .ws-mm__card { gap: 10px; scroll-snap-align: start; }
-  .ws-dnav__cards .ws-mm__heading { font-size: 17px; }
-  .ws-dnav__cards .ws-mm__letter { font-size: 140px; }
+  .ws-dnav__products .ws-mm__product-title { font-size: 12px; letter-spacing: 0.05em; }
 {% endstylesheet %}
 
 {% schema %}
@@ -487,23 +544,27 @@
   "class": "ws-mega-menu-section",
   "enabled_on": { "groups": ["header"] },
   "settings": [
-    { "type": "paragraph", "content": "Builds the whole header menu here: add a \"Menu item\" block per top-level link, with its sub-links and up to two image cards. It replaces the header menu on desktop and the mobile menu list. Remove all blocks to go back to the Navigation menu." },
+    { "type": "paragraph", "content": "Builds the whole header menu here: add a \"Menu item\" block per top-level link. Its dropdown shows products from a collection (or image cards), with a title, text, sub-links and a button. Remove all blocks to go back to the Navigation menu." },
     { "type": "header", "content": "Top bar" },
-    { "type": "range", "id": "top_size", "label": "Link size", "min": 12, "max": 18, "step": 1, "unit": "px", "default": 14 },
-    { "type": "checkbox", "id": "uppercase", "label": "Uppercase links", "default": false },
+    { "type": "range", "id": "top_size", "label": "Link size", "min": 12, "max": 18, "step": 1, "unit": "px", "default": 15 },
+    { "type": "checkbox", "id": "uppercase", "label": "Uppercase links", "default": true },
     { "type": "header", "content": "Dropdown" },
     { "type": "color", "id": "panel_bg", "label": "Background", "default": "#FFFFFF" },
     { "type": "color", "id": "panel_text", "label": "Text", "default": "#000000" },
-    { "type": "color", "id": "panel_muted", "label": "Secondary text", "default": "#4A4A4A" },
-    { "type": "header", "content": "Image cards" },
-    { "type": "select", "id": "text_position", "label": "Card text", "default": "below", "options": [{ "value": "below", "label": "Below the image" }, { "value": "overlay", "label": "On the image" }] },
-    { "type": "select", "id": "image_ratio", "label": "Image shape", "default": "4 / 5", "options": [{ "value": "4 / 5", "label": "Portrait (4:5)" }, { "value": "3 / 4", "label": "Tall (3:4)" }, { "value": "1 / 1", "label": "Square" }] },
-    { "type": "range", "id": "card_width", "label": "Card width (desktop)", "min": 200, "max": 360, "step": 10, "unit": "px", "default": 270 },
-    { "type": "range", "id": "image_radius", "label": "Image corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 4 },
-    { "type": "text", "id": "card_link_label", "label": "Card link text", "default": "Upptäck" },
-    { "type": "color", "id": "tile_color_1", "label": "Tile colour without photo (1)", "default": "#ECE8E0" },
-    { "type": "color", "id": "tile_color_2", "label": "Tile colour without photo (2)", "default": "#E1CFC7" },
-    { "type": "checkbox", "id": "show_on_mobile", "label": "Show image cards in the mobile menu", "default": true }
+    { "type": "color", "id": "panel_muted", "label": "Sub-link text", "default": "#4A4A4A" },
+    { "type": "color", "id": "button_bg", "label": "Button", "default": "#000000" },
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#FFFFFF" },
+    { "type": "checkbox", "id": "show_rating", "label": "Show star ratings", "default": true },
+    { "type": "checkbox", "id": "show_price", "label": "Show prices", "default": false },
+    { "type": "header", "content": "Images" },
+    { "type": "color", "id": "tile_color_1", "label": "Image background", "default": "#F4F1EC" },
+    { "type": "color", "id": "tile_color_2", "label": "Second tile colour (cards without photo)", "default": "#E1CFC7" },
+    { "type": "range", "id": "image_radius", "label": "Image corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 0 },
+    { "type": "select", "id": "text_position", "label": "Image card text", "default": "below", "options": [{ "value": "below", "label": "Below the image" }, { "value": "overlay", "label": "On the image" }] },
+    { "type": "select", "id": "image_ratio", "label": "Image card shape", "default": "4 / 5", "options": [{ "value": "4 / 5", "label": "Portrait (4:5)" }, { "value": "3 / 4", "label": "Tall (3:4)" }, { "value": "1 / 1", "label": "Square" }] },
+    { "type": "range", "id": "card_width", "label": "Image card width", "min": 200, "max": 360, "step": 10, "unit": "px", "default": 270 },
+    { "type": "text", "id": "card_link_label", "label": "Image card link text", "default": "Upptäck" },
+    { "type": "checkbox", "id": "show_on_mobile", "label": "Show products in the mobile menu", "default": true }
   ],
   "blocks": [
     {
@@ -513,10 +574,12 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Hudvård" },
         { "type": "url", "id": "link", "label": "Link" },
-        { "type": "text", "id": "intro", "label": "Dropdown intro text" },
-        { "type": "text", "id": "column_heading", "label": "Links heading", "default": "Kategorier" },
-        { "type": "text", "id": "view_all_label", "label": "\"View all\" text", "default": "Visa alla" },
-        { "type": "header", "content": "Sub-links" },
+        { "type": "text", "id": "intro", "label": "Dropdown text" },
+        { "type": "text", "id": "button_label", "label": "Button text", "default": "Handla alla", "info": "The button links to the item's link." },
+        { "type": "select", "id": "content", "label": "Dropdown shows", "default": "products", "options": [{ "value": "products", "label": "Products from a collection" }, { "value": "cards", "label": "Image cards" }, { "value": "none", "label": "Only text and links" }] },
+        { "type": "collection", "id": "collection", "label": "Products from" },
+        { "type": "range", "id": "product_count", "label": "Number of products", "min": 2, "max": 4, "step": 1, "default": 4 },
+        { "type": "header", "content": "Sub-links (optional)" },
         { "type": "text", "id": "label_1", "label": "Link 1" }, { "type": "url", "id": "url_1", "label": "Link 1 URL" },
         { "type": "text", "id": "label_2", "label": "Link 2" }, { "type": "url", "id": "url_2", "label": "Link 2 URL" },
         { "type": "text", "id": "label_3", "label": "Link 3" }, { "type": "url", "id": "url_3", "label": "Link 3 URL" },
@@ -525,13 +588,13 @@
         { "type": "text", "id": "label_6", "label": "Link 6" }, { "type": "url", "id": "url_6", "label": "Link 6 URL" },
         { "type": "text", "id": "label_7", "label": "Link 7" }, { "type": "url", "id": "url_7", "label": "Link 7 URL" },
         { "type": "text", "id": "label_8", "label": "Link 8" }, { "type": "url", "id": "url_8", "label": "Link 8 URL" },
-        { "type": "header", "content": "Image cards" },
+        { "type": "header", "content": "Image cards (when \"Image cards\" is chosen)" },
         { "type": "range", "id": "cards", "label": "Number of cards", "min": 0, "max": 2, "step": 1, "default": 2 },
-        { "type": "image_picker", "id": "image_1", "label": "Card 1 image", "info": "Portrait lifestyle photo, at least 900 px wide." },
+        { "type": "image_picker", "id": "image_1", "label": "Card 1 image" },
         { "type": "text", "id": "badge_1", "label": "Card 1 badge" },
         { "type": "text", "id": "card_heading_1", "label": "Card 1 heading" },
         { "type": "text", "id": "card_text_1", "label": "Card 1 text" },
-        { "type": "url", "id": "card_link_1", "label": "Card 1 link", "info": "Empty = the menu item's link." },
+        { "type": "url", "id": "card_link_1", "label": "Card 1 link" },
         { "type": "image_picker", "id": "image_2", "label": "Card 2 image" },
         { "type": "text", "id": "badge_2", "label": "Card 2 badge" },
         { "type": "text", "id": "card_heading_2", "label": "Card 2 heading" },

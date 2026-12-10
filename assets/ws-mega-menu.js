@@ -71,6 +71,7 @@ class WsMegaMenu extends HTMLElement {
   }
 
   unmount() {
+    this.drawerAbort?.abort();
     document.querySelectorAll('[data-ws-mm-mounted]').forEach((el) => el.remove());
     document.querySelectorAll('.ws-mm-host').forEach((el) => el.classList.remove('ws-mm-host'));
     this.header?.classList.remove('ws-mm-on', 'ws-mm-drawer');
@@ -109,6 +110,7 @@ class WsMegaMenu extends HTMLElement {
       drawerNav.classList.add('ws-mm-host');
       drawerNav.prepend(list);
       this.drawerList = list;
+      this.bindDrawer(list);
     }
 
     this.header?.classList.add('ws-mm-on');
@@ -118,6 +120,49 @@ class WsMegaMenu extends HTMLElement {
     const backdrop = backdrops.pop();
     backdrops.forEach((el) => el.remove());
     if (backdrop && backdrop.parentElement !== document.body) document.body.append(backdrop);
+  }
+
+  /** Mobile drawer: rows open a slide-in page; "Tillbaka" returns; closing the drawer resets it. */
+  bindDrawer(root) {
+    this.drawerAbort = new AbortController();
+    const { signal } = this.drawerAbort;
+    root.addEventListener(
+      'click',
+      (event) => {
+        const target = /** @type {Element} */ (event.target);
+        const opener = target.closest('[data-ws-dnav-open]');
+        if (opener) {
+          event.preventDefault();
+          this.showSub(root, opener.getAttribute('data-ws-dnav-open'), opener);
+          return;
+        }
+        if (target.closest('[data-ws-dnav-back]')) this.showMain(root);
+      },
+      { signal }
+    );
+    const details = root.closest('details');
+    details?.addEventListener('toggle', () => details.open || this.showMain(root, true), { signal });
+  }
+
+  showSub(root, id, opener) {
+    root.querySelectorAll('[data-ws-dnav-sub]').forEach((sub) => (sub.hidden = sub.id !== id));
+    root.classList.remove('is-back');
+    root.classList.add('is-sub');
+    opener.setAttribute('aria-expanded', 'true');
+    this.lastOpener = opener;
+    root.closest('.menu-drawer, .menu-drawer__navigation')?.scrollTo?.({ top: 0 });
+    root.querySelector(`#${CSS.escape(id)} [data-ws-dnav-back]`)?.focus({ preventScroll: true });
+  }
+
+  showMain(root, silent = false) {
+    if (!root.classList.contains('is-sub')) return;
+    root.querySelectorAll('[data-ws-dnav-sub]').forEach((sub) => (sub.hidden = true));
+    root.querySelectorAll('[data-ws-dnav-open]').forEach((btn) => btn.setAttribute('aria-expanded', 'false'));
+    root.classList.remove('is-sub');
+    if (silent) return;
+    root.classList.add('is-back');
+    this.lastOpener?.focus({ preventScroll: true });
+    setTimeout(() => root.classList.remove('is-back'), 400);
   }
 
   /** Steps the bar down (compact → tight → drawer) until it clears the logo and header icons. */

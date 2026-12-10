@@ -221,6 +221,7 @@
         fetchpriority="low"
       ></script>
     </header-menu>
+    {%- if block_settings.ws_mm_enable -%}{%- render 'ws-mega-menu', block: block -%}{%- endif -%}
 {% endcase %}
 
 {% style %}
@@ -1206,6 +1207,454 @@
       "label": "t:settings.divider_color",
       "placeholder": "t:settings.default",
       "visible_if": "{{ block.settings.drawer_dividers }}"
+    },
+    {
+      "type": "header",
+      "content": "Mega menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "ws_mm_enable",
+      "label": "Use WS mega menu",
+      "info": "Large dropdowns with products or images, built from the menu chosen above. On mobile it becomes a slide-in list.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "ws_mm_top_size",
+      "label": "Menu text size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 15,
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "ws_mm_uppercase",
+      "label": "Uppercase menu",
+      "default": true,
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_button_label",
+      "label": "Button label",
+      "info": "Shown in each dropdown and links to the menu item. Leave empty to hide.",
+      "default": "Visa alla",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "range",
+      "id": "ws_mm_product_count",
+      "label": "Products per dropdown",
+      "info": "For menu items that link to a collection and have no images.",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "ws_mm_show_rating",
+      "label": "Show star rating",
+      "default": true,
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "ws_mm_show_price",
+      "label": "Show price",
+      "default": false,
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "color",
+      "id": "ws_mm_panel_bg",
+      "label": "Dropdown background",
+      "default": "#FFFFFF",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "color",
+      "id": "ws_mm_panel_text",
+      "label": "Dropdown text",
+      "default": "#000000",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "color",
+      "id": "ws_mm_panel_muted",
+      "label": "Dropdown secondary text",
+      "default": "#4A4A4A",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "color",
+      "id": "ws_mm_button_bg",
+      "label": "Button background",
+      "default": "#000000",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "color",
+      "id": "ws_mm_button_text",
+      "label": "Button text",
+      "default": "#FFFFFF",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "select",
+      "id": "ws_mm_image_ratio",
+      "label": "Image shape",
+      "options": [
+        {
+          "value": "4 / 5",
+          "label": "Portrait 4:5"
+        },
+        {
+          "value": "3 / 4",
+          "label": "Portrait 3:4"
+        },
+        {
+          "value": "1 / 1",
+          "label": "Square"
+        }
+      ],
+      "default": "4 / 5",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "range",
+      "id": "ws_mm_card_width",
+      "label": "Image width",
+      "min": 200,
+      "max": 360,
+      "step": 10,
+      "unit": "px",
+      "default": 270,
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "range",
+      "id": "ws_mm_image_radius",
+      "label": "Image corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 0,
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "select",
+      "id": "ws_mm_text_position",
+      "label": "Image text",
+      "options": [
+        {
+          "value": "below",
+          "label": "Below image"
+        },
+        {
+          "value": "overlay",
+          "label": "On image"
+        }
+      ],
+      "default": "below",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_card_link_label",
+      "label": "Image link text",
+      "default": "Upptäck",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "ws_mm_show_on_mobile",
+      "label": "Show products in mobile menu",
+      "default": true,
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_back_label",
+      "label": "Mobile back button",
+      "default": "Tillbaka",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "color",
+      "id": "ws_mm_badge_bg",
+      "label": "Badge background",
+      "default": "#E1CFC7",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "color",
+      "id": "ws_mm_badge_text",
+      "label": "Badge text",
+      "default": "#000000",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "header",
+      "content": "Menu item 1",
+      "info": "The 1st item of the menu chosen above.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_1_image_1",
+      "label": "Image 1",
+      "info": "Images replace the products. Each image links to the item's matching sub-link.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_1_image_2",
+      "label": "Image 2",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_1_badge",
+      "label": "Badge",
+      "info": "Small label on mobile, e.g. Nyhet",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "textarea",
+      "id": "ws_mm_1_intro",
+      "label": "Short text",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "header",
+      "content": "Menu item 2",
+      "info": "The 2nd item of the menu chosen above.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_2_image_1",
+      "label": "Image 1",
+      "info": "Images replace the products. Each image links to the item's matching sub-link.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_2_image_2",
+      "label": "Image 2",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_2_badge",
+      "label": "Badge",
+      "info": "Small label on mobile, e.g. Nyhet",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "textarea",
+      "id": "ws_mm_2_intro",
+      "label": "Short text",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "header",
+      "content": "Menu item 3",
+      "info": "The 3rd item of the menu chosen above.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_3_image_1",
+      "label": "Image 1",
+      "info": "Images replace the products. Each image links to the item's matching sub-link.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_3_image_2",
+      "label": "Image 2",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_3_badge",
+      "label": "Badge",
+      "info": "Small label on mobile, e.g. Nyhet",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "textarea",
+      "id": "ws_mm_3_intro",
+      "label": "Short text",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "header",
+      "content": "Menu item 4",
+      "info": "The 4th item of the menu chosen above.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_4_image_1",
+      "label": "Image 1",
+      "info": "Images replace the products. Each image links to the item's matching sub-link.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_4_image_2",
+      "label": "Image 2",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_4_badge",
+      "label": "Badge",
+      "info": "Small label on mobile, e.g. Nyhet",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "textarea",
+      "id": "ws_mm_4_intro",
+      "label": "Short text",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "header",
+      "content": "Menu item 5",
+      "info": "The 5th item of the menu chosen above.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_5_image_1",
+      "label": "Image 1",
+      "info": "Images replace the products. Each image links to the item's matching sub-link.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_5_image_2",
+      "label": "Image 2",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_5_badge",
+      "label": "Badge",
+      "info": "Small label on mobile, e.g. Nyhet",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "textarea",
+      "id": "ws_mm_5_intro",
+      "label": "Short text",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "header",
+      "content": "Menu item 6",
+      "info": "The 6th item of the menu chosen above.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_6_image_1",
+      "label": "Image 1",
+      "info": "Images replace the products. Each image links to the item's matching sub-link.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_6_image_2",
+      "label": "Image 2",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_6_badge",
+      "label": "Badge",
+      "info": "Small label on mobile, e.g. Nyhet",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "textarea",
+      "id": "ws_mm_6_intro",
+      "label": "Short text",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "header",
+      "content": "Menu item 7",
+      "info": "The 7th item of the menu chosen above.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_7_image_1",
+      "label": "Image 1",
+      "info": "Images replace the products. Each image links to the item's matching sub-link.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_7_image_2",
+      "label": "Image 2",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_7_badge",
+      "label": "Badge",
+      "info": "Small label on mobile, e.g. Nyhet",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "textarea",
+      "id": "ws_mm_7_intro",
+      "label": "Short text",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "header",
+      "content": "Menu item 8",
+      "info": "The 8th item of the menu chosen above.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_8_image_1",
+      "label": "Image 1",
+      "info": "Images replace the products. Each image links to the item's matching sub-link.",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "image_picker",
+      "id": "ws_mm_8_image_2",
+      "label": "Image 2",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "text",
+      "id": "ws_mm_8_badge",
+      "label": "Badge",
+      "info": "Small label on mobile, e.g. Nyhet",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
+    },
+    {
+      "type": "textarea",
+      "id": "ws_mm_8_intro",
+      "label": "Short text",
+      "visible_if": "{{ block.settings.ws_mm_enable }}"
     }
   ]
 }

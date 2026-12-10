@@ -1,0 +1,56 @@
+{%- doc -%}
+  WS · Mega menu, rendered from Horizon's Header → Menu block when "Use WS mega menu" is on.
+  The items come from the menu chosen in that block. Each item can open a full-width dropdown:
+  title, optional text, sub-links (third-level links become columns) and a pill button on the left;
+  on the right either two uploaded images (Header → Menu → "Menu item N") or the first in-stock
+  products of the linked collection. The same items build the slide-in list in the mobile drawer.
+
+  ws-mega-menu.js places the desktop nav next to Horizon's <header-menu> (kept in the layout but
+  invisible) and the mobile list in the drawer, and re-mounts after Horizon re-renders the header.
+
+  @param {object} block - Horizon's header menu block
+
+  @example
+  {% render 'ws-mega-menu', block: block %}
+{%- enddoc -%}
+{%- liquid
+  assign s = block.settings
+  assign links = s.menu.links
+-%}
+{%- if s.menu != blank and links.size > 0 -%}
+  {%- capture items_desktop -%}
+    {%- for link in links -%}
+      {%- render 'ws-mega-menu-item', part: 'desktop', s: s, link: link, i: forloop.index, uid: block.id -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- capture items_drawer -%}
+    <ul class="ws-dnav__main" role="list" data-ws-dnav-main>
+      {%- for link in links -%}
+        {%- render 'ws-mega-menu-item', part: 'row', s: s, link: link, i: forloop.index, uid: block.id -%}
+      {%- endfor -%}
+    </ul>
+    {%- for link in links -%}
+      {%- render 'ws-mega-menu-item', part: 'page', s: s, link: link, i: forloop.index, uid: block.id -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+
+  {% render 'ws-assets' %}
+  {{ 'ws-mega-menu.css' | asset_url | stylesheet_tag }}
+  <ws-mega-menu
+    class="ws-mm"
+    hidden
+    style="--ws-mm-bg: {{ s.ws_mm_panel_bg }}; --ws-mm-fg: {{ s.ws_mm_panel_text }}; --ws-mm-muted: {{ s.ws_mm_panel_muted }}; --ws-mm-btn: {{ s.ws_mm_button_bg }}; --ws-mm-btn-text: {{ s.ws_mm_button_text }}; --ws-mm-card-width: {{ s.ws_mm_card_width }}px; --ws-mm-ratio: {{ s.ws_mm_image_ratio }}; --ws-mm-radius: {{ s.ws_mm_image_radius }}px; --ws-mm-top-size: {{ s.ws_mm_top_size }}px; --ws-dnav-badge-bg: {{ s.ws_mm_badge_bg }}; --ws-dnav-badge-text: {{ s.ws_mm_badge_text }};"
+  >
+    <template data-ws-mm-desktop>
+      <nav class="ws-nav{% if s.ws_mm_uppercase %} ws-nav--upper{% endif %}" aria-label="{{ 'accessibility.header_navigation_label' | t | escape }}">
+        <span class="ws-mm__probe" aria-hidden="true"></span>
+        <ul class="ws-nav__list" role="list">{{ items_desktop }}</ul>
+      </nav>
+    </template>
+    <template data-ws-mm-drawer>
+      <div class="ws-dnav" data-ws-dnav>{{ items_drawer }}</div>
+    </template>
+  </ws-mega-menu>
+  <div class="ws-mm__backdrop" data-ws-mm-backdrop hidden></div>
+  <script src="{{ 'ws-mega-menu.js' | asset_url }}" type="module" defer></script>
+{%- endif -%}

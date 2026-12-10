@@ -1,6 +1,6 @@
 /**
  * WS · Mega menu.
- * Puts the menu built in the "WS · Mega menu" section into the header (desktop) and the menu drawer
+ * Puts the WS mega menu (Header → Menu block, "Use WS mega menu") into the header (desktop) and the menu drawer
  * (mobile). Horizon's own menu stays in the DOM, hidden, so the header's layout logic keeps working.
  *
  * Horizon re-renders ("hydrates") the header menu and drawer shortly after page load, which removes

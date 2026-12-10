@@ -36,11 +36,32 @@
           <ul class="ws-mm__grid" role="list">
             {%- for child in child_links -%}
               <li>
-                {%- if child.links.size > 0 -%}
+                {%- liquid
+                  # a sub-item whose only child is an image (an <img src="…"> tag or image link typed as the name) shows that image
+                  assign child_img = ''
+                  if child.links.size == 1
+                    assign img_title = child.links.first.title | strip
+                    assign img_test = img_title | downcase
+                    if img_test contains '<img' or img_test contains 'cdn.shopify.com' or img_test contains '/cdn/shop/'
+                      assign child_img = img_title | split: 'src="' | last | split: "src='" | last | split: '"' | first | split: "'" | first | strip
+                    endif
+                  endif
+                -%}
+                {%- if child_img != blank -%}
+                  {%- if child_img contains '?' -%}{%- assign img_join = '&' -%}{%- else -%}{%- assign img_join = '?' -%}{%- endif -%}
+                  <div class="ws-mm__pitem">
+                    <a class="ws-mm__link ws-mm__link--l2" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                    <a class="ws-mm__pimage" href="{{ child.url }}" tabindex="-1" aria-hidden="true">
+                      {%- # theme-check-disable RemoteAsset -%}
+                      <img src="{{ child_img | append: img_join | append: 'width=300' }}" alt="{{ child.title | escape }}" width="150" height="150" loading="lazy">
+                      {%- # theme-check-enable RemoteAsset -%}
+                    </a>
+                  </div>
+                {%- elsif child.links.size > 0 -%}
                   <a class="ws-mm__link ws-mm__link--l2" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
                   <ul role="list">
                     {%- for grandchild in child.links -%}
-                      <li><a class="ws-mm__link" href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
+                      <li><a class="ws-mm__link{% if grandchild.title contains '<b>' %} ws-mm__link--l2{% endif %}" href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | strip_html | escape }}</a></li>
                     {%- endfor -%}
                   </ul>
                 {%- elsif child.type == 'product_link' and child.object.featured_image != blank -%}
@@ -76,7 +97,18 @@
         <ul class="ws-dnav__list" role="list">
           {%- for child in child_links -%}
             <li>
-              {%- if child.links.size > 0 -%}
+              {%- liquid
+                # a sub-item whose only child is an image (an <img src="…"> tag or image link typed as the name) shows that image
+                assign child_img = ''
+                if child.links.size == 1
+                  assign img_title = child.links.first.title | strip
+                  assign img_test = img_title | downcase
+                  if img_test contains '<img' or img_test contains 'cdn.shopify.com' or img_test contains '/cdn/shop/'
+                    assign child_img = img_title | split: 'src="' | last | split: "src='" | last | split: '"' | first | split: "'" | first | strip
+                  endif
+                endif
+              -%}
+              {%- if child.links.size > 0 and child_img == blank -%}
                 {%- assign child_page = page_id | append: '-' | append: forloop.index -%}
                 <button type="button" class="ws-dnav__row" aria-expanded="false" aria-controls="{{ child_page }}" data-ws-dnav-open="{{ child_page }}">{{ child.title | escape }}{{ arrow }}</button>
               {%- else -%}
@@ -87,13 +119,24 @@
         </ul>
       </div>
       {%- for child in child_links -%}
-        {%- if child.links.size > 0 -%}
+        {%- liquid
+          # a sub-item whose only child is an image (an <img src="…"> tag or image link typed as the name) shows that image
+          assign child_img = ''
+          if child.links.size == 1
+            assign img_title = child.links.first.title | strip
+            assign img_test = img_title | downcase
+            if img_test contains '<img' or img_test contains 'cdn.shopify.com' or img_test contains '/cdn/shop/'
+              assign child_img = img_title | split: 'src="' | last | split: "src='" | last | split: '"' | first | split: "'" | first | strip
+            endif
+          endif
+        -%}
+        {%- if child.links.size > 0 and child_img == blank -%}
           {%- assign child_page = page_id | append: '-' | append: forloop.index -%}
           <div class="ws-dnav__sub" id="{{ child_page }}" hidden data-ws-dnav-sub>
             <button type="button" class="ws-dnav__back" data-ws-dnav-back="{{ page_id }}">{{ back_arrow }}{{ child.title | escape }}</button>
             <ul class="ws-dnav__list" role="list">
               {%- for grandchild in child.links -%}
-                <li><a class="ws-dnav__row" href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
+                <li><a class="ws-dnav__row{% if grandchild.title contains '<b>' %} ws-dnav__row--bold{% endif %}" href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | strip_html | escape }}</a></li>
               {%- endfor -%}
             </ul>
           </div>

@@ -107,6 +107,7 @@
   list-style: none;
 }
 .ws-mm__grid ul { margin: 0; padding: 0; list-style: none; }
+.ws-mm__grid ul .ws-mm__link--l2 { margin-top: 12px; }
 
 .ws-mm__link {
   display: block;
@@ -164,6 +165,7 @@
   text-decoration: none;
   cursor: pointer;
 }
+.ws-dnav__row--bold { font-weight: 700; }
 .ws-dnav__row:hover, .ws-dnav__row:focus-visible { background: rgb(0 0 0 / 0.04); }
 .ws-dnav__arrow { position: absolute; top: 50%; right: 30px; width: 15px; height: 10px; transform: translateY(-50%); }
 

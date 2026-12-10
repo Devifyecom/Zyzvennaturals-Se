@@ -529,6 +529,25 @@
             "icon_3": "truck",
             "label_3": "Snabb leverans"
           }
+        },
+        "restock_ws": {
+          "type": "restock",
+          "settings": {
+            "heading": "Tillfälligt slut",
+            "text": "Lämna din e-post så meddelar vi dig när produkten finns i lager igen.",
+            "placeholder": "Din e-postadress",
+            "button_label": "Meddela mig",
+            "success_text": "Tack! Vi meddelar dig när produkten finns i lager igen."
+          }
+        },
+        "quality_ws": {
+          "type": "quality",
+          "settings": {
+            "heading": "Kvalitet & trygghet",
+            "coa_label": "Visa analyscertifikat (COA)",
+            "link": "",
+            "link_label": "Läs mer om vår kvalitet"
+          }
         }
       },
       "block_order": [
@@ -541,8 +560,10 @@
         "subscription",
         "stock",
         "buy_buttons",
+        "restock_ws",
         "delivery",
         "trust",
+        "quality_ws",
         "payment_icons",
         "benefits",
         "acc_info",

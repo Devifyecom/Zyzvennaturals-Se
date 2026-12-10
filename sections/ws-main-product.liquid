@@ -640,6 +640,82 @@
                 {%- endfor -%}
               </ul>
 
+            {%- when 'restock' -%}
+              {%- liquid
+                assign any_sold_out = false
+                for v in product.variants
+                  unless v.available
+                    assign any_sold_out = true
+                    break
+                  endunless
+                endfor
+              -%}
+              {%- if any_sold_out and product.gift_card? == false -%}
+                <ws-restock class="ws-pm__block ws-pm__restock" data-section-id="{{ section.id }}" {% if current_variant.available %}hidden{% endif %} {{ block.shopify_attributes }}>
+                  {%- assign restock_form_id = 'WsRestock-' | append: section.id -%}
+                  {%- form 'contact', id: restock_form_id, class: 'ws-pm__restock-form' -%}
+                    {%- if form.posted_successfully? -%}
+                      <p class="ws-pm__restock-done" role="status">{% render 'ws-icon', name: 'check', size: 16 %}<span>{{ b.success_text | escape }}</span></p>
+                    {%- else -%}
+                      <p class="ws-pm__restock-title">{{ b.heading | escape }}</p>
+                      {%- if b.text != blank -%}<p class="ws-pm__restock-text">{{ b.text | escape }}</p>{%- endif -%}
+                      {%- if form.errors -%}<p class="ws-pm__restock-error" role="alert">{{ form.errors | default_errors }}</p>{%- endif -%}
+                      <input type="hidden" name="contact[subject]" value="Restock request: {{ product.title | escape }}">
+                      <input type="hidden" name="contact[product]" value="{{ product.title | escape }}">
+                      <input type="hidden" name="contact[variant]" value="{{ current_variant.title | escape }}" data-ws-restock-variant>
+                      <input type="hidden" name="contact[product_url]" value="{{ shop.url }}{{ product.url }}">
+                      <input type="hidden" name="contact[tags]" value="restock">
+                      <div class="ws-pm__restock-row">
+                        <label class="visually-hidden" for="{{ restock_form_id }}-email">{{ b.placeholder | escape }}</label>
+                        <input id="{{ restock_form_id }}-email" class="ws-pm__restock-input" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ b.placeholder | escape }}">
+                        <button type="submit" class="ws-btn ws-btn--secondary ws-pm__restock-btn">{{ b.button_label | escape }}</button>
+                      </div>
+                    {%- endif -%}
+                  {%- endform -%}
+                </ws-restock>
+              {%- endif -%}
+
+            {%- when 'quality' -%}
+              {%- liquid
+                assign mf = product.metafields.custom
+                assign q_details = mf.ws_key_details
+                assign q_tests = mf.ws_quality_tests
+                assign q_badges = mf.ws_quality_badges
+                assign q_coa = mf.ws_coa
+                assign coa_url = blank
+                if q_coa != blank
+                  if q_coa.type == 'file_reference'
+                    assign coa_url = q_coa.value.url
+                  else
+                    assign coa_url = q_coa.value
+                  endif
+                endif
+              -%}
+              {%- if q_details != blank or q_tests != blank or q_badges != blank or coa_url != blank -%}
+                <div class="ws-pm__block ws-pm__quality" {{ block.shopify_attributes }}>
+                  <p class="ws-pm__quality-title">{% render 'ws-icon', name: 'shield', size: 18 %}<span>{{ b.heading | escape }}</span></p>
+                  {%- if q_details != blank -%}
+                    <div class="ws-pm__quality-details ws-rte">
+                      {%- if q_details.type == 'rich_text_field' -%}{{ q_details | metafield_tag }}{%- else -%}<p>{{ q_details.value | escape | newline_to_br }}</p>{%- endif -%}
+                    </div>
+                  {%- endif -%}
+                  {%- if q_tests != blank -%}
+                    <p class="ws-pm__quality-tests">{% render 'ws-icon', name: 'check', size: 14 %}<span>{{ q_tests.value | escape | newline_to_br }}</span></p>
+                  {%- endif -%}
+                  {%- if q_badges != blank -%}
+                    <ul class="ws-pm__quality-badges" role="list">
+                      {%- for badge in q_badges.value -%}<li>{{ badge | escape }}</li>{%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+                  {%- if coa_url != blank or b.link != blank -%}
+                    <p class="ws-pm__quality-links">
+                      {%- if coa_url != blank -%}<a href="{{ coa_url }}" target="_blank" rel="noopener">{{ b.coa_label | escape }}</a>{%- endif -%}
+                      {%- if b.link != blank -%}<a href="{{ b.link }}">{{ b.link_label | escape }}</a>{%- endif -%}
+                    </p>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
             {%- when 'text' -%}
               <div class="ws-pm__block ws-rte ws-pm__text ws-pm__text--{{ b.style }}" {{ block.shopify_attributes }}>{{ b.text }}</div>
 
@@ -655,6 +731,10 @@
 </ws-product>
 
 <script src="{{ 'ws-product.js' | asset_url }}" type="module" defer></script>
+{%- assign restock_blocks = section.blocks | where: 'type', 'restock' -%}
+{%- if restock_blocks.size > 0 -%}
+  <script src="{{ 'ws-restock.js' | asset_url }}" type="module" defer></script>
+{%- endif -%}
 {%- assign bundle_blocks = section.blocks | where: 'type', 'bundle' -%}
 {%- if bundle_blocks.size > 0 -%}
   <script src="{{ 'ws-bundle.js' | asset_url }}" type="module" defer></script>
@@ -1270,6 +1350,43 @@
     text-align: center;
   }
 
+  /* Restock request */
+  .ws-pm__restock { display: block; padding: 16px; border: 1px solid var(--ws-border); border-radius: 4px; }
+  .ws-pm__restock[hidden] { display: none; }
+  .ws-pm__restock-title { margin: 0; font-size: 15px; font-weight: 500; }
+  .ws-pm__restock-text { margin: 4px 0 0; color: var(--ws-muted); font-size: 13px; line-height: 1.5; }
+  .ws-pm__restock-row { display: flex; gap: 8px; margin-top: 12px; }
+  .ws-pm__restock-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--ws-border);
+    border-radius: 2px;
+    background: #fff;
+    color: var(--ws-fg);
+    font: inherit;
+    font-size: 14px;
+  }
+  .ws-pm__restock-btn { flex: 0 0 auto; height: 46px; }
+  .ws-pm__restock-done, .ws-pm__restock-error { display: flex; gap: 8px; align-items: center; margin: 0; font-size: 14px; }
+  .ws-pm__restock-error { margin-bottom: 8px; color: #8a1f1f; }
+  @media screen and (max-width: 420px) {
+    .ws-pm__restock-row { flex-direction: column; }
+  }
+
+  /* Quality & evidence */
+  .ws-pm__quality { padding: 16px; border-radius: 4px; background: color-mix(in srgb, var(--ws-fg) 4%, transparent); font-size: 14px; line-height: 1.55; }
+  .ws-pm__quality-title { display: flex; gap: 8px; align-items: center; margin: 0 0 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .ws-pm__quality-details p { margin: 0; }
+  .ws-pm__quality-details p + p, .ws-pm__quality-details ul { margin-top: 6px; }
+  .ws-pm__quality-tests { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 0; }
+  .ws-pm__quality-tests svg { flex: 0 0 auto; margin-top: 4px; }
+  .ws-pm__quality-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .ws-pm__quality-badges li { padding: 4px 10px; border: 1px solid var(--ws-border); border-radius: 999px; background: #fff; font-size: 12px; letter-spacing: 0.04em; }
+  .ws-pm__quality-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: 13px; }
+  .ws-pm__quality-links a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
   .ws-pm__text--small { font-size: 13px; }
   .ws-pm__text--muted { color: var(--ws-muted); font-size: 13px; }
 {% endstylesheet %}
@@ -1497,6 +1614,27 @@
           { "value": "award", "label": "Award" }, { "value": "truck", "label": "Truck" }, { "value": "leaf", "label": "Leaf" }, { "value": "heart", "label": "Heart" }
         ] },
         { "type": "text", "id": "label_3", "label": "Label 3", "default": "Snabb leverans" }
+      ]
+    },
+    {
+      "type": "restock", "name": "Restock request", "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Shows when the selected variant is sold out. Requests arrive as contact-form emails (tagged \"restock\") at the store's notification address." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Tillfälligt slut" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Lämna din e-post så meddelar vi dig när produkten finns i lager igen." },
+        { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Din e-postadress" },
+        { "type": "text", "id": "button_label", "label": "Button", "default": "Meddela mig" },
+        { "type": "text", "id": "success_text", "label": "Success message", "default": "Tack! Vi meddelar dig när produkten finns i lager igen." }
+      ]
+    },
+    {
+      "type": "quality", "name": "Quality & evidence", "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Reads product metafields: custom.ws_key_details (multi-line or rich text), custom.ws_quality_tests (text, e.g. \"Testad av Eurofins – tungmetaller\"), custom.ws_quality_badges (list of text, e.g. GMP, Vegansk) and custom.ws_coa (file or URL). Hidden when all are empty." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Kvalitet & trygghet" },
+        { "type": "text", "id": "coa_label", "label": "Certificate link label", "default": "Visa analyscertifikat (COA)" },
+        { "type": "url", "id": "link", "label": "Quality page link" },
+        { "type": "text", "id": "link_label", "label": "Quality page link label", "default": "Läs mer om vår kvalitet" }
       ]
     },
     {

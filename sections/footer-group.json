@@ -362,7 +362,7 @@
               "disabled": true,
               "settings": {
                 "menu": "help-1",
-                "heading": "Help",
+                "heading": "Hjälp",
                 "menu_spacing": 12,
                 "show_as_accordion": true,
                 "accordion_icon": "plus",

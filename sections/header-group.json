@@ -193,7 +193,6 @@
           "blocks": {}
         }
       },
-      "disabled": true,
       "settings": {
         "logo_position": "center",
         "menu_position": "left",
@@ -258,6 +257,7 @@
           "type": "card",
           "settings": {
             "menu_item": "Örtteer",
+            "image": "shopify://shop_images/pressure-balance-cardiovascular-circulation-blood-pressure-support-capsules1.jpg",
             "badge": "",
             "heading": "Örtteer för vardagen",
             "text": "Lösa örtteer att njuta av varje dag.",

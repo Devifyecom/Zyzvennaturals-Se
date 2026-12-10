@@ -237,12 +237,93 @@
         "collection_inverse_logo": false,
         "text_color_transparent_collection": ""
       }
+    },
+    "ws_mega_menu": {
+      "type": "ws-mega-menu",
+      "blocks": {
+        "card_hudvard": {
+          "type": "card",
+          "settings": {
+            "menu_item": "Hudvård",
+            "image": "",
+            "badge": "",
+            "heading": "Hudvård för alla hudtoner",
+            "text": "Ansiktsvård, kroppsvård och ögonvård med växtbaserade ingredienser.",
+            "link": "shopify://collections/all",
+            "link_label": "Handla hudvård"
+          }
+        },
+        "card_orttear": {
+          "type": "card",
+          "settings": {
+            "menu_item": "Örtteer",
+            "image": "",
+            "badge": "",
+            "heading": "Örtteer för vardagen",
+            "text": "Lösa örtteer att njuta av varje dag.",
+            "link": "shopify://collections/teas",
+            "link_label": "Handla örtteer"
+          }
+        },
+        "card_kosttillskott": {
+          "type": "card",
+          "settings": {
+            "menu_item": "Kosttillskott",
+            "image": "",
+            "badge": "",
+            "heading": "Kosttillskott",
+            "text": "Utvalda kosttillskott för din dagliga rutin.",
+            "link": "shopify://collections/supplements",
+            "link_label": "Handla kosttillskott"
+          }
+        },
+        "card_harvard": {
+          "type": "card",
+          "settings": {
+            "menu_item": "Hårvård",
+            "image": "",
+            "badge": "",
+            "heading": "Hårvård",
+            "text": "Schampo, balsam och håroljor för alla hårtyper.",
+            "link": "shopify://collections/all",
+            "link_label": "Handla hårvård"
+          }
+        },
+        "card_klimakteriet": {
+          "type": "card",
+          "settings": {
+            "menu_item": "Hudvård i klimakteriet",
+            "image": "",
+            "badge": "",
+            "heading": "Hud i klimakteriet",
+            "text": "Hudvård anpassad efter hudens förändringar.",
+            "link": "shopify://collections/menopause-skincare",
+            "link_label": "Upptäck"
+          }
+        }
+      },
+      "block_order": [
+        "card_hudvard",
+        "card_orttear",
+        "card_kosttillskott",
+        "card_harvard",
+        "card_klimakteriet"
+      ],
+      "settings": {
+        "text_position": "below",
+        "image_ratio": "4 / 5",
+        "card_width": 260,
+        "image_radius": 4,
+        "accent_color": "#000000",
+        "show_on_mobile": true
+      }
     }
   },
   "order": [
     "ws_announcement_bar_wKmLGE",
     "header_announcements_9jGBFp",
     "ws_announcement_bar_n7KETz",
-    "header_section"
+    "header_section",
+    "ws_mega_menu"
   ]
 }

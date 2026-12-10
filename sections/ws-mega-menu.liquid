@@ -1,0 +1,259 @@
+{%- comment -%}
+  WS · Mega menu images — adds lifestyle image cards to the header's dropdown menus, in the
+  style of editorial beauty shops: link columns on the left, 1–3 image cards on the right.
+  Lives in the header group, renders nothing visible by itself. Each card block names the top-level
+  menu item it belongs to (e.g. "Hudvård"); ws-mega-menu.js moves the cards into that item's
+  dropdown on desktop and below its links in the mobile drawer. Core header files stay unchanged.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign card_count = 0
+  for block in section.blocks
+    if block.settings.menu_item != blank
+      assign card_count = card_count | plus: 1
+    endif
+  endfor
+-%}
+
+{%- if card_count > 0 -%}
+  <ws-mega-menu
+    class="ws-mm"
+    hidden
+    style="--ws-mm-card-width: {{ s.card_width }}px; --ws-mm-radius: {{ s.image_radius }}px; --ws-mm-ratio: {{ s.image_ratio }}; --ws-mm-accent: {{ s.accent_color }};"
+    data-show-mobile="{{ s.show_on_mobile }}"
+  >
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      {%- if b.menu_item == blank -%}{%- continue -%}{%- endif -%}
+      {%- if b.image == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+      <template data-ws-mm-for="{{ b.menu_item | strip | downcase | escape }}">
+        <a
+          class="ws-mm__card ws-mm__card--{{ s.text_position }}"
+          href="{{ b.link | default: '#' }}"
+          {{ block.shopify_attributes }}
+        >
+          <span class="ws-mm__media">
+            {%- if b.image != blank -%}
+              {%- assign alt = b.image.alt | default: b.heading | escape -%}
+              {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 280px, 70vw', alt: alt, class: 'ws-mm__img' }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'ws-mm__img ws-mm__placeholder' }}
+            {%- endif -%}
+            {%- if b.badge != blank -%}<span class="ws-mm__badge">{{ b.badge | escape }}</span>{%- endif -%}
+          </span>
+          <span class="ws-mm__body">
+            {%- if b.heading != blank -%}<span class="ws-mm__heading">{{ b.heading | escape }}</span>{%- endif -%}
+            {%- if b.text != blank -%}<span class="ws-mm__text">{{ b.text | escape }}</span>{%- endif -%}
+            {%- if b.link_label != blank -%}
+              <span class="ws-mm__cta">{{ b.link_label | escape }}<svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14"><path d="M1 7h12M8 2l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span>
+            {%- endif -%}
+          </span>
+        </a>
+      </template>
+    {%- endfor -%}
+  </ws-mega-menu>
+  <script src="{{ 'ws-mega-menu.js' | asset_url }}" type="module" defer></script>
+{%- endif -%}
+
+{% stylesheet %}
+  /* ---------- desktop dropdown: links left, cards right ---------- */
+  .header-menu .mega-menu__grid.ws-mm__grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 56px;
+  }
+
+  .header-menu .mega-menu__grid.ws-mm__grid > .mega-menu__list {
+    flex: 1 1 auto;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-column: auto;
+    min-width: 0;
+  }
+
+  /* the image cards replace Horizon's featured products/collections in that dropdown */
+  .header-menu .mega-menu__grid.ws-mm__grid .mega-menu__content { display: none; }
+
+  .ws-mm__cards {
+    display: grid;
+    flex: 0 0 auto;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--ws-mm-card-width, 260px);
+    gap: 20px;
+  }
+
+  .ws-mm__card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .ws-mm__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--ws-mm-ratio, 4 / 5);
+    border-radius: var(--ws-mm-radius, 4px);
+    background: rgb(0 0 0 / 0.05);
+  }
+
+  .ws-mm__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .ws-mm__placeholder { fill: rgb(0 0 0 / 0.2); }
+  .ws-mm__card:hover .ws-mm__img { transform: scale(1.04); }
+
+  .ws-mm__badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #fff;
+    color: #000;
+    font-family: var(--font-body--family);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .ws-mm__body { display: flex; flex-direction: column; gap: 4px; }
+
+  .ws-mm__heading {
+    font-family: var(--font-heading--family);
+    font-weight: var(--font-heading--weight, 400);
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .ws-mm__text {
+    color: rgb(var(--color-foreground-rgb, 0 0 0) / 0.7);
+    font-family: var(--font-body--family);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .ws-mm__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    color: var(--ws-mm-accent, currentColor);
+    font-family: var(--font-body--family);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .ws-mm__cta svg { transition: transform 0.3s ease; }
+  .ws-mm__card:hover .ws-mm__cta svg { transform: translateX(4px); }
+
+  /* text on the image */
+  .ws-mm__card--overlay { position: relative; gap: 0; }
+
+  .ws-mm__card--overlay .ws-mm__media::after {
+    content: '';
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent);
+    pointer-events: none;
+  }
+
+  .ws-mm__card--overlay .ws-mm__body {
+    position: absolute;
+    right: 18px;
+    bottom: 16px;
+    left: 18px;
+    color: #fff;
+  }
+
+  .ws-mm__card--overlay .ws-mm__text,
+  .ws-mm__card--overlay .ws-mm__cta { color: rgb(255 255 255 / 0.9); }
+
+  /* smooth reveal when the dropdown opens */
+  .menu-list__submenu .ws-mm__card {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .menu-list__submenu[data-active] .ws-mm__card { opacity: 1; transform: none; }
+  .menu-list__submenu[data-active] .ws-mm__card:nth-child(2) { transition-delay: 0.07s; }
+  .menu-list__submenu[data-active] .ws-mm__card:nth-child(3) { transition-delay: 0.14s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .menu-list__submenu .ws-mm__card { transform: none; transition: opacity 0.2s ease; }
+    .ws-mm__img, .ws-mm__cta svg { transition: none; }
+  }
+
+  /* narrow desktops: fewer, smaller cards */
+  @media screen and (max-width: 1199px) {
+    .ws-mm__cards { grid-auto-columns: calc(var(--ws-mm-card-width, 260px) * 0.82); }
+    .ws-mm__cards .ws-mm__card:nth-child(n + 3) { display: none; }
+  }
+
+  /* ---------- mobile drawer: swipeable row under the links ---------- */
+  .ws-mm__cards--drawer {
+    grid-auto-columns: 62%;
+    gap: 12px;
+    margin: 8px 0 16px;
+    padding: 0 var(--drawer-padding, 20px) 4px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .ws-mm__cards--drawer::-webkit-scrollbar { display: none; }
+  .ws-mm__cards--drawer .ws-mm__card { scroll-snap-align: start; gap: 10px; }
+  .ws-mm__cards--drawer .ws-mm__heading { font-size: 17px; }
+  .ws-mm__cards--drawer .ws-mm__card--overlay .ws-mm__body { right: 12px; bottom: 12px; left: 12px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WS · Mega menu images",
+  "class": "ws-mega-menu-section",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "paragraph", "content": "Adds image cards to the header dropdowns. In each card, type the name of the top-level menu item it belongs to, exactly as it appears in the menu (e.g. Hudvård). Up to 3 cards per menu item. For dropdowns to open, the menu item needs sub-links in Navigation." },
+    { "type": "select", "id": "text_position", "label": "Card text", "default": "below", "options": [{ "value": "below", "label": "Below the image" }, { "value": "overlay", "label": "On the image" }] },
+    { "type": "select", "id": "image_ratio", "label": "Image shape", "default": "4 / 5", "options": [{ "value": "4 / 5", "label": "Portrait (4:5)" }, { "value": "3 / 4", "label": "Tall (3:4)" }, { "value": "1 / 1", "label": "Square" }, { "value": "16 / 9", "label": "Landscape" }] },
+    { "type": "range", "id": "card_width", "label": "Card width (desktop)", "min": 180, "max": 360, "step": 10, "unit": "px", "default": 260 },
+    { "type": "range", "id": "image_radius", "label": "Image corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 4 },
+    { "type": "color", "id": "accent_color", "label": "Link text colour", "default": "#000000" },
+    { "type": "checkbox", "id": "show_on_mobile", "label": "Show cards in the mobile menu", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Image card",
+      "settings": [
+        { "type": "text", "id": "menu_item", "label": "Menu item", "default": "Hudvård", "info": "Top-level menu title this card appears under." },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "badge", "label": "Badge", "info": "Optional, e.g. \"Nyhet\"." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Upptäck hudvård" },
+        { "type": "text", "id": "text", "label": "Short text" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "link_label", "label": "Link text", "default": "Handla nu" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WS · Mega menu images",
+      "blocks": [
+        { "type": "card", "settings": { "menu_item": "Hudvård", "heading": "Hudvård", "link_label": "Handla nu" } },
+        { "type": "card", "settings": { "menu_item": "Örtteer", "heading": "Örtteer", "link_label": "Handla nu" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

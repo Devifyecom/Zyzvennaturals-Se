@@ -1,0 +1,98 @@
+{
+  "sections": {
+    "main": {
+      "type": "ws-legal-page",
+      "blocks": {
+        "text_sv_1": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Personuppgiftsansvarig",
+            "content": "<p>Zyzven Naturals AB, organisationsnummer 559572-8196, Regeringsgatan 98 BV, 374 36 Karlshamn, är personuppgiftsansvarig för den behandling som beskrivs här. Du når oss på <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a>.</p>"
+          }
+        },
+        "text_sv_2": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Uppgifter, ändamål och rättslig grund",
+            "content": "<p>När du handlar behandlar vi ditt namn, dina kontakt- och leveransuppgifter samt order- och betalningsuppgifter för att hantera din beställning, leverera varorna och hantera returer. Den rättsliga grunden är att fullgöra avtalet med dig. Vi sparar de uppgifter som krävs enligt bokföringsreglerna för att fullgöra en rättslig förpliktelse. Frivilliga uppgifter markeras där de efterfrågas. Om du inte lämnar uppgifter som krävs för att vi ska kunna hantera din beställning kan vi inte genomföra köpet.</p><p>När du kontaktar kundservice använder vi uppgifterna du lämnar för att besvara din fråga och hantera ditt ärende. [Ange rättslig grund per typ av ärende och motivera eventuellt berättigat intresse.] Valfri statistik och marknadsföring via kakor och liknande teknik beskrivs i vår <a href=\"/pages/cookiepolicy\">cookiepolicy</a>.</p>"
+          }
+        },
+        "text_sv_3": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Mottagare och lagring",
+            "content": "<p>Vi delar uppgifter när det behövs med leverantörer av e-handelsplattform, betalning och leverans. [Ange aktuella mottagare eller kategorier för all behandling, inklusive övriga appar där det är relevant. Ange om uppgifter överförs utanför EU/EES, vilka skydd som används och hur en kopia kan fås. Ange lagringstider eller kriterier för varje ändamål.]</p>"
+          }
+        },
+        "text_sv_4": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Dina rättigheter",
+            "content": "<p>Du kan begära tillgång till dina personuppgifter och få felaktiga uppgifter rättade. Du kan också ha rätt till radering, begränsning, dataportabilitet eller att invända mot viss behandling. Du har rätt att invända mot direktmarknadsföring. Om vi behandlar uppgifter med ditt samtycke kan du när som helst återkalla det. Det påverkar inte den behandling som redan var laglig. Kontakta <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a> för att använda dina rättigheter. Du kan klaga hos Integritetsskyddsmyndigheten (IMY) på <a href=\"https://www.imy.se\" target=\"_blank\">www.imy.se</a>.</p>"
+          }
+        },
+        "text_en_5": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Data controller",
+            "content": "<p>Zyzven Naturals AB, company registration number 559572-8196, Regeringsgatan 98 BV, 374 36 Karlshamn, Sweden, is the controller for the processing described here. You can reach us at <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a>.</p>"
+          }
+        },
+        "text_en_6": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Data, purposes and lawful bases",
+            "content": "<p>When you shop, we process your name, contact and delivery details, and order and payment information to manage your order, deliver goods and handle returns. The lawful basis is performance of our contract with you. We keep the information required under bookkeeping rules to comply with a legal obligation. We identify optional information where we request it. If you do not give us the information needed to manage your order, we cannot complete your purchase.</p><p>When you contact customer service, we use the information you provide to answer your question and handle your request. [State the lawful basis for each type of enquiry and explain any legitimate interest relied upon.] Our <a href=\"/en/pages/cookiepolicy\">Cookie Policy</a> describes optional analytics and marketing using cookies and similar technologies.</p>"
+          }
+        },
+        "text_en_7": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Recipients and retention",
+            "content": "<p>We share information as necessary with providers of e-commerce, payment and delivery services. [Identify actual recipients or categories for all processing, including other relevant apps. State whether data transfers outside the EU/EEA occur, the safeguards used and how to obtain a copy. State retention periods or criteria for each purpose.]</p>"
+          }
+        },
+        "text_en_8": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Your rights",
+            "content": "<p>You can request access to your personal data and correction of inaccurate data. You may also have rights to erasure, restriction, portability or to object to certain processing. You have the right to object to direct marketing. If we process data based on consent, you can withdraw it at any time. This does not affect the lawfulness of processing before withdrawal. Email <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a> to exercise your rights. You can complain to the Swedish Authority for Privacy Protection (IMY) at <a href=\"https://www.imy.se\" target=\"_blank\">www.imy.se</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_sv_1",
+        "text_sv_2",
+        "text_sv_3",
+        "text_sv_4",
+        "text_en_5",
+        "text_en_6",
+        "text_en_7",
+        "text_en_8"
+      ],
+      "settings": {
+        "show_title": true,
+        "title_sv": "Integritetspolicy och integritetsrättigheter",
+        "title_en": "Privacy policy and data rights",
+        "background_color": "",
+        "text_color": "",
+        "muted_color": "#4a4a4a",
+        "padding_top": 64,
+        "padding_bottom": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 56
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

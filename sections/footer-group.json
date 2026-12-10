@@ -589,6 +589,26 @@
         "padding-block-start": 20,
         "padding-block-end": 20
       }
+    },
+    "ws_legal_footer": {
+      "type": "ws-legal-footer",
+      "settings": {
+        "company_name": "Zyzven Naturals AB",
+        "street": "Regeringsgatan 98 BV",
+        "postal_city": "374 36 Karlshamn",
+        "seat": "Karlshamn",
+        "org_number": "559572-8196",
+        "vat_number": "SE559572819601",
+        "email": "info@zyzvennaturals.com",
+        "background_color": "#f4f1ec",
+        "text_color": "#333333",
+        "muted_color": "#4a4a4a",
+        "line_color": "#dfdfdf",
+        "padding_top": 28,
+        "padding_bottom": 24,
+        "padding_top_mobile": 24,
+        "padding_bottom_mobile": 20
+      }
     }
   },
   "order": [
@@ -596,6 +616,7 @@
     "divider_PNTRww",
     "section_3q7RrU",
     "divider_66MjrL",
+    "ws_legal_footer",
     "footer_utilities_jLGE8U"
   ]
 }

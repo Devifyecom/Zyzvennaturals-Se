@@ -1,0 +1,268 @@
+{%- comment -%}
+  WS · Withdrawal form ("Ångra köp här") — lets a customer (also guest customers) notify a
+  withdrawal from all or part of an order. Uses Shopify's contact form, so the notice arrives in the
+  store's email inbox. Before sending, the customer sees a summary of the notice and must tick an
+  explicit confirmation. After sending, the page shows a receipt with date and time that can be
+  printed or saved. Swedish or English is chosen from the visitor's language.
+  Note: Shopify's contact form does not email the customer; an emailed acknowledgement needs a
+  form/email app (see the setup notes).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign lang = 'sv'
+  if request.locale.iso_code contains 'en'
+    assign lang = 'en'
+  endif
+  assign root = routes.root_url
+  if root == '/'
+    assign root = ''
+  endif
+  assign returns_url = root | append: '/pages/leverans-retur-och-angerratt'
+  if s.returns_url != blank
+    assign returns_url = s.returns_url
+  endif
+
+  if lang == 'en'
+    assign t_title = 'Withdraw from your purchase here'
+    assign t_intro = 'Use this form to tell us you want to withdraw from all or part of your purchase on zyzvennaturals.se. You do not need to give a reason.'
+    assign t_name = 'Full name'
+    assign t_order = 'Order number'
+    assign t_scope = 'What does the withdrawal cover?'
+    assign t_all = 'Entire order'
+    assign t_some = 'Selected items'
+    assign t_items = 'Items and quantities'
+    assign t_items_hint = 'For example: 1 × Freja Balance Tea'
+    assign t_email = 'Email address for acknowledgement'
+    assign t_review = 'Your notice'
+    assign t_confirm = 'I confirm that I want to withdraw from my purchase of the items I have specified.'
+    assign t_button = 'Confirm and submit'
+    assign t_done_title = 'We have received your withdrawal notice'
+    assign t_done_received = 'We received your notice on'
+    assign t_done_order = 'Order number'
+    assign t_done_covers = 'Your notice covers'
+    assign t_done_keep = 'Please keep this acknowledgement for your records.'
+    assign t_done_see = 'See'
+    assign t_returns = 'Delivery, Returns and Right of Withdrawal'
+    assign t_done_see_after = 'for information on returning the goods.'
+    assign t_print = 'Print or save acknowledgement'
+    assign t_subject = 'Withdrawal notice'
+    assign k_order = 'Order number'
+    assign k_scope = 'Withdrawal covers'
+    assign k_items = 'Items and quantities'
+    assign k_time = 'Submitted (customer local time)'
+  else
+    assign t_title = 'Ångra köp här'
+    assign t_intro = 'Använd formuläret för att meddela att du vill ångra hela eller delar av ditt köp på zyzvennaturals.se. Du behöver inte ange något skäl.'
+    assign t_name = 'Fullständigt namn'
+    assign t_order = 'Ordernummer'
+    assign t_scope = 'Vad gäller ångern?'
+    assign t_all = 'Hela beställningen'
+    assign t_some = 'Valda varor'
+    assign t_items = 'Varor och antal'
+    assign t_items_hint = 'Till exempel: 1 × Freja Balance Tea'
+    assign t_email = 'E-postadress för mottagningsbevis'
+    assign t_review = 'Ditt meddelande'
+    assign t_confirm = 'Jag bekräftar att jag vill ångra köpet av de varor jag angett.'
+    assign t_button = 'Bekräfta och skicka'
+    assign t_done_title = 'Vi har tagit emot ditt meddelande om ångrat köp'
+    assign t_done_received = 'Vi tog emot ditt meddelande den'
+    assign t_done_order = 'Beställningsnummer'
+    assign t_done_covers = 'Meddelandet gäller'
+    assign t_done_keep = 'Spara gärna detta mottagningsbevis.'
+    assign t_done_see = 'Se'
+    assign t_returns = 'Leverans, retur och ångerrätt'
+    assign t_done_see_after = 'för information om hur du returnerar varorna.'
+    assign t_print = 'Skriv ut eller spara mottagningsbevis'
+    assign t_subject = 'Ångrat köp'
+    assign k_order = 'Ordernummer'
+    assign k_scope = 'Ångern gäller'
+    assign k_items = 'Varor och antal'
+    assign k_time = 'Skickat (kundens lokala tid)'
+  endif
+  assign form_id = 'ws-withdraw-' | append: section.id
+-%}
+{% render 'ws-assets' %}
+<section class="ws-section ws-withdraw" style="{% render 'ws-section-style', settings: s %}">
+  <div class="ws-container">
+    <div class="ws-withdraw__inner">
+      {%- form 'contact', id: form_id, class: 'ws-withdraw__form', data-ws-withdraw: '' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="ws-withdraw__receipt" data-ws-withdraw-receipt tabindex="-1">
+            <h1 class="ws-heading ws-withdraw__title">{{ t_done_title }}</h1>
+            <p>{{ t_done_received }} <strong data-ws-r="time">{{ 'now' | date: '%Y-%m-%d %H:%M' }}</strong>.</p>
+            <dl class="ws-withdraw__summary">
+              <dt>{{ t_done_order }}</dt><dd data-ws-r="order">–</dd>
+              <dt>{{ t_done_covers }}</dt><dd data-ws-r="covers">–</dd>
+              <dt>{{ t_name }}</dt><dd data-ws-r="name">–</dd>
+              <dt>{{ t_email }}</dt><dd data-ws-r="email">–</dd>
+            </dl>
+            <p>{{ t_done_keep }} {{ t_done_see }} <a href="{{ returns_url }}">{{ t_returns }}</a> {{ t_done_see_after }}</p>
+            <button type="button" class="ws-btn ws-withdraw__btn ws-withdraw__print" data-ws-print>{{ t_print }}</button>
+          </div>
+        {%- else -%}
+          <h1 class="ws-heading ws-withdraw__title">{{ s.title | default: t_title }}</h1>
+          <p class="ws-withdraw__intro">{{ t_intro }}</p>
+          {%- if form.errors -%}
+            <div class="ws-withdraw__errors" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <input type="hidden" name="contact[subject]" value="{{ t_subject }}">
+          <input type="hidden" name="contact[{{ k_time }}]" value="" data-ws-time>
+          <div class="ws-withdraw__field">
+            <label for="{{ form_id }}-name">{{ t_name }}</label>
+            <input id="{{ form_id }}-name" type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}" data-ws-f="name">
+          </div>
+          <div class="ws-withdraw__field">
+            <label for="{{ form_id }}-order">{{ t_order }}</label>
+            <input id="{{ form_id }}-order" type="text" name="contact[{{ k_order }}]" required inputmode="text" placeholder="#1001" data-ws-f="order">
+          </div>
+          <fieldset class="ws-withdraw__field ws-withdraw__scope">
+            <legend>{{ t_scope }}</legend>
+            <label><input type="radio" name="contact[{{ k_scope }}]" value="{{ t_all }}" checked data-ws-f="scope"> {{ t_all }}</label>
+            <label><input type="radio" name="contact[{{ k_scope }}]" value="{{ t_some }}" data-ws-f="scope"> {{ t_some }}</label>
+          </fieldset>
+          <div class="ws-withdraw__field" data-ws-items hidden>
+            <label for="{{ form_id }}-items">{{ t_items }}</label>
+            <textarea id="{{ form_id }}-items" name="contact[{{ k_items }}]" rows="3" placeholder="{{ t_items_hint }}" data-ws-f="items"></textarea>
+          </div>
+          <div class="ws-withdraw__field">
+            <label for="{{ form_id }}-email">{{ t_email }}</label>
+            <input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" required spellcheck="false" value="{{ form.email }}" data-ws-f="email">
+          </div>
+
+          <div class="ws-withdraw__review" aria-live="polite">
+            <p class="ws-withdraw__review-title">{{ t_review }}</p>
+            <dl class="ws-withdraw__summary">
+              <dt>{{ t_name }}</dt><dd data-ws-v="name">–</dd>
+              <dt>{{ t_order }}</dt><dd data-ws-v="order">–</dd>
+              <dt>{{ t_done_covers }}</dt><dd data-ws-v="covers">{{ t_all }}</dd>
+              <dt>{{ t_email }}</dt><dd data-ws-v="email">–</dd>
+            </dl>
+          </div>
+
+          <label class="ws-withdraw__confirm">
+            <input type="checkbox" name="contact[{{ t_confirm }}]" value="✓" required>
+            <span>{{ t_confirm }}</span>
+          </label>
+          <button type="submit" class="ws-btn ws-withdraw__btn">{{ t_button }}</button>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const form = document.getElementById({{ form_id | json }});
+    if (!form) return;
+    const KEY = 'ws-withdraw-notice';
+    const receipt = form.querySelector('[data-ws-withdraw-receipt]');
+    if (receipt) {
+      try {
+        const data = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+        if (data) {
+          for (const [k, v] of Object.entries(data)) {
+            const el = receipt.querySelector(`[data-ws-r="${k}"]`);
+            if (el && v) el.textContent = v;
+          }
+        }
+      } catch (e) {}
+      receipt.querySelector('[data-ws-print]')?.addEventListener('click', () => window.print());
+      receipt.focus({ preventScroll: true });
+      receipt.scrollIntoView({ block: 'start' });
+      return;
+    }
+    const field = (n) => form.querySelector(`[data-ws-f="${n}"]`);
+    const itemsWrap = form.querySelector('[data-ws-items]');
+    const itemsField = field('items');
+    const scope = () => form.querySelector('[data-ws-f="scope"]:checked');
+    const all = {{ t_all | json }};
+    const update = () => {
+      const some = scope() && scope().value !== all;
+      itemsWrap.hidden = !some;
+      itemsField.required = some;
+      const covers = some ? (itemsField.value.trim() || '–') : all;
+      const set = (k, v) => { const el = form.querySelector(`[data-ws-v="${k}"]`); if (el) el.textContent = v || '–'; };
+      set('name', field('name').value.trim());
+      set('order', field('order').value.trim());
+      set('covers', covers);
+      set('email', field('email').value.trim());
+      return covers;
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    update();
+    form.addEventListener('submit', () => {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      const time = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      form.querySelector('[data-ws-time]').value = time;
+      try {
+        sessionStorage.setItem(KEY, JSON.stringify({ time, order: field('order').value.trim(), covers: update(), name: field('name').value.trim(), email: field('email').value.trim() }));
+      } catch (e) {}
+    });
+  })();
+</script>
+
+{% stylesheet %}
+  .ws-withdraw__inner { max-width: 40rem; margin: 0 auto; }
+  .ws-withdraw__title { margin: 0 0 16px; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; }
+  .ws-withdraw__intro { margin: 0 0 28px; font-size: 16px; line-height: 1.7; }
+  .ws-withdraw__field { display: grid; gap: 6px; margin: 0 0 18px; padding: 0; border: 0; }
+  .ws-withdraw__field label, .ws-withdraw__field legend { font-size: 14px; font-weight: 500; }
+  .ws-withdraw__field input[type='text'], .ws-withdraw__field input[type='email'], .ws-withdraw__field textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--ws-border, #dfdfdf);
+    border-radius: 0;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 16px;
+  }
+  .ws-withdraw__field input:focus-visible, .ws-withdraw__field textarea:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+  .ws-withdraw__scope { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .ws-withdraw__scope legend { margin-bottom: 8px; }
+  .ws-withdraw__scope label { display: inline-flex; align-items: center; gap: 8px; font-weight: 400; font-size: 15px; }
+  .ws-withdraw__review { margin: 8px 0 18px; padding: 18px 20px; background: var(--ws-surface, #f6f4ee); }
+  .ws-withdraw__review-title { margin: 0 0 10px; font-weight: 600; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ws-withdraw__summary { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 16px; font-size: 15px; }
+  .ws-withdraw__summary dt { color: var(--ws-muted, #4a4a4a); }
+  .ws-withdraw__summary dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+  .ws-withdraw__review .ws-withdraw__summary { margin: 0; }
+  .ws-withdraw__confirm { display: flex; align-items: flex-start; gap: 10px; margin: 0 0 22px; font-size: 15px; line-height: 1.5; }
+  .ws-withdraw__confirm input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; }
+  .ws-withdraw__btn { background: var(--ws-btn-bg); color: var(--ws-btn-fg); }
+  .ws-withdraw__errors { margin: 0 0 18px; padding: 12px 14px; border: 1px solid #b3261e; color: #b3261e; }
+  .ws-withdraw__receipt { outline: none; font-size: 16px; line-height: 1.7; }
+  .ws-withdraw__receipt a { color: inherit; text-underline-offset: 3px; }
+
+  @media screen and (max-width: 749px) {
+    .ws-withdraw__summary { grid-template-columns: 1fr; gap: 0; }
+    .ws-withdraw__summary dd { margin-bottom: 8px; }
+    .ws-withdraw__btn { width: 100%; }
+  }
+
+  @media print {
+    .ws-withdraw__print { display: none; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WS · Withdrawal form",
+  "class": "ws-withdraw-section",
+  "settings": [
+    { "type": "paragraph", "content": "Swedish or English text is chosen automatically from the visitor's language. Notices arrive in the store's email inbox (Settings → Notifications → Sender email)." },
+    { "type": "text", "id": "title", "label": "Title", "info": "Empty = \"Ångra köp här\" / \"Withdraw from your purchase here\"" },
+    { "type": "url", "id": "returns_url", "label": "Returns page link", "info": "Empty = /pages/leverans-retur-och-angerratt" },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "color", "id": "text_color", "label": "Text" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "presets": [{ "name": "WS · Withdrawal form" }]
+}
+{% endschema %}

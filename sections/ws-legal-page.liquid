@@ -1,0 +1,143 @@
+{%- comment -%}
+  WS · Legal page — policy and information pages (Köpvillkor, Leverans/retur/ångerrätt,
+  Integritetspolicy, Cookiepolicy, Kontakt). Every block has a language: "Swedish" blocks show on
+  the Swedish store, "English" blocks on /en, "Both" everywhere. So both versions live in one
+  template and no separate translation is needed.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign lang = 'sv'
+  if request.locale.iso_code contains 'en'
+    assign lang = 'en'
+  endif
+  if lang == 'en'
+    assign title = s.title_en | default: page.title
+    assign th = 'Name|Provider|Purpose|Category|Duration|Third-party access' | split: '|'
+  else
+    assign title = s.title_sv | default: page.title
+    assign th = 'Namn|Leverantör|Ändamål|Kategori|Lagringstid|Åtkomst för tredje part' | split: '|'
+  endif
+-%}
+{% render 'ws-assets' %}
+<section class="ws-section ws-legal" style="{% render 'ws-section-style', settings: s %} --ws-legal-muted: {{ s.muted_color }};">
+  <div class="ws-container">
+    <div class="ws-legal__inner">
+      {%- if title != blank and s.show_title -%}
+        <h1 class="ws-heading ws-legal__title">{{ title | escape }}</h1>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        {%- assign bl = block.settings.language | default: 'all' -%}
+        {%- if bl != 'all' and bl != lang -%}{%- continue -%}{%- endif -%}
+        {%- case block.type -%}
+          {%- when 'text' -%}
+            <div class="ws-legal__block" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<h2 class="ws-legal__heading">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+              {%- if block.settings.content != blank -%}<div class="ws-rte ws-legal__text">{{ block.settings.content }}</div>{%- endif -%}
+            </div>
+          {%- when 'cookie_table' -%}
+            <div class="ws-legal__block" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<h2 class="ws-legal__heading">{{ block.settings.heading | escape }}</h2>{%- endif -%}
+              <div class="ws-legal__table-wrap">
+                <table class="ws-legal__table">
+                  <thead><tr>{%- for h in th -%}<th scope="col">{{ h }}</th>{%- endfor -%}</tr></thead>
+                  <tbody>
+                    {%- assign rows = block.settings.rows | newline_to_br | split: '<br />' -%}
+                    {%- for row in rows -%}
+                      {%- assign r = row | strip -%}
+                      {%- if r == blank -%}{%- continue -%}{%- endif -%}
+                      {%- assign cells = r | split: '|' -%}
+                      <tr>
+                        {%- for n in (0..5) -%}
+                          {%- assign cell = cells[n] | strip -%}
+                          {%- if n == 0 -%}<th scope="row"><code>{{ cell | escape }}</code></th>{%- else -%}<td data-label="{{ th[n] }}">{{ cell | escape }}</td>{%- endif -%}
+                        {%- endfor -%}
+                      </tr>
+                    {%- endfor -%}
+                  </tbody>
+                </table>
+              </div>
+              {%- if block.settings.note != blank -%}<div class="ws-rte ws-legal__note">{{ block.settings.note }}</div>{%- endif -%}
+            </div>
+          {%- when 'cookie_button' -%}
+            <div class="ws-legal__block" {{ block.shopify_attributes }}>
+              <a class="ws-btn ws-legal__btn" href="#" data-ws-cookie-settings role="button">{{ block.settings.label | escape }}</a>
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% render 'ws-cookie-settings-script' %}
+
+{% stylesheet %}
+  .ws-legal__inner { max-width: 46rem; margin: 0 auto; }
+  .ws-legal__title { margin: 0 0 28px; font-size: clamp(30px, 4vw, 44px); line-height: 1.15; }
+  .ws-legal__block + .ws-legal__block { margin-top: 30px; }
+  .ws-legal__heading { margin: 0 0 10px; font-family: var(--ws-font-heading); font-size: 21px; font-weight: var(--ws-font-heading-weight, 400); line-height: 1.3; }
+  .ws-legal__text { font-size: 16px; line-height: 1.7; }
+  .ws-legal__text ul { margin: 0 0 1em; padding-left: 1.2em; }
+  .ws-legal__note { margin-top: 12px; color: var(--ws-legal-muted, inherit); font-size: 14px; }
+  .ws-legal__btn { background: var(--ws-btn-bg); color: var(--ws-btn-fg); }
+  .ws-legal__table-wrap { overflow-x: auto; }
+  .ws-legal__table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+  .ws-legal__table th, .ws-legal__table td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--ws-border, #dfdfdf); text-align: left; vertical-align: top; }
+  .ws-legal__table thead th { font-weight: 600; }
+  .ws-legal__table code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+
+  @media screen and (max-width: 749px) {
+    .ws-legal__table thead { display: none; }
+    .ws-legal__table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--ws-border, #dfdfdf); }
+    .ws-legal__table th, .ws-legal__table td { display: block; padding: 2px 0; border: 0; }
+    .ws-legal__table td::before { content: attr(data-label) ': '; color: var(--ws-legal-muted, inherit); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WS · Legal page",
+  "class": "ws-legal-section",
+  "settings": [
+    { "type": "checkbox", "id": "show_title", "label": "Show title", "default": true },
+    { "type": "text", "id": "title_sv", "label": "Title (Swedish)", "info": "Empty = the page title" },
+    { "type": "text", "id": "title_en", "label": "Title (English)", "info": "Empty = the page title" },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "color", "id": "text_color", "label": "Text" },
+    { "type": "color", "id": "muted_color", "label": "Secondary text", "default": "#4A4A4A" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 56 }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        { "type": "select", "id": "language", "label": "Language", "options": [{ "value": "sv", "label": "Swedish" }, { "value": "en", "label": "English" }, { "value": "all", "label": "Both" }], "default": "sv" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "richtext", "id": "content", "label": "Text" }
+      ]
+    },
+    {
+      "type": "cookie_table",
+      "name": "Cookie list",
+      "settings": [
+        { "type": "select", "id": "language", "label": "Language", "options": [{ "value": "sv", "label": "Swedish" }, { "value": "en", "label": "English" }, { "value": "all", "label": "Both" }], "default": "sv" },
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "textarea", "id": "rows", "label": "Cookies", "info": "One cookie per line: name | provider | purpose | category | duration | third-party access" },
+        { "type": "richtext", "id": "note", "label": "Note under the list" }
+      ]
+    },
+    {
+      "type": "cookie_button",
+      "name": "Cookie settings button",
+      "limit": 2,
+      "settings": [
+        { "type": "select", "id": "language", "label": "Language", "options": [{ "value": "sv", "label": "Swedish" }, { "value": "en", "label": "English" }, { "value": "all", "label": "Both" }], "default": "sv" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Cookieinställningar" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "WS · Legal page" }]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+{
+  "sections": {
+    "main": {
+      "type": "ws-withdrawal-form",
+      "settings": {
+        "title": "",
+        "returns_url": "",
+        "background_color": "",
+        "text_color": "",
+        "padding_top": 64,
+        "padding_bottom": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 56
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

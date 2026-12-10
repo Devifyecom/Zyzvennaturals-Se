@@ -1,0 +1,80 @@
+{
+  "sections": {
+    "main": {
+      "type": "ws-legal-page",
+      "blocks": {
+        "text_sv_1": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "",
+            "content": "<p>Nödvändiga kakor används för att webbplatsens grundläggande funktioner ska fungera. Statistikkakor hjälper oss att förstå hur webbplatsen används. Marknadsföringskakor används för att mäta annonsering och, där det är aktuellt, anpassa annonser. Valfria kakor används först efter ditt samtycke.</p><p>Du kan när som helst ändra dina val via Cookieinställningar i sidfoten eller med knappen nedan. I kaklistan nedan ser du namn, leverantör, ändamål, lagringstid och om en tredje part får tillgång.</p>"
+          }
+        },
+        "cookie_button_sv_2": {
+          "type": "cookie_button",
+          "settings": {
+            "language": "sv",
+            "label": "Cookieinställningar"
+          }
+        },
+        "cookie_table_sv_3": {
+          "type": "cookie_table",
+          "settings": {
+            "language": "sv",
+            "heading": "Kaklista",
+            "rows": "_shopify_essential | Shopify | Gör att webbplatsen, varukorgen, kundkontot och kassan fungerar | Nödvändig | 1 år | Shopify (e-handelsplattform)\n_shopify_cmp | Shopify | Sparar dina val i cookieinställningarna | Nödvändig | 1 år | Shopify (e-handelsplattform)\nlocalization | Shopify | Sparar valt land och språk | Nödvändig | 1 år | Shopify (e-handelsplattform)\ncart_currency | Shopify | Sparar varukorgens valuta | Nödvändig | 14 dagar | Shopify (e-handelsplattform)\n_shop_app_essential | Shopify (shop.app) | Shop Pay och inloggning med Shop | Nödvändig | 1 år | Shopify (shop.app)\n_shopify_analytics | Shopify | Statistik över hur webbplatsen används | Statistik | 1 år | Shopify (e-handelsplattform)\n_shopify_marketing | Shopify | Mätning av annonsering | Marknadsföring | 1 år | Shopify (e-handelsplattform)",
+            "note": "<p>Senast uppdaterad 10 december 2026.</p>"
+          }
+        },
+        "text_en_4": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "",
+            "content": "<p>Essential cookies enable the site's basic features. Analytics cookies help us understand how the site is used. Marketing cookies are used to measure advertising and, where applicable, personalise ads. We use optional cookies only with your consent.</p><p>You can change your choices at any time through Cookie Settings in the footer or with the button below. The cookie list below shows the name, provider, purpose, duration and whether a third party has access.</p>"
+          }
+        },
+        "cookie_button_en_5": {
+          "type": "cookie_button",
+          "settings": {
+            "language": "en",
+            "label": "Cookie Settings"
+          }
+        },
+        "cookie_table_en_6": {
+          "type": "cookie_table",
+          "settings": {
+            "language": "en",
+            "heading": "Cookie inventory",
+            "rows": "_shopify_essential | Shopify | Enables the website, cart, customer account and checkout to work | Essential | 1 year | Shopify (e-commerce platform)\n_shopify_cmp | Shopify | Stores your cookie settings | Essential | 1 year | Shopify (e-commerce platform)\nlocalization | Shopify | Stores the selected country and language | Essential | 1 year | Shopify (e-commerce platform)\ncart_currency | Shopify | Stores the cart currency | Essential | 14 days | Shopify (e-commerce platform)\n_shop_app_essential | Shopify (shop.app) | Shop Pay and sign-in with Shop | Essential | 1 year | Shopify (shop.app)\n_shopify_analytics | Shopify | Statistics on how the website is used | Analytics | 1 year | Shopify (e-commerce platform)\n_shopify_marketing | Shopify | Measuring advertising | Marketing | 1 year | Shopify (e-commerce platform)",
+            "note": "<p>Last updated 10 December 2026.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_sv_1",
+        "cookie_button_sv_2",
+        "cookie_table_sv_3",
+        "text_en_4",
+        "cookie_button_en_5",
+        "cookie_table_en_6"
+      ],
+      "settings": {
+        "show_title": true,
+        "title_sv": "Cookiepolicy",
+        "title_en": "Cookie Policy",
+        "background_color": "",
+        "text_color": "",
+        "muted_color": "#4a4a4a",
+        "padding_top": 64,
+        "padding_bottom": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 56
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

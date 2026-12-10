@@ -1,0 +1,116 @@
+{
+  "sections": {
+    "main": {
+      "type": "ws-legal-page",
+      "blocks": {
+        "text_sv_1": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Leverans",
+            "content": "<p>Du ser vilka leveransalternativ som finns för din adress, beräknad leveranstid och fraktkostnad innan du slutför köpet. Kontakta <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a> om din beställning är försenad eller inte har kommit fram.</p>"
+          }
+        },
+        "text_sv_2": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Ångerrätt och retur",
+            "content": "<p>Du har normalt rätt att ångra köpet inom 14 dagar från den dag du eller någon du utsett tar emot varan. Om flera varor i samma beställning levereras separat räknas fristen från den dag den sista varan tas emot. Du behöver inte ange något skäl. Meddela oss innan fristen löper ut via <a href=\"/pages/angra-kop\">Ångra köp här</a>, via e-post eller genom att använda <a href=\"https://www.konsumentverket.se/fragor-och-svar/3208155/var-hittar-jag-angerblanketten/\" target=\"_blank\">Konsumentverkets standardblankett för ångerrätt</a>.</p><p>Skicka tillbaka varan inom 14 dagar från den dag du meddelat oss att du ångrar köpet. Returadress: [bekräftad returadress]. Returfrakt: [ange om kunden eller företaget betalar den direkta returkostnaden].</p><p>Ångerrätten gäller inte för varor som snabbt kan försämras eller bli för gamla. Den gäller inte heller för varor som av hälso- eller hygienskäl inte lämpligen kan återlämnas, om varan levererades förseglad och du har brutit förseglingen. Om du hanterar en vara mer än vad som krävs för att fastställa dess egenskaper och funktion kan du behöva ersätta en värdeminskning, förutsatt att du fått den information om ångerrätten som lagen kräver.</p>"
+          }
+        },
+        "text_sv_3": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Återbetalning",
+            "content": "<p>När du ångrar hela beställningen betalar vi tillbaka vad du betalat, inklusive kostnaden för vårt billigaste standardleveransalternativ. Vi återbetalar utan onödigt dröjsmål och senast 14 dagar efter att vi tog emot ditt meddelande. Vi får vänta tills vi fått tillbaka varan eller du visat att du skickat tillbaka den, beroende på vilket som sker först. Vi använder samma betalningssätt om du inte uttryckligen godkänner ett annat och tar ingen avgift för återbetalningen.</p>"
+          }
+        },
+        "text_sv_4": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Fel vara eller skadad leverans",
+            "content": "<p>Om du får fel vara eller om varan är skadad, mejla <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a>. Beskriv vad som hänt och ange gärna ditt ordernummer. Läs mer om reklamation under <a href=\"/pages/kopvillkor\">Köpvillkor</a>.</p>"
+          }
+        },
+        "text_sv_5": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Standardblankett för ångerrätt",
+            "content": "<p><a href=\"https://www.konsumentverket.se/fragor-och-svar/3208155/var-hittar-jag-angerblanketten/\" target=\"_blank\">Ladda ner Konsumentverkets standardblankett för ångerrätt</a></p>"
+          }
+        },
+        "text_en_6": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Delivery",
+            "content": "<p>Before you place your order, you will see the available delivery options for your address, the estimated delivery time and the shipping charge. If your order is late or has not arrived, email <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a>.</p>"
+          }
+        },
+        "text_en_7": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Right of withdrawal and returns",
+            "content": "<p>You normally have 14 days to withdraw from your purchase, starting on the day you or someone you designate receives the goods. If items in the same order are delivered separately, the period starts when the last item is received. You do not need to give a reason. Tell us before the deadline using <a href=\"/en/pages/angra-kop\">Withdraw from your purchase here</a>, by email or using the <a href=\"https://www.konsumentverket.se/fragor-och-svar/3208155/var-hittar-jag-angerblanketten/\" target=\"_blank\">Swedish Consumer Agency's standard withdrawal form</a>.</p><p>Send the goods back within 14 days after telling us you are withdrawing. Return address: [confirmed return address]. Return postage: [state whether the customer or the company pays direct return costs].</p><p>The right of withdrawal does not apply to goods liable to deteriorate or expire rapidly. It also does not apply to goods unsuitable for return for health or hygiene reasons if they were delivered sealed and you broke the seal. If you handle goods beyond what is necessary to establish their characteristics and functioning, you may be responsible for any loss in value, provided we gave you the legally required withdrawal information.</p>"
+          }
+        },
+        "text_en_8": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Refunds",
+            "content": "<p>If you withdraw from the whole order, we refund what you paid, including the cost of our least expensive standard delivery option. We refund without undue delay and within 14 days of receiving your notice. We may wait until we receive the goods or you provide evidence of sending them back, whichever happens first. We use your original payment method unless you expressly agree to another and charge no refund fee.</p>"
+          }
+        },
+        "text_en_9": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Wrong or damaged items",
+            "content": "<p>If you receive the wrong item or an item arrives damaged, email <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a>. Tell us what happened and include your order number if available. See <a href=\"/en/pages/kopvillkor\">Terms of Sale</a> for more information about faulty-goods claims.</p>"
+          }
+        },
+        "text_en_10": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Standard withdrawal form",
+            "content": "<p><a href=\"https://www.konsumentverket.se/fragor-och-svar/3208155/var-hittar-jag-angerblanketten/\" target=\"_blank\">Download the Swedish Consumer Agency's standard withdrawal form</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_sv_1",
+        "text_sv_2",
+        "text_sv_3",
+        "text_sv_4",
+        "text_sv_5",
+        "text_en_6",
+        "text_en_7",
+        "text_en_8",
+        "text_en_9",
+        "text_en_10"
+      ],
+      "settings": {
+        "show_title": true,
+        "title_sv": "Leverans, retur och ångerrätt",
+        "title_en": "Delivery, Returns and Right of Withdrawal",
+        "background_color": "",
+        "text_color": "",
+        "muted_color": "#4a4a4a",
+        "padding_top": 64,
+        "padding_bottom": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 56
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

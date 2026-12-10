@@ -1,0 +1,164 @@
+{%- comment -%}
+  WS · Legal footer — the company details (name, address, registered office, company and VAT
+  numbers, customer-service email) and the legal links required for zyzvennaturals.se. Shows the
+  Swedish or English wording automatically from the visitor's language. "Cookieinställningar"
+  reopens Shopify's cookie preferences (Settings → Customer privacy → Cookie banner).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign lang = 'sv'
+  if request.locale.iso_code contains 'en'
+    assign lang = 'en'
+  endif
+  assign root = routes.root_url
+  if root == '/'
+    assign root = ''
+  endif
+
+  if lang == 'en'
+    assign country = 'Sweden'
+    assign l_seat = 'Registered office'
+    assign l_org = 'Company registration number'
+    assign l_vat = 'VAT registration number'
+    assign l_service = 'Customer service'
+    assign t_contact = 'Contact'
+    assign t_terms = 'Terms of Sale'
+    assign t_returns = 'Delivery, Returns and Right of Withdrawal'
+    assign t_privacy = 'Privacy Policy'
+    assign t_cookies = 'Cookie Policy'
+    assign t_cookie_settings = 'Cookie Settings'
+    assign t_withdraw = 'Withdraw from your purchase here'
+    assign t_nav = 'Legal information'
+  else
+    assign country = 'Sverige'
+    assign l_seat = 'Styrelsens säte'
+    assign l_org = 'Organisationsnummer'
+    assign l_vat = 'Momsregistreringsnummer'
+    assign l_service = 'Kundservice'
+    assign t_contact = 'Kontakt'
+    assign t_terms = 'Köpvillkor'
+    assign t_returns = 'Leverans, retur och ångerrätt'
+    assign t_privacy = 'Integritetspolicy'
+    assign t_cookies = 'Cookiepolicy'
+    assign t_cookie_settings = 'Cookieinställningar'
+    assign t_withdraw = 'Ångra köp här'
+    assign t_nav = 'Juridisk information'
+  endif
+
+  assign u_contact = root | append: '/pages/contact'
+  assign u_terms = root | append: '/pages/kopvillkor'
+  assign u_returns = root | append: '/pages/leverans-retur-och-angerratt'
+  assign u_privacy = root | append: '/pages/integritetspolicy'
+  assign u_cookies = root | append: '/pages/cookiepolicy'
+  assign u_withdraw = root | append: '/pages/angra-kop'
+  if s.link_contact != blank
+    assign u_contact = s.link_contact
+  endif
+  if s.link_terms != blank
+    assign u_terms = s.link_terms
+  endif
+  if s.link_returns != blank
+    assign u_returns = s.link_returns
+  endif
+  if s.link_privacy != blank
+    assign u_privacy = s.link_privacy
+  endif
+  if s.link_cookies != blank
+    assign u_cookies = s.link_cookies
+  endif
+  if s.link_withdraw != blank
+    assign u_withdraw = s.link_withdraw
+  endif
+-%}
+{% render 'ws-assets' %}
+<section
+  class="ws-section ws-legal-footer"
+  style="{% render 'ws-section-style', settings: s %} --ws-lf-muted: {{ s.muted_color }}; --ws-lf-line: {{ s.line_color }};"
+>
+  <div class="ws-container">
+    <div class="ws-legal-footer__company">
+      <address class="ws-legal-footer__col">
+        <strong>{{ s.company_name | escape }}</strong><br>
+        {{ s.street | escape }}, {{ s.postal_city | escape }}, {{ country }}
+      </address>
+      <p class="ws-legal-footer__col">
+        {{ l_seat }}: {{ s.seat | escape }}<br>
+        {{ l_org }}: {{ s.org_number | escape }}<br>
+        {{ l_vat }}: {{ s.vat_number | escape }}
+      </p>
+      <p class="ws-legal-footer__col">
+        {{ l_service }}: <a href="mailto:{{ s.email | escape }}">{{ s.email | escape }}</a>
+      </p>
+    </div>
+    <nav class="ws-legal-footer__links" aria-label="{{ t_nav }}">
+      <ul role="list">
+        <li><a href="{{ u_contact }}">{{ t_contact }}</a></li>
+        <li><a href="{{ u_terms }}">{{ t_terms }}</a></li>
+        <li><a href="{{ u_returns }}">{{ t_returns }}</a></li>
+        <li><a href="{{ u_privacy }}">{{ t_privacy }}</a></li>
+        <li><a href="{{ u_cookies }}">{{ t_cookies }}</a></li>
+        <li><a href="{{ u_cookies }}" data-ws-cookie-settings>{{ t_cookie_settings }}</a></li>
+        <li><a href="{{ u_withdraw }}">{{ t_withdraw }}</a></li>
+      </ul>
+    </nav>
+  </div>
+</section>
+{% render 'ws-cookie-settings-script' %}
+
+{% stylesheet %}
+  .ws-legal-footer { font-family: var(--ws-font-body); font-size: 13px; line-height: 1.65; }
+  .ws-legal-footer__company {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, auto));
+    justify-content: space-between;
+    gap: 12px 40px;
+  }
+  .ws-legal-footer__col { margin: 0; color: var(--ws-lf-muted, inherit); font-style: normal; }
+  .ws-legal-footer__col strong { color: var(--ws-fg); font-weight: 600; }
+  .ws-legal-footer a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .ws-legal-footer__links { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ws-lf-line, rgb(0 0 0 / 0.12)); }
+  .ws-legal-footer__links ul { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 0; padding: 0; list-style: none; }
+  .ws-legal-footer__links li { display: inline-flex; align-items: center; }
+  .ws-legal-footer__links li + li::before { content: '·'; margin: 0 10px; color: var(--ws-lf-muted, inherit); }
+  .ws-legal-footer__links a { text-decoration: none; }
+  .ws-legal-footer__links a:hover { text-decoration: underline; }
+
+  @media screen and (max-width: 749px) {
+    .ws-legal-footer__company { grid-template-columns: 1fr; gap: 10px; }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WS · Legal footer",
+  "class": "ws-legal-footer-section",
+  "settings": [
+    { "type": "paragraph", "content": "Company details and legal links. Swedish or English wording is chosen automatically from the visitor's language." },
+    { "type": "header", "content": "Company" },
+    { "type": "text", "id": "company_name", "label": "Company name", "default": "Zyzven Naturals AB" },
+    { "type": "text", "id": "street", "label": "Street address", "default": "Regeringsgatan 98 BV" },
+    { "type": "text", "id": "postal_city", "label": "Postcode and city", "default": "374 36 Karlshamn" },
+    { "type": "text", "id": "seat", "label": "Registered office (styrelsens säte)", "default": "Karlshamn" },
+    { "type": "text", "id": "org_number", "label": "Company registration number", "default": "559572-8196" },
+    { "type": "text", "id": "vat_number", "label": "VAT registration number", "default": "SE559572819601" },
+    { "type": "text", "id": "email", "label": "Customer service email", "default": "info@zyzvennaturals.com" },
+    { "type": "header", "content": "Links", "info": "Leave empty to use the standard pages: /pages/contact, /pages/kopvillkor, /pages/leverans-retur-och-angerratt, /pages/integritetspolicy, /pages/cookiepolicy, /pages/angra-kop" },
+    { "type": "url", "id": "link_contact", "label": "Contact" },
+    { "type": "url", "id": "link_terms", "label": "Terms of Sale" },
+    { "type": "url", "id": "link_returns", "label": "Delivery, returns and right of withdrawal" },
+    { "type": "url", "id": "link_privacy", "label": "Privacy Policy" },
+    { "type": "url", "id": "link_cookies", "label": "Cookie Policy" },
+    { "type": "url", "id": "link_withdraw", "label": "Withdraw from your purchase" },
+    { "type": "header", "content": "Colours and spacing" },
+    { "type": "color", "id": "background_color", "label": "Background" },
+    { "type": "color", "id": "text_color", "label": "Text" },
+    { "type": "color", "id": "muted_color", "label": "Secondary text", "default": "#4A4A4A" },
+    { "type": "color", "id": "line_color", "label": "Divider", "default": "#DFDFDF" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 28 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding (mobile)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 24 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding (mobile)", "min": 0, "max": 80, "step": 4, "unit": "px", "default": 20 }
+  ],
+  "presets": [{ "name": "WS · Legal footer" }]
+}
+{% endschema %}

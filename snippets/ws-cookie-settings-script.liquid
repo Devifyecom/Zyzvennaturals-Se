@@ -1,0 +1,35 @@
+{%- doc -%}
+  Makes every element with [data-ws-cookie-settings] reopen Shopify's cookie preferences panel
+  (Settings → Customer privacy → Cookie banner). If the banner isn't available for the visitor's
+  region, the link falls back to its href (the Cookie Policy page).
+
+  @example
+  {% render 'ws-cookie-settings-script' %}
+{%- enddoc -%}
+<script>
+  (() => {
+    if (window.__wsCookieSettings) return;
+    window.__wsCookieSettings = true;
+    const open = () => {
+      if (window.privacyBanner && typeof window.privacyBanner.showPreferences === 'function') {
+        window.privacyBanner.showPreferences();
+        return true;
+      }
+      return false;
+    };
+    document.addEventListener('click', (event) => {
+      const link = event.target instanceof Element ? event.target.closest('[data-ws-cookie-settings]') : null;
+      if (!link) return;
+      if (open()) {
+        event.preventDefault();
+        return;
+      }
+      if (window.Shopify && typeof window.Shopify.loadFeatures === 'function') {
+        event.preventDefault();
+        window.Shopify.loadFeatures([{ name: 'consent-tracking-api', version: '0.1' }], () => {
+          if (!open() && link.getAttribute('href')) window.location.href = link.getAttribute('href');
+        });
+      }
+    });
+  })();
+</script>

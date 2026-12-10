@@ -1,0 +1,116 @@
+{
+  "sections": {
+    "main": {
+      "type": "ws-legal-page",
+      "blocks": {
+        "text_sv_1": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Säljare, betalning och leverans",
+            "content": "<p>Du handlar av Zyzven Naturals AB. Våra kontaktuppgifter finns under <a href=\"/pages/contact\">Kontakt</a>. Priser för leverans inom Sverige visas i SEK inklusive moms. Tillgängliga betalsätt, leveransalternativ, beräknad leveranstid, frakt och totalbelopp visas innan du slutför köpet. Efter beställningen skickar vi en orderbekräftelse via e-post.</p><p>Om din leverans är försenad eller saknas, kontakta oss på <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a>.</p>"
+          }
+        },
+        "text_sv_2": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Så beställer du",
+            "content": "<p>Lägg varorna i varukorgen och gå till kassan. Kontrollera varor, antal, kontaktuppgifter och leveransadress. Du kan ändra eller rätta uppgifterna innan du skickar beställningen. Kontrollera totalbeloppet, välj leveranssätt och betalningssätt och lägg sedan din beställning. Du kan läsa och spara köpvillkoren innan du beställer. Webbplatsen och köpvillkoren finns på svenska och engelska.</p>"
+          }
+        },
+        "text_sv_3": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Leverans, ångerrätt och retur",
+            "content": "<p>Villkoren för leverans, ångerrätt, returfrakt och återbetalning finns under <a href=\"/pages/leverans-retur-och-angerratt\">Leverans, retur och ångerrätt</a>.</p>"
+          }
+        },
+        "text_sv_4": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Fel på en vara",
+            "content": "<p>Om en vara är felaktig kan du ha rätt till reparation eller en ny vara. Beroende på omständigheterna kan du också ha rätt till prisavdrag, hävning av köpet eller ersättning enligt konsumentköplagen.</p>"
+          }
+        },
+        "text_sv_5": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Reklamation och tvist",
+            "content": "<p>Du kan reklamera ursprungliga fel i upp till tre år från att du tog emot varan. Kontakta oss inom skälig tid efter att du märkt felet. En reklamation inom två månader från att du märkte felet är alltid i rätt tid. Mejla <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a> med en beskrivning av felet och gärna ditt ordernummer. Vid en befogad reklamation står vi för nödvändiga fraktkostnader.</p><p>Om vi inte kommer överens kan du vända dig till Allmänna reklamationsnämnden (ARN), <a href=\"https://www.arn.se\" target=\"_blank\">www.arn.se</a>, Box 174, 101 23 Stockholm, om ärendet uppfyller ARN:s villkor. Du kan också vända dig till domstol.</p>"
+          }
+        },
+        "text_en_6": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Seller, payment and delivery",
+            "content": "<p>Your seller is Zyzven Naturals AB. Our details are on the <a href=\"/en/pages/contact\">Contact</a> page. Prices for delivery within Sweden are shown in SEK including VAT. Available payment and delivery options, estimated delivery time, shipping charges and the total price are shown before you place your order. After you order, we email an order confirmation.</p><p>If your delivery is late or missing, contact us at <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a>.</p>"
+          }
+        },
+        "text_en_7": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "How to order",
+            "content": "<p>Add the items to your cart and proceed to checkout. Review your items, quantities, contact details and delivery address. You can edit or correct these details before you submit the order. Review the total, select a delivery and payment method, then place your order. You can read and save these terms before ordering. The store and Terms of Sale are available in Swedish and English.</p>"
+          }
+        },
+        "text_en_8": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Delivery, withdrawal and returns",
+            "content": "<p>For delivery terms, statutory withdrawal, return postage and refunds, see <a href=\"/en/pages/leverans-retur-och-angerratt\">Delivery, Returns and Right of Withdrawal</a>.</p>"
+          }
+        },
+        "text_en_9": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Faulty goods",
+            "content": "<p>If an item is faulty, you may be entitled to a repair or replacement. Depending on the circumstances, you may also be entitled to a price reduction, cancellation of the purchase or compensation under the Swedish Consumer Sales Act.</p>"
+          }
+        },
+        "text_en_10": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Faulty goods and disputes",
+            "content": "<p>You can complain about faults that were present at delivery for up to three years after you received the goods. Contact us within a reasonable time of noticing the fault. A complaint within two months of noticing it is always on time. Email <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a>, describe the fault and include your order number if available. We cover necessary shipping costs for a valid faulty-goods claim.</p><p>If we cannot resolve your complaint, you may refer it to the Swedish National Board for Consumer Disputes (ARN), <a href=\"https://www.arn.se\" target=\"_blank\">www.arn.se</a>, Box 174, 101 23 Stockholm, Sweden, if its criteria are met. You may also bring a claim in court.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_sv_1",
+        "text_sv_2",
+        "text_sv_3",
+        "text_sv_4",
+        "text_sv_5",
+        "text_en_6",
+        "text_en_7",
+        "text_en_8",
+        "text_en_9",
+        "text_en_10"
+      ],
+      "settings": {
+        "show_title": true,
+        "title_sv": "Köpvillkor",
+        "title_en": "Terms of Sale",
+        "background_color": "",
+        "text_color": "",
+        "muted_color": "#4a4a4a",
+        "padding_top": 64,
+        "padding_bottom": 80,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 56
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

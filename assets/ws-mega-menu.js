@@ -136,7 +136,12 @@ class WsMegaMenu extends HTMLElement {
           this.showSub(root, opener.getAttribute('data-ws-dnav-open'), opener);
           return;
         }
-        if (target.closest('[data-ws-dnav-back]')) this.showMain(root);
+        const back = target.closest('[data-ws-dnav-back]');
+        if (!back) return;
+        const parent = back.getAttribute('data-ws-dnav-back');
+        const parentOpener = parent && root.querySelector(`[data-ws-dnav-open="${CSS.escape(parent)}"]`);
+        if (parentOpener) this.showSub(root, parent, parentOpener, true);
+        else this.showMain(root);
       },
       { signal }
     );
@@ -144,11 +149,21 @@ class WsMegaMenu extends HTMLElement {
     details?.addEventListener('toggle', () => details.open || this.showMain(root, true), { signal });
   }
 
-  showSub(root, id, opener) {
+  /** @param {boolean} [back] - Returning from a deeper page (third level) to this one */
+  showSub(root, id, opener, back = false) {
+    const from = root.querySelector('[data-ws-dnav-sub]:not([hidden])');
     root.querySelectorAll('[data-ws-dnav-sub]').forEach((sub) => (sub.hidden = sub.id !== id));
-    root.classList.remove('is-back');
+    root.classList.toggle('is-back', back);
+    if (back) setTimeout(() => root.classList.remove('is-back'), 300);
     root.classList.add('is-sub');
     opener.setAttribute('aria-expanded', 'true');
+    if (back && from) {
+      const deeper = root.querySelector(`[data-ws-dnav-open="${CSS.escape(from.id)}"]`);
+      deeper?.setAttribute('aria-expanded', 'false');
+      this.lastOpener = opener;
+      deeper?.focus({ preventScroll: true });
+      return;
+    }
     this.lastOpener = opener;
     root.closest('.menu-drawer, .menu-drawer__navigation')?.scrollTo?.({ top: 0 });
     root.querySelector(`#${CSS.escape(id)} [data-ws-dnav-back]`)?.focus({ preventScroll: true });
@@ -162,7 +177,7 @@ class WsMegaMenu extends HTMLElement {
     if (silent) return;
     root.classList.add('is-back');
     this.lastOpener?.focus({ preventScroll: true });
-    setTimeout(() => root.classList.remove('is-back'), 400);
+    setTimeout(() => root.classList.remove('is-back'), 300);
   }
 
   /** Steps the bar down (compact → tight → drawer) until it clears the logo and header icons. */

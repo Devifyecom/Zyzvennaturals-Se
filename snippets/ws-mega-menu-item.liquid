@@ -1,10 +1,10 @@
 {%- doc -%}
-  One top-level item of the WS · Mega menu, built from a link of the chosen Shopify menu. Extra
-  content comes from Header → Menu → "Menu item N" (N = position in the menu, 1–8): badge, short
-  text and up to two images. Without images, a collection link shows its first in-stock products.
+  One top-level item of the WS · Mega menu, built from a link of the menu chosen in Header → Menu.
+  Same layout as the sister store: a full-width dropdown with up to 6 columns. A sub-link with its
+  own links becomes a bold heading over a list; a sub-link to a product shows its name and photo;
+  any other sub-link is a bold link. On mobile each level opens a slide-in page.
 
-  @param {string} part - 'desktop' (bar item + dropdown), 'row' (mobile list row) or 'page' (mobile slide-in page)
-  @param {object} s - Header menu block settings
+  @param {string} part - 'desktop' (bar item + dropdown), 'row' (mobile list row) or 'page' (mobile slide-in pages)
   @param {object} link - The menu link
   @param {number} i - Position of the link in the menu (1-based)
   @param {string} uid - Unique id prefix (the block id)
@@ -13,198 +13,91 @@
   assign title = link.title
   assign url = link.url
   assign child_links = link.links
-
-  assign key = 'ws_mm_' | append: i | append: '_'
-  assign k_badge = key | append: 'badge'
-  assign k_intro = key | append: 'intro'
-  assign k_img1 = key | append: 'image_1'
-  assign k_img2 = key | append: 'image_2'
-  assign badge = s[k_badge]
-  assign intro = s[k_intro]
-  assign image_1 = s[k_img1]
-  assign image_2 = s[k_img2]
-
-  assign has_links = false
+  assign has_children = false
   if child_links.size > 0
-    assign has_links = true
+    assign has_children = true
   endif
-  assign has_groups = false
-  for child in child_links
-    if child.links.size > 0
-      assign has_groups = true
-      break
-    endif
-  endfor
-
-  assign show_cards = false
-  if image_1 != blank or image_2 != blank
-    assign show_cards = true
-  endif
-
-  assign product_count = s.ws_mm_product_count | default: 4
-  assign show_products = false
-  if show_cards == false and link.type == 'collection_link' and link.object.products_count > 0
-    assign show_products = true
-    assign source = link.object
-  endif
-
-  assign button_label = s.ws_mm_button_label
-
-  assign has_panel = false
-  if has_links or show_products or show_cards or intro != blank
-    assign has_panel = true
-  endif
-  assign mobile_products = false
-  if show_products and s.ws_mm_show_on_mobile
-    assign mobile_products = true
-  endif
-  assign has_page = false
-  if has_links or mobile_products
-    assign has_page = true
-  endif
-
   assign panel_id = 'ws-mm-panel-' | append: uid | append: '-' | append: i
   assign page_id = 'ws-dnav-' | append: uid | append: '-' | append: i
-  assign chev = '<svg class="ws-dnav__chev" aria-hidden="true" focusable="false" width="9" height="16" viewBox="0 0 9 16"><path d="M1 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>'
+  assign arrow = '<svg class="ws-dnav__arrow" aria-hidden="true" focusable="false" viewBox="0 0 14 10"><path fill="currentColor" fill-rule="evenodd" d="M8.537.808a.5.5 0 0 1 .817-.162l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 1 1-.708-.708L11.793 5.5H1a.5.5 0 0 1 0-1h10.793L8.646 1.354a.5.5 0 0 1-.109-.546" clip-rule="evenodd"/></svg>'
+  assign back_arrow = '<svg aria-hidden="true" focusable="false" viewBox="0 0 14 10"><path fill="currentColor" fill-rule="evenodd" d="M8.537.808a.5.5 0 0 1 .817-.162l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 1 1-.708-.708L11.793 5.5H1a.5.5 0 0 1 0-1h10.793L8.646 1.354a.5.5 0 0 1-.109-.546" clip-rule="evenodd"/></svg>'
 -%}
 
 {%- case part -%}
   {%- when 'desktop' -%}
-    <li class="ws-nav__item" {% if has_panel %}data-ws-mm-item{% endif %}>
-      <a class="ws-nav__link" href="{{ url | default: '#' }}"{% if link.current %} aria-current="page"{% endif %}>{{ title | escape }}</a>
-      {%- if has_panel -%}
+    <li class="ws-nav__item" {% if has_children %}data-ws-mm-item{% endif %}>
+      <a class="ws-nav__link" href="{{ url | default: '#' }}"{% if link.active %} aria-current="page"{% endif %}><span>{{ title | escape }}</span></a>
+      {%- if has_children -%}
         <button type="button" class="ws-nav__toggle" aria-expanded="false" aria-controls="{{ panel_id }}">
           <span class="visually-hidden">{{ 'accessibility.show_submenu' | t: title: title }}</span>
-          <svg aria-hidden="true" focusable="false" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 10 6"><path fill="currentColor" fill-rule="evenodd" d="M9.354.646a.5.5 0 0 0-.708 0L5 4.293 1.354.646a.5.5 0 0 0-.708.708l4 4a.5.5 0 0 0 .708 0l4-4a.5.5 0 0 0 0-.708" clip-rule="evenodd"/></svg>
         </button>
         <div class="ws-mm__panel" id="{{ panel_id }}" data-ws-mm-panel>
-          <div class="ws-mm__inner{% unless show_products or show_cards %} ws-mm__inner--links-only{% endunless %}{% if has_groups %} ws-mm__inner--groups{% endif %}">
-            <div class="ws-mm__links">
-              <p class="ws-mm__title">{{ title | escape }}</p>
-              {%- if intro != blank -%}<p class="ws-mm__intro">{{ intro | escape }}</p>{%- endif -%}
-              {%- if has_links -%}
-                {%- if has_groups -%}
-                  <div class="ws-mm__groups">
-                    {%- for child in child_links -%}
-                      <div class="ws-mm__group">
-                        <a class="ws-mm__group-title" href="{{ child.url }}">{{ child.title | escape }}</a>
-                        {%- if child.links.size > 0 -%}
-                          <ul class="ws-mm__group-list" role="list">
-                            {%- for grandchild in child.links -%}<li><a href="{{ grandchild.url }}">{{ grandchild.title | escape }}</a></li>{%- endfor -%}
-                          </ul>
-                        {%- endif -%}
-                      </div>
+          <ul class="ws-mm__grid" role="list">
+            {%- for child in child_links -%}
+              <li>
+                {%- if child.links.size > 0 -%}
+                  <a class="ws-mm__link ws-mm__link--l2" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                  <ul role="list">
+                    {%- for grandchild in child.links -%}
+                      <li><a class="ws-mm__link" href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
                     {%- endfor -%}
+                  </ul>
+                {%- elsif child.type == 'product_link' and child.object.featured_image != blank -%}
+                  <div class="ws-mm__pitem">
+                    <a class="ws-mm__link ws-mm__link--l2" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                    <a class="ws-mm__pimage" href="{{ child.url }}" tabindex="-1" aria-hidden="true">
+                      {{- child.object.featured_image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '150, 300', sizes: '150px', alt: child.object.featured_image.alt | default: child.title -}}
+                    </a>
                   </div>
                 {%- else -%}
-                  <ul class="ws-mm__list" role="list">
-                    {%- for child in child_links -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endfor -%}
-                  </ul>
+                  <a class="ws-mm__link ws-mm__link--l2" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
                 {%- endif -%}
-              {%- endif -%}
-              {%- if button_label != blank and url != blank -%}
-                <a class="ws-mm__button" href="{{ url }}">{{ button_label | escape }}</a>
-              {%- endif -%}
-            </div>
-            {%- if show_products -%}
-              <ul class="ws-mm__products" role="list" style="--ws-mm-cols: {{ product_count }};">
-                {%- assign shown = 0 -%}
-                {%- for product in source.products -%}
-                  {%- if shown >= product_count -%}{%- break -%}{%- endif -%}
-                  {%- unless product.available -%}{%- continue -%}{%- endunless -%}
-                  {%- assign shown = shown | plus: 1 -%}
-                  <li>
-                    <a class="ws-mm__product" href="{{ product.url }}">
-                      <span class="ws-mm__product-media">
-                        {%- if product.featured_image != blank -%}
-                          {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 300, 400, 600', sizes: '(min-width: 990px) 240px, 40vw', alt: product.featured_image.alt | default: product.title, class: 'ws-mm__product-img' }}
-                        {%- else -%}
-                          {{ 'product-1' | placeholder_svg_tag: 'ws-mm__product-img ws-mm__placeholder' }}
-                        {%- endif -%}
-                      </span>
-                      {%- if s.ws_mm_show_rating -%}{%- render 'ws-stars', product: product, class: 'ws-mm__stars' -%}{%- endif -%}
-                      <span class="ws-mm__product-title">{{ product.title | escape }}</span>
-                      {%- if s.ws_mm_show_price -%}<span class="ws-mm__product-price">{{ product.price | money }}</span>{%- endif -%}
-                    </a>
-                  </li>
-                {%- endfor -%}
-              </ul>
-            {%- elsif show_cards -%}
-              <div class="ws-mm__cards">
-                {%- assign card_n = 0 -%}
-                {%- for n in (1..2) -%}
-                  {%- if n == 1 -%}{%- assign card_img = image_1 -%}{%- else -%}{%- assign card_img = image_2 -%}{%- endif -%}
-                  {%- if card_img == blank -%}{%- continue -%}{%- endif -%}
-                  {%- assign card_link = child_links[card_n] -%}
-                  {%- assign card_n = card_n | plus: 1 -%}
-                  {%- assign card_heading = card_link.title | default: title -%}
-                  {%- assign card_url = card_link.url | default: url -%}
-                  {%- render 'ws-mega-menu-card', s: s, img: card_img, heading: card_heading, url: card_url -%}
-                {%- endfor -%}
-              </div>
-            {%- endif -%}
-          </div>
+              </li>
+            {%- endfor -%}
+          </ul>
         </div>
       {%- endif -%}
     </li>
 
   {%- when 'row' -%}
-    <li class="ws-dnav__item">
-      {%- if has_page -%}
-        <button type="button" class="ws-dnav__row" aria-expanded="false" aria-controls="{{ page_id }}" data-ws-dnav-open="{{ page_id }}">
-          <span class="ws-dnav__label">{{ title | escape }}{% if badge != blank %}<span class="ws-dnav__badge">{{ badge | escape }}</span>{% endif %}</span>
-          {{ chev }}
-        </button>
+    <li>
+      {%- if has_children -%}
+        <button type="button" class="ws-dnav__row" aria-expanded="false" aria-controls="{{ page_id }}" data-ws-dnav-open="{{ page_id }}">{{ title | escape }}{{ arrow }}</button>
       {%- else -%}
-        <a class="ws-dnav__row" href="{{ url | default: '#' }}">
-          <span class="ws-dnav__label">{{ title | escape }}{% if badge != blank %}<span class="ws-dnav__badge">{{ badge | escape }}</span>{% endif %}</span>
-        </a>
+        <a class="ws-dnav__row" href="{{ url | default: '#' }}"{% if link.active %} aria-current="page"{% endif %}>{{ title | escape }}</a>
       {%- endif -%}
     </li>
 
   {%- when 'page' -%}
-    {%- if has_page -%}
+    {%- if has_children -%}
       <div class="ws-dnav__sub" id="{{ page_id }}" hidden data-ws-dnav-sub>
-        <button type="button" class="ws-dnav__back" data-ws-dnav-back>
-          <svg aria-hidden="true" focusable="false" width="9" height="16" viewBox="0 0 9 16"><path d="M8 1L1 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <span>{{ s.ws_mm_back_label | escape }}</span>
-        </button>
-        <p class="ws-dnav__title">{{ title | escape }}</p>
-        {%- if intro != blank -%}<p class="ws-dnav__intro">{{ intro | escape }}</p>{%- endif -%}
-        {%- if has_links -%}
-          <ul class="ws-dnav__links" role="list">
-            {%- for child in child_links -%}
-              <li><a class="ws-dnav__row ws-dnav__row--sub" href="{{ child.url }}"><span class="ws-dnav__label">{{ child.title | escape }}</span>{{ chev }}</a></li>
-              {%- for grandchild in child.links -%}
-                <li><a class="ws-dnav__row ws-dnav__row--sub ws-dnav__row--nested" href="{{ grandchild.url }}"><span class="ws-dnav__label">{{ grandchild.title | escape }}</span>{{ chev }}</a></li>
-              {%- endfor -%}
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-        {%- if mobile_products -%}
-          <ul class="ws-dnav__products" role="list">
-            {%- assign shown = 0 -%}
-            {%- for product in source.products -%}
-              {%- if shown >= product_count -%}{%- break -%}{%- endif -%}
-              {%- unless product.available -%}{%- continue -%}{%- endunless -%}
-              {%- assign shown = shown | plus: 1 -%}
-              <li>
-                <a class="ws-mm__product" href="{{ product.url }}">
-                  <span class="ws-mm__product-media">
-                    {%- if product.featured_image != blank -%}
-                      {{ product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '45vw', alt: product.featured_image.alt | default: product.title, class: 'ws-mm__product-img' }}
-                    {%- endif -%}
-                  </span>
-                  {%- if s.ws_mm_show_rating -%}{%- render 'ws-stars', product: product, class: 'ws-mm__stars' -%}{%- endif -%}
-                  <span class="ws-mm__product-title">{{ product.title | escape }}</span>
-                </a>
-              </li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-        {%- if button_label != blank and url != blank -%}
-          <a class="ws-mm__button ws-dnav__button" href="{{ url }}">{{ button_label | escape }}</a>
-        {%- endif -%}
+        <button type="button" class="ws-dnav__back" data-ws-dnav-back>{{ back_arrow }}{{ title | escape }}</button>
+        <ul class="ws-dnav__list" role="list">
+          {%- for child in child_links -%}
+            <li>
+              {%- if child.links.size > 0 -%}
+                {%- assign child_page = page_id | append: '-' | append: forloop.index -%}
+                <button type="button" class="ws-dnav__row" aria-expanded="false" aria-controls="{{ child_page }}" data-ws-dnav-open="{{ child_page }}">{{ child.title | escape }}{{ arrow }}</button>
+              {%- else -%}
+                <a class="ws-dnav__row" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
       </div>
+      {%- for child in child_links -%}
+        {%- if child.links.size > 0 -%}
+          {%- assign child_page = page_id | append: '-' | append: forloop.index -%}
+          <div class="ws-dnav__sub" id="{{ child_page }}" hidden data-ws-dnav-sub>
+            <button type="button" class="ws-dnav__back" data-ws-dnav-back="{{ page_id }}">{{ back_arrow }}{{ child.title | escape }}</button>
+            <ul class="ws-dnav__list" role="list">
+              {%- for grandchild in child.links -%}
+                <li><a class="ws-dnav__row" href="{{ grandchild.url }}"{% if grandchild.current %} aria-current="page"{% endif %}>{{ grandchild.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
     {%- endif -%}
 {%- endcase -%}

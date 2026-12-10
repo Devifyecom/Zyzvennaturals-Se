@@ -6,6 +6,8 @@
   @param {number} i - Card number (1 or 2)
   @param {object} s - The section's settings
   @param {string[]} tile_colors - Two tile colours for cards without a photo
+  @param {string} [fallback_title] - Title used when the card has no heading
+  @param {string} [fallback_url] - Link used when the card has no link
 {%- enddoc -%}
 {%- liquid
   assign ik = 'image_' | append: i
@@ -14,8 +16,8 @@
   assign lk = 'card_link_' | append: i
   assign bk = 'badge_' | append: i
   assign img = b[ik]
-  assign heading = b[hk] | default: b.title
-  assign url = b[lk] | default: b.link | default: '#'
+  assign heading = b[hk] | default: fallback_title | default: b.title
+  assign url = b[lk] | default: fallback_url | default: b.link | default: '#'
   assign tile_index = i | minus: 1
   assign tile = tile_colors[tile_index] | default: '#ECE8E0'
 -%}

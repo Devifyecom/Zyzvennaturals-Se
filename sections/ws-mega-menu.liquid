@@ -11,14 +11,66 @@
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
-  assign item_count = 0
-  for block in section.blocks
-    if block.settings.title != blank
-      assign item_count = item_count | plus: 1
-    endif
-  endfor
   assign tile_colors = s.tile_color_1 | append: '|' | append: s.tile_color_2 | split: '|'
+  assign use_menu = false
+  if s.menu != blank and s.menu.links.size > 0
+    assign use_menu = true
+  endif
+  assign item_count = 0
+  if use_menu
+    assign item_count = s.menu.links.size
+  else
+    for block in section.blocks
+      if block.settings.title != blank
+        assign item_count = item_count | plus: 1
+      endif
+    endfor
+  endif
 -%}
+
+{%- capture items_desktop -%}
+  {%- if use_menu -%}
+    {%- for link in s.menu.links -%}
+      {%- assign key = link.title | strip | downcase -%}
+      {%- assign match = nil -%}
+      {%- for block in section.blocks -%}
+        {%- assign bkey = block.settings.title | strip | downcase -%}
+        {%- if bkey == key -%}{%- assign match = block -%}{%- break -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign uid = section.id | append: '-m' | append: forloop.index -%}
+      {%- render 'ws-mega-menu-item', part: 'desktop', s: s, block: match, title: link.title, url: link.url, links: link.links, link_type: link.type, link_object: link.object, uid: uid, tile_colors: tile_colors -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- for block in section.blocks -%}
+      {%- if block.settings.title == blank -%}{%- continue -%}{%- endif -%}
+      {%- render 'ws-mega-menu-item', part: 'desktop', s: s, block: block, title: block.settings.title, url: block.settings.link, uid: block.id, tile_colors: tile_colors -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture items_drawer -%}
+  {%- for pass in (1..2) -%}
+    {%- if pass == 1 -%}{%- assign part = 'row' -%}<ul class="ws-dnav__main" role="list" data-ws-dnav-main>{%- else -%}{%- assign part = 'page' -%}{%- endif -%}
+    {%- if use_menu -%}
+      {%- for link in s.menu.links -%}
+        {%- assign key = link.title | strip | downcase -%}
+        {%- assign match = nil -%}
+        {%- for block in section.blocks -%}
+          {%- assign bkey = block.settings.title | strip | downcase -%}
+          {%- if bkey == key -%}{%- assign match = block -%}{%- break -%}{%- endif -%}
+        {%- endfor -%}
+        {%- assign uid = section.id | append: '-m' | append: forloop.index -%}
+        {%- render 'ws-mega-menu-item', part: part, s: s, block: match, title: link.title, url: link.url, links: link.links, link_type: link.type, link_object: link.object, uid: uid, tile_colors: tile_colors -%}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for block in section.blocks -%}
+        {%- if block.settings.title == blank -%}{%- continue -%}{%- endif -%}
+        {%- render 'ws-mega-menu-item', part: part, s: s, block: block, title: block.settings.title, url: block.settings.link, uid: block.id, tile_colors: tile_colors -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if pass == 1 -%}</ul>{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
 
 {%- if item_count > 0 -%}
   {% render 'ws-assets' %}
@@ -27,203 +79,14 @@
     hidden
     style="--ws-mm-bg: {{ s.panel_bg }}; --ws-mm-fg: {{ s.panel_text }}; --ws-mm-muted: {{ s.panel_muted }}; --ws-mm-btn: {{ s.button_bg }}; --ws-mm-btn-text: {{ s.button_text }}; --ws-mm-card-width: {{ s.card_width }}px; --ws-mm-ratio: {{ s.image_ratio }}; --ws-mm-radius: {{ s.image_radius }}px; --ws-mm-top-size: {{ s.top_size }}px; --ws-mm-tile: {{ s.tile_color_1 }}; --ws-dnav-badge-bg: {{ s.badge_bg }}; --ws-dnav-badge-text: {{ s.badge_text }};"
   >
-    {%- comment -%} Desktop bar + dropdowns {%- endcomment -%}
     <template data-ws-mm-desktop>
       <nav class="ws-nav{% if s.uppercase %} ws-nav--upper{% endif %}" aria-label="{{ 'accessibility.header_navigation_label' | t | escape }}">
         <span class="ws-mm__probe" aria-hidden="true"></span>
-        <ul class="ws-nav__list" role="list">
-          {%- for block in section.blocks -%}
-            {%- assign b = block.settings -%}
-            {%- if b.title == blank -%}{%- continue -%}{%- endif -%}
-            {%- liquid
-              assign has_links = false
-              for i in (1..8)
-                assign lk = 'label_' | append: i
-                if b[lk] != blank
-                  assign has_links = true
-                  break
-                endif
-              endfor
-              assign show_products = false
-              if b.content == 'products' and b.collection != blank and b.collection.products_count > 0
-                assign show_products = true
-              endif
-              assign show_cards = false
-              if b.content == 'cards' and b.cards > 0
-                assign show_cards = true
-              endif
-              assign has_panel = false
-              if has_links or show_products or show_cards or b.intro != blank
-                assign has_panel = true
-              endif
-              assign panel_id = 'ws-mm-panel-' | append: block.id
-            -%}
-            <li class="ws-nav__item" {% if has_panel %}data-ws-mm-item{% endif %} {{ block.shopify_attributes }}>
-              <a class="ws-nav__link" href="{{ b.link | default: '#' }}">{{ b.title | escape }}</a>
-              {%- if has_panel -%}
-                <button type="button" class="ws-nav__toggle" aria-expanded="false" aria-controls="{{ panel_id }}">
-                  <span class="visually-hidden">{{ 'accessibility.show_submenu' | t: title: b.title }}</span>
-                  <svg aria-hidden="true" focusable="false" width="10" height="6" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>
-                </button>
-                <div class="ws-mm__panel" id="{{ panel_id }}" data-ws-mm-panel>
-                  <div class="ws-mm__inner{% unless show_products or show_cards %} ws-mm__inner--links-only{% endunless %}">
-                    <div class="ws-mm__links">
-                      <p class="ws-mm__title">{{ b.title | escape }}</p>
-                      {%- if b.intro != blank -%}<p class="ws-mm__intro">{{ b.intro | escape }}</p>{%- endif -%}
-                      {%- if has_links -%}
-                        <ul class="ws-mm__list" role="list">
-                          {%- for i in (1..8) -%}
-                            {%- assign lk = 'label_' | append: i -%}
-                            {%- assign uk = 'url_' | append: i -%}
-                            {%- if b[lk] != blank -%}<li><a href="{{ b[uk] | default: b.link | default: '#' }}">{{ b[lk] | escape }}</a></li>{%- endif -%}
-                          {%- endfor -%}
-                        </ul>
-                      {%- endif -%}
-                      {%- if b.button_label != blank and b.link != blank -%}
-                        <a class="ws-mm__button" href="{{ b.link }}">{{ b.button_label | escape }}</a>
-                      {%- endif -%}
-                    </div>
-
-                    {%- if show_products -%}
-                      <ul class="ws-mm__products" role="list" style="--ws-mm-cols: {{ b.product_count }};">
-                        {%- assign shown = 0 -%}
-                        {%- for product in b.collection.products -%}
-                          {%- if shown >= b.product_count -%}{%- break -%}{%- endif -%}
-                          {%- unless product.available -%}{%- continue -%}{%- endunless -%}
-                          {%- assign shown = shown | plus: 1 -%}
-                          <li>
-                            <a class="ws-mm__product" href="{{ product.url }}">
-                              <span class="ws-mm__product-media">
-                                {%- if product.featured_image != blank -%}
-                                  {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', widths: '200, 300, 400, 600', sizes: '(min-width: 990px) 240px, 40vw', alt: product.featured_image.alt | default: product.title, class: 'ws-mm__product-img' }}
-                                {%- else -%}
-                                  {{ 'product-1' | placeholder_svg_tag: 'ws-mm__product-img ws-mm__placeholder' }}
-                                {%- endif -%}
-                              </span>
-                              {%- if s.show_rating -%}{%- render 'ws-stars', product: product, class: 'ws-mm__stars' -%}{%- endif -%}
-                              <span class="ws-mm__product-title">{{ product.title | escape }}</span>
-                              {%- if s.show_price -%}<span class="ws-mm__product-price">{{ product.price | money }}</span>{%- endif -%}
-                            </a>
-                          </li>
-                        {%- endfor -%}
-                      </ul>
-                    {%- elsif show_cards -%}
-                      <div class="ws-mm__cards">
-                        {%- for i in (1..b.cards) -%}
-                          {%- render 'ws-mega-menu-card', b: b, i: i, s: s, tile_colors: tile_colors -%}
-                        {%- endfor -%}
-                      </div>
-                    {%- endif -%}
-                  </div>
-                </div>
-              {%- endif -%}
-            </li>
-          {%- endfor -%}
-        </ul>
+        <ul class="ws-nav__list" role="list">{{ items_desktop }}</ul>
       </nav>
     </template>
-
-    {%- comment -%} Mobile drawer: main list + one slide-in page per item {%- endcomment -%}
     <template data-ws-mm-drawer>
-      <div class="ws-dnav" data-ws-dnav>
-        <ul class="ws-dnav__main" role="list" data-ws-dnav-main>
-          {%- for block in section.blocks -%}
-            {%- assign b = block.settings -%}
-            {%- if b.title == blank -%}{%- continue -%}{%- endif -%}
-            {%- liquid
-              assign has_links = false
-              for i in (1..8)
-                assign lk = 'label_' | append: i
-                if b[lk] != blank
-                  assign has_links = true
-                  break
-                endif
-              endfor
-              assign show_products = false
-              if s.show_on_mobile and b.content == 'products' and b.collection != blank and b.collection.products_count > 0
-                assign show_products = true
-              endif
-              assign sub_id = 'ws-dnav-' | append: block.id
-            -%}
-            <li class="ws-dnav__item">
-              {%- if has_links or show_products -%}
-                <button type="button" class="ws-dnav__row" aria-expanded="false" aria-controls="{{ sub_id }}" data-ws-dnav-open="{{ sub_id }}">
-                  <span class="ws-dnav__label">{{ b.title | escape }}{% if b.badge != blank %}<span class="ws-dnav__badge">{{ b.badge | escape }}</span>{% endif %}</span>
-                  <svg class="ws-dnav__chev" aria-hidden="true" focusable="false" width="9" height="16" viewBox="0 0 9 16"><path d="M1 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-                </button>
-              {%- else -%}
-                <a class="ws-dnav__row" href="{{ b.link | default: '#' }}">
-                  <span class="ws-dnav__label">{{ b.title | escape }}{% if b.badge != blank %}<span class="ws-dnav__badge">{{ b.badge | escape }}</span>{% endif %}</span>
-                </a>
-              {%- endif -%}
-            </li>
-          {%- endfor -%}
-        </ul>
-
-        {%- for block in section.blocks -%}
-          {%- assign b = block.settings -%}
-          {%- if b.title == blank -%}{%- continue -%}{%- endif -%}
-          {%- liquid
-            assign has_links = false
-            for i in (1..8)
-              assign lk = 'label_' | append: i
-              if b[lk] != blank
-                assign has_links = true
-                break
-              endif
-            endfor
-            assign show_products = false
-            if s.show_on_mobile and b.content == 'products' and b.collection != blank and b.collection.products_count > 0
-              assign show_products = true
-            endif
-            assign sub_id = 'ws-dnav-' | append: block.id
-          -%}
-          {%- unless has_links or show_products -%}{%- continue -%}{%- endunless -%}
-          <div class="ws-dnav__sub" id="{{ sub_id }}" hidden data-ws-dnav-sub>
-            <button type="button" class="ws-dnav__back" data-ws-dnav-back>
-              <svg aria-hidden="true" focusable="false" width="9" height="16" viewBox="0 0 9 16"><path d="M8 1L1 8l7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-              <span>{{ s.back_label | escape }}</span>
-            </button>
-            <p class="ws-dnav__title">{{ b.title | escape }}</p>
-            {%- if b.intro != blank -%}<p class="ws-dnav__intro">{{ b.intro | escape }}</p>{%- endif -%}
-            {%- if has_links -%}
-              <ul class="ws-dnav__links" role="list">
-                {%- for i in (1..8) -%}
-                  {%- assign lk = 'label_' | append: i -%}
-                  {%- assign uk = 'url_' | append: i -%}
-                  {%- if b[lk] != blank -%}
-                    <li><a class="ws-dnav__row ws-dnav__row--sub" href="{{ b[uk] | default: b.link | default: '#' }}"><span class="ws-dnav__label">{{ b[lk] | escape }}</span><svg class="ws-dnav__chev" aria-hidden="true" focusable="false" width="9" height="16" viewBox="0 0 9 16"><path d="M1 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li>
-                  {%- endif -%}
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-            {%- if show_products -%}
-              <ul class="ws-dnav__products" role="list">
-                {%- assign shown = 0 -%}
-                {%- for product in b.collection.products -%}
-                  {%- if shown >= b.product_count -%}{%- break -%}{%- endif -%}
-                  {%- unless product.available -%}{%- continue -%}{%- endunless -%}
-                  {%- assign shown = shown | plus: 1 -%}
-                  <li>
-                    <a class="ws-mm__product" href="{{ product.url }}">
-                      <span class="ws-mm__product-media">
-                        {%- if product.featured_image != blank -%}
-                          {{ product.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '45vw', alt: product.featured_image.alt | default: product.title, class: 'ws-mm__product-img' }}
-                        {%- endif -%}
-                      </span>
-                      {%- if s.show_rating -%}{%- render 'ws-stars', product: product, class: 'ws-mm__stars' -%}{%- endif -%}
-                      <span class="ws-mm__product-title">{{ product.title | escape }}</span>
-                    </a>
-                  </li>
-                {%- endfor -%}
-              </ul>
-            {%- endif -%}
-            {%- if b.button_label != blank and b.link != blank -%}
-              <a class="ws-mm__button ws-dnav__button" href="{{ b.link }}">{{ b.button_label | escape }}</a>
-            {%- endif -%}
-          </div>
-        {%- endfor -%}
-      </div>
+      <div class="ws-dnav" data-ws-dnav>{{ items_drawer }}</div>
     </template>
   </ws-mega-menu>
   <div class="ws-mm__backdrop" data-ws-mm-backdrop hidden></div>
@@ -414,6 +277,15 @@
 
   .ws-mm__button:hover { transform: translateY(-1px); opacity: 0.88; }
 
+  /* third-level menus: one group per sub-link */
+  .ws-mm__inner--groups { grid-template-columns: minmax(280px, 520px) minmax(0, 1fr); }
+  .ws-mm__inner--groups.ws-mm__inner--links-only { grid-template-columns: minmax(0, 900px); }
+  .ws-mm__groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 32px; margin-top: 24px; }
+  .ws-mm__group-title { color: inherit; font-family: var(--font-body--family); font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-decoration: none; text-transform: uppercase; }
+  .ws-mm__group-list { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .ws-mm__group-list a { color: var(--ws-mm-muted); font-family: var(--font-body--family); font-size: 15px; text-decoration: none; }
+  .ws-mm__group-list a:hover, .ws-mm__group-title:hover { color: var(--ws-mm-fg); text-decoration: underline; text-underline-offset: 3px; }
+
   /* products */
   .ws-mm__products {
     display: grid;
@@ -541,6 +413,7 @@
     justify-content: space-between;
     gap: 12px;
     width: 100%;
+    box-sizing: border-box;
     min-height: 72px;
     padding: 0;
     border: 0;
@@ -606,6 +479,8 @@
   .ws-dnav__links { margin-top: 14px; border-top: 1px solid var(--ws-dnav-line); }
   .ws-dnav__row--sub { min-height: 60px; }
   .ws-dnav__row--sub .ws-dnav__label { font-size: 17px; font-weight: 400; }
+  .ws-dnav__row--nested { min-height: 52px; padding-left: 18px; }
+  .ws-dnav__row--nested .ws-dnav__label { font-size: 15px; color: var(--ws-mm-muted, #4a4a4a); }
 
   .ws-dnav__products {
     display: grid;
@@ -617,7 +492,7 @@
   }
 
   .ws-dnav__products .ws-mm__product-title { font-size: 12px; letter-spacing: 0.05em; }
-  .ws-dnav__button { display: flex; width: 100%; margin-top: 26px; }
+  .ws-dnav__button { display: flex; width: 100%; box-sizing: border-box; margin-top: 26px; }
 
   @media (prefers-reduced-motion: reduce) {
     .ws-dnav__sub, .ws-dnav.is-back .ws-dnav__main { animation: none; }
@@ -630,7 +505,8 @@
   "class": "ws-mega-menu-section",
   "enabled_on": { "groups": ["header"] },
   "settings": [
-    { "type": "paragraph", "content": "Builds the whole header menu here: add a \"Menu item\" block per top-level link. Its dropdown shows products from a collection (or image cards), with a title, text, sub-links and a button. Remove all blocks to go back to the Navigation menu." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "info": "Choose a menu from Online Store → Navigation. Its items and sub-links are shown here. Add a \"Menu item\" block with the same title to give an item images, products, text or a badge. Leave empty to build the menu with blocks only." },
+    { "type": "text", "id": "default_button_label", "label": "Default button text", "default": "Visa alla", "info": "Used for menu items without a block." },
     { "type": "header", "content": "Top bar" },
     { "type": "range", "id": "top_size", "label": "Link size", "min": 12, "max": 18, "step": 1, "unit": "px", "default": 15 },
     { "type": "checkbox", "id": "uppercase", "label": "Uppercase links", "default": true },
@@ -662,15 +538,15 @@
       "name": "Menu item",
       "limit": 8,
       "settings": [
-        { "type": "text", "id": "title", "label": "Title", "default": "Hudvård" },
-        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "title", "label": "Menu item title", "default": "Hudvård", "info": "When a menu is chosen, type the menu item's name exactly as in Navigation (e.g. Hudvård)." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Only used when no menu is chosen." },
         { "type": "text", "id": "badge", "label": "Badge (mobile menu)", "info": "Optional small label next to the title, e.g. \"Nyhet\"." },
         { "type": "text", "id": "intro", "label": "Dropdown text" },
         { "type": "text", "id": "button_label", "label": "Button text", "default": "Handla alla", "info": "The button links to the item's link." },
         { "type": "select", "id": "content", "label": "Dropdown shows", "default": "products", "options": [{ "value": "products", "label": "Products from a collection" }, { "value": "cards", "label": "Image cards" }, { "value": "none", "label": "Only text and links" }] },
         { "type": "collection", "id": "collection", "label": "Products from" },
         { "type": "range", "id": "product_count", "label": "Number of products", "min": 2, "max": 4, "step": 1, "default": 4 },
-        { "type": "header", "content": "Sub-links (optional)" },
+        { "type": "header", "content": "Sub-links (only when no menu is chosen)" },
         { "type": "text", "id": "label_1", "label": "Link 1" }, { "type": "url", "id": "url_1", "label": "Link 1 URL" },
         { "type": "text", "id": "label_2", "label": "Link 2" }, { "type": "url", "id": "url_2", "label": "Link 2 URL" },
         { "type": "text", "id": "label_3", "label": "Link 3" }, { "type": "url", "id": "url_3", "label": "Link 3 URL" },

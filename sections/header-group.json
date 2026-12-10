@@ -492,7 +492,9 @@
         "image_ratio": "4 / 5",
         "card_width": 270,
         "card_link_label": "Upptäck",
-        "show_on_mobile": false
+        "show_on_mobile": false,
+        "menu": "",
+        "default_button_label": "Visa alla"
       }
     }
   },

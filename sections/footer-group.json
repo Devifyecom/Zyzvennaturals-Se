@@ -554,7 +554,7 @@
         "link_contact": "shopify://pages/contact",
         "link_terms": "shopify://pages/terms-conditions",
         "link_returns": "shopify://pages/leverans-retur-och-angerratt",
-        "link_privacy": "",
+        "link_privacy": "shopify://pages/integritetspolicy-och-integritetsrattigheter",
         "link_cookies": "",
         "link_withdraw": "",
         "background_color": "#f4f1ec",

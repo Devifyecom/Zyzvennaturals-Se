@@ -1,7 +1,8 @@
 {%- comment -%}
   WS · Collection cards — eyebrow, heading and subheading, then a grid of numbered collection cards.
   Each card: number, small asterisk badge, collection title, product count, arrow, and a large faint
-  initial letter clipped in the top-right corner. Card style per block: light, white or dark
+  initial letter clipped in the top-right corner, or an optional lifestyle photo with white text.
+  Card style per block: light, white or dark
   (highlighted). Light cards turn white on hover. Desktop 4 across, mobile 2. Brand fonts and colours.
 {%- endcomment -%}
 {%- liquid
@@ -85,8 +86,12 @@
             endif
           -%}
           <li class="ws-cc__item" {{ block.shopify_attributes }}>
-            <a href="{{ url }}" class="ws-cc__card ws-cc__card--{{ b.style }}">
-              {%- if s.show_letter -%}<span class="ws-cc__letter" aria-hidden="true">{{ letter | escape }}</span>{%- endif -%}
+            <a href="{{ url }}" class="ws-cc__card ws-cc__card--{{ b.style }}{% if b.image != blank %} ws-cc__card--photo{% endif %}">
+              {%- if b.image != blank -%}
+                <span class="ws-cc__media" aria-hidden="true">
+                  {{- b.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 20vw, (min-width: 750px) 33vw, 50vw', alt: '', class: 'ws-cc__img', style: b.image_focus -}}
+                </span>
+              {%- elsif s.show_letter -%}<span class="ws-cc__letter" aria-hidden="true">{{ letter | escape }}</span>{%- endif -%}
               <span class="ws-cc__top">
                 {%- if s.show_number -%}<span class="ws-cc__num" aria-hidden="true">{{ num }}</span>{%- else -%}<span></span>{%- endif -%}
                 {%- if s.show_badge -%}
@@ -199,6 +204,30 @@
   }
 
   .ws-cc__card:focus-visible { outline: 2px solid var(--ws-fg); outline-offset: 3px; }
+
+  /* photo card: lifestyle photo fills the card, white text on a soft fade */
+  .ws-cc__card--photo {
+    border-color: transparent;
+    background-color: var(--ws-cc-dark);
+    color: #fff;
+    --ws-cc-sub-color: rgb(255 255 255 / 0.85);
+    --ws-cc-badge-bg: rgb(255 255 255 / 0.22);
+  }
+  .ws-cc__card--photo .ws-cc__badge { color: #fff; backdrop-filter: blur(4px); }
+  .ws-cc__media { position: absolute; z-index: -2; inset: 0; }
+  .ws-cc__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.62) 0%, rgb(0 0 0 / 0.18) 45%, rgb(0 0 0 / 0.05) 70%, rgb(0 0 0 / 0.22) 100%);
+  }
+  .ws-cc__img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .ws-cc__card--photo .ws-cc__title { margin-block: auto 0; text-shadow: 0 1px 12px rgb(0 0 0 / 0.25); }
+  @media (hover: hover) {
+    .ws-cc__card--photo:hover { background-color: var(--ws-cc-dark); }
+    .ws-cc__card--photo:hover .ws-cc__img { transform: scale(1.04); }
+  }
+  @media (prefers-reduced-motion: reduce) { .ws-cc__img { transition: none; } }
 
   .ws-cc__letter {
     position: absolute;
@@ -354,7 +383,11 @@
         { "type": "collection", "id": "collection", "label": "Collection" },
         { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the collection's name. A card shows once it has a collection or a title." },
         { "type": "url", "id": "link", "label": "Link (optional)", "info": "Overrides the collection link. Use it for a category without its own collection." },
-        { "type": "text", "id": "letter", "label": "Big letter", "info": "Leave empty to use the first letter of the title." },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Optional lifestyle photo, e.g. a model using the products. Replaces the big letter; text turns white." },
+        { "type": "select", "id": "image_focus", "label": "Photo focus", "default": "object-position: center", "options": [
+          { "value": "object-position: center top", "label": "Top" }, { "value": "object-position: center", "label": "Centre" }, { "value": "object-position: center bottom", "label": "Bottom" }
+        ] },
+        { "type": "text", "id": "letter", "label": "Big letter", "info": "Leave empty to use the first letter of the title. Hidden when a photo is used." },
         { "type": "select", "id": "style", "label": "Card style", "default": "light", "options": [
           { "value": "light", "label": "Light" }, { "value": "white", "label": "White" }, { "value": "dark", "label": "Dark (highlighted)" }
         ] }

@@ -55,7 +55,9 @@
             "title": "Örtteer",
             "link": "",
             "letter": "",
-            "style": "dark"
+            "style": "dark",
+            "image": "shopify://shop_images/1B96107B-E9B0-4516-9FC1-39270E165333_2e3cdf82-d80e-4986-8f61-d3daedc749d3.png",
+            "image_focus": "object-position: center top"
           }
         },
         "tile_kosttillskott": {
@@ -75,7 +77,9 @@
             "title": "Hudvård",
             "link": "shopify://collections/all",
             "letter": "",
-            "style": "light"
+            "style": "light",
+            "image": "shopify://shop_images/999A8C05-F096-4B8F-8E71-532F677B7CF7.png",
+            "image_focus": "object-position: center"
           }
         },
         "tile_harvard": {
@@ -85,7 +89,9 @@
             "title": "Hårvård",
             "link": "shopify://collections/all",
             "letter": "",
-            "style": "light"
+            "style": "light",
+            "image": "shopify://shop_images/B844137E-9A68-4AFD-9FB1-63AF0FA5B0AC.png",
+            "image_focus": "object-position: center top"
           }
         },
         "tile_klimakteriet": {
@@ -95,7 +101,9 @@
             "title": "Hudvård i klimakteriet",
             "link": "",
             "letter": "",
-            "style": "white"
+            "style": "white",
+            "image": "shopify://shop_images/25D72E03-E69E-46CA-9FEA-1FF57966AD47.png",
+            "image_focus": "object-position: center top"
           }
         },
         "collection_q8ArUH": {
@@ -134,8 +142,8 @@
         "letter_opacity": 6,
         "columns": 5,
         "columns_mobile": "2",
-        "card_height": 242,
-        "card_height_mobile": 184,
+        "card_height": 342,
+        "card_height_mobile": 240,
         "card_radius": 6,
         "background_color": "#f4f1ec",
         "text_color": "#000000",
@@ -203,7 +211,7 @@
       "settings": {
         "layout": "edge",
         "panel_color": "#ece8e0",
-        "image": "shopify://shop_images/WhatsApp_Image_2026-07-22_at_1.31.58_PM.webp",
+        "image": "shopify://shop_images/C84FF070-A9C8-4F92-A45A-35AA59256888.png",
         "image_link": "",
         "image_ratio": "1 / 1",
         "image_position": "right",

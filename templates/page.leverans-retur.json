@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -16,7 +25,7 @@
           "settings": {
             "language": "sv",
             "heading": "Ångerrätt och retur",
-            "content": "<p>Du har normalt rätt att ångra köpet inom 14 dagar från den dag du eller någon du utsett tar emot varan. Om flera varor i samma beställning levereras separat räknas fristen från den dag den sista varan tas emot. Du behöver inte ange något skäl. Meddela oss innan fristen löper ut via <a href=\"/pages/angra-kop\">Ångra köp här</a>, via e-post eller genom att använda <a href=\"https://www.konsumentverket.se/fragor-och-svar/3208155/var-hittar-jag-angerblanketten/\" target=\"_blank\">Konsumentverkets standardblankett för ångerrätt</a>.</p><p>Skicka tillbaka varan inom 14 dagar från den dag du meddelat oss att du ångrar köpet. Returadress: [bekräftad returadress]. Returfrakt: [ange om kunden eller företaget betalar den direkta returkostnaden].</p><p>Ångerrätten gäller inte för varor som snabbt kan försämras eller bli för gamla. Den gäller inte heller för varor som av hälso- eller hygienskäl inte lämpligen kan återlämnas, om varan levererades förseglad och du har brutit förseglingen. Om du hanterar en vara mer än vad som krävs för att fastställa dess egenskaper och funktion kan du behöva ersätta en värdeminskning, förutsatt att du fått den information om ångerrätten som lagen kräver.</p>"
+            "content": "<p>Du har normalt rätt att ångra köpet inom 14 dagar från den dag du eller någon du utsett tar emot varan. Om flera varor i samma beställning levereras separat räknas fristen från den dag den sista varan tas emot. Du behöver inte ange något skäl. Meddela oss innan fristen löper ut via <a href=\"/pages/angra-kop-har\" title=\"Ångra köp här\">Ångra köp här</a>, via e-post eller genom att använda <a href=\"https://www.konsumentverket.se/fragor-och-svar/3208155/var-hittar-jag-angerblanketten/\" target=\"_blank\">Konsumentverkets standardblankett för ångerrätt</a>.</p><p>Skicka tillbaka varan inom 14 dagar från den dag du meddelat oss att du ångrar köpet. Returadress: [bekräftad returadress]. Returfrakt: [ange om kunden eller företaget betalar den direkta returkostnaden].</p><p>Ångerrätten gäller inte för varor som snabbt kan försämras eller bli för gamla. Den gäller inte heller för varor som av hälso- eller hygienskäl inte lämpligen kan återlämnas, om varan levererades förseglad och du har brutit förseglingen. Om du hanterar en vara mer än vad som krävs för att fastställa dess egenskaper och funktion kan du behöva ersätta en värdeminskning, förutsatt att du fått den information om ångerrätten som lagen kräver.</p>"
           }
         },
         "text_sv_3": {

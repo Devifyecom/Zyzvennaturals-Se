@@ -317,6 +317,7 @@
             "menu_EUmDCq": {
               "type": "menu",
               "name": "t:names.menu",
+              "disabled": true,
               "settings": {
                 "menu": "om-oss",
                 "heading": "Om Oss",

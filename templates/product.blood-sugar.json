@@ -598,68 +598,13 @@
         "padding_bottom_mobile": 40
       }
     },
-    "ws_stats_3eBpQF": {
-      "type": "ws-stats",
-      "blocks": {
-        "stat_mJYGAm": {
-          "type": "stat",
-          "settings": {
-            "value": "5",
-            "label": "Label",
-            "note": ""
-          }
-        },
-        "stat_QmnMVa": {
-          "type": "stat",
-          "settings": {
-            "value": "5",
-            "label": "Label",
-            "note": ""
-          }
-        },
-        "stat_eQa6e4": {
-          "type": "stat",
-          "settings": {
-            "value": "5",
-            "label": "Label",
-            "note": ""
-          }
-        },
-        "stat_XgbAet": {
-          "type": "stat",
-          "settings": {
-            "value": "5",
-            "label": "Label",
-            "note": ""
-          }
-        }
-      },
-      "block_order": [
-        "stat_mJYGAm",
-        "stat_QmnMVa",
-        "stat_eQa6e4",
-        "stat_XgbAet"
-      ],
-      "name": "WS · Key numbers",
-      "settings": {
-        "heading": "",
-        "background_color": "#333333",
-        "text_color": "#FFFFFF",
-        "muted_color": "#DFDFDF",
-        "line_color": "#4A4A4A",
-        "container_width": "normal",
-        "padding_top": 56,
-        "padding_bottom": 56,
-        "padding_top_mobile": 32,
-        "padding_bottom_mobile": 32
-      }
-    },
     "ws_press_logos_emFrd6": {
       "type": "ws-press-logos",
       "blocks": {
         "logo_cHzqRb": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/voguelogopng.avif",
             "name": "Vogue",
             "link": "",
             "new_tab": true
@@ -668,6 +613,7 @@
         "logo_VFPDtc": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/ELLE_Magazine_Logo.svg_ac55d273-c21d-420f-aae4-8e1e4a60ced6.jxl",
             "name": "Elle",
             "link": "",
             "new_tab": true
@@ -676,6 +622,7 @@
         "logo_XYHED7": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/logo-expressen.avif",
             "name": "Expressen",
             "link": "",
             "new_tab": true
@@ -684,6 +631,7 @@
         "logo_LNrELj": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/femina_logo_d0952689-eb8e-4c16-9bb1-89f423b3b6f2.avif",
             "name": "Femina",
             "link": "",
             "new_tab": true
@@ -692,6 +640,7 @@
         "logo_fWEPNH": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/HA_LOGO_19e77410-e991-40e8-9e50-ca79bb3717d7.avif",
             "name": "Hälsa",
             "link": "",
             "new_tab": true
@@ -700,6 +649,7 @@
         "logo_8TrHdq": {
           "type": "logo",
           "settings": {
+            "logo": "shopify://shop_images/aftonbladet-logo-black-and-white-1_5c6d7752-2efe-46b4-8692-8f41324b5cab.avif",
             "name": "Amelia",
             "link": "",
             "new_tab": true
@@ -1236,7 +1186,6 @@
   "order": [
     "main",
     "ws_main",
-    "ws_stats_3eBpQF",
     "ws_press_logos_emFrd6",
     "ws_specification",
     "ws_usp_bar",

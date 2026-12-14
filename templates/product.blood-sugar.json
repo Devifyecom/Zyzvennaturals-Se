@@ -366,6 +366,13 @@
             "tax_text": ""
           }
         },
+        "description": {
+          "type": "description",
+          "settings": {
+            "style": "summary",
+            "summary_words": 26
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -380,6 +387,13 @@
             "note": "<p>Pausa eller avsluta när du vill.</p>"
           }
         },
+        "stock": {
+          "type": "stock",
+          "settings": {
+            "threshold": 10,
+            "text": "Endast [count] kvar i lager"
+          }
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -390,51 +404,14 @@
             "social_proof_text": ""
           }
         },
-        "bundle": {
-          "type": "bundle",
+        "restock_ws": {
+          "type": "restock",
           "settings": {
-            "collection": "all",
-            "max_products": 12,
-            "include_current": true,
-            "heading": "Bygg ditt paket & spara",
-            "tier_1_qty": 2,
-            "tier_1_percent": 10,
-            "tier_2_qty": 3,
-            "tier_2_percent": 17,
-            "tier_3_qty": 0,
-            "tier_3_percent": 20,
-            "products_label": "produkter",
-            "off_label": "[percent] % rabatt",
-            "add_label": "Lägg till",
-            "hint_start": "Välj [count] till för att få [percent] % rabatt",
-            "hint_next": "Lägg till [count] till för [percent] % rabatt",
-            "hint_max": "Snyggt! Du får [percent] % rabatt",
-            "discount_label": "Paketrabatt",
-            "saved_label": "Du sparar [amount]",
-            "button_label": "Lägg paketet i varukorgen",
-            "note": "Rabatten dras automatiskt i kassan."
-          }
-        },
-        "stock": {
-          "type": "stock",
-          "settings": {
-            "threshold": 10,
-            "text": "Endast [count] kvar i lager"
-          }
-        },
-        "payment_icons": {
-          "type": "payment_icons",
-          "settings": {
-            "source": "auto_plus",
-            "extra_types": "american_express, apple_pay, google_pay, klarna, maestro, master, mobilepay, shopify_pay, unionpay, visa",
-            "icon_height": 26
-          }
-        },
-        "description": {
-          "type": "description",
-          "settings": {
-            "style": "summary",
-            "summary_words": 26
+            "heading": "Tillfälligt slut",
+            "text": "Lämna din e-post så meddelar vi dig när produkten finns i lager igen.",
+            "placeholder": "Din e-postadress",
+            "button_label": "Meddela mig",
+            "success_text": "Tack! Vi meddelar dig när produkten finns i lager igen."
           }
         },
         "delivery": {
@@ -447,6 +424,34 @@
             "ship_days": "1,2,3,4,5",
             "timezone": "Europe/Stockholm",
             "countdown_text": "Beställ inom [time] så skickas din order idag"
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "icon_1": "lock",
+            "label_1": "Säker betalning",
+            "icon_2": "return",
+            "label_2": "14 dagars ångerrätt",
+            "icon_3": "truck",
+            "label_3": "Snabb leverans"
+          }
+        },
+        "quality_ws": {
+          "type": "quality",
+          "settings": {
+            "heading": "Kvalitet & trygghet",
+            "coa_label": "Visa analyscertifikat (COA)",
+            "link": "",
+            "link_label": "Läs mer om vår kvalitet"
+          }
+        },
+        "payment_icons": {
+          "type": "payment_icons",
+          "settings": {
+            "source": "auto_plus",
+            "extra_types": "american_express, apple_pay, google_pay, klarna, maestro, master, mobilepay, shopify_pay, unionpay, visa",
+            "icon_height": 26
           }
         },
         "benefits": {
@@ -519,34 +524,29 @@
             "open": false
           }
         },
-        "trust": {
-          "type": "trust",
+        "bundle": {
+          "type": "bundle",
           "settings": {
-            "icon_1": "lock",
-            "label_1": "Säker betalning",
-            "icon_2": "return",
-            "label_2": "14 dagars ångerrätt",
-            "icon_3": "truck",
-            "label_3": "Snabb leverans"
-          }
-        },
-        "restock_ws": {
-          "type": "restock",
-          "settings": {
-            "heading": "Tillfälligt slut",
-            "text": "Lämna din e-post så meddelar vi dig när produkten finns i lager igen.",
-            "placeholder": "Din e-postadress",
-            "button_label": "Meddela mig",
-            "success_text": "Tack! Vi meddelar dig när produkten finns i lager igen."
-          }
-        },
-        "quality_ws": {
-          "type": "quality",
-          "settings": {
-            "heading": "Kvalitet & trygghet",
-            "coa_label": "Visa analyscertifikat (COA)",
-            "link": "",
-            "link_label": "Läs mer om vår kvalitet"
+            "collection": "all",
+            "max_products": 12,
+            "include_current": true,
+            "heading": "Bygg ditt paket & spara",
+            "tier_1_qty": 2,
+            "tier_1_percent": 10,
+            "tier_2_qty": 3,
+            "tier_2_percent": 17,
+            "tier_3_qty": 0,
+            "tier_3_percent": 20,
+            "products_label": "produkter",
+            "off_label": "[percent] % rabatt",
+            "add_label": "Lägg till",
+            "hint_start": "Välj [count] till för att få [percent] % rabatt",
+            "hint_next": "Lägg till [count] till för [percent] % rabatt",
+            "hint_max": "Snyggt! Du får [percent] % rabatt",
+            "discount_label": "Paketrabatt",
+            "saved_label": "Du sparar [amount]",
+            "button_label": "Lägg paketet i varukorgen",
+            "note": "Rabatten dras automatiskt i kassan."
           }
         }
       },
@@ -598,6 +598,320 @@
         "padding_bottom_mobile": 40
       }
     },
+    "ws_stats_3eBpQF": {
+      "type": "ws-stats",
+      "blocks": {
+        "stat_mJYGAm": {
+          "type": "stat",
+          "settings": {
+            "value": "5",
+            "label": "Label",
+            "note": ""
+          }
+        },
+        "stat_QmnMVa": {
+          "type": "stat",
+          "settings": {
+            "value": "5",
+            "label": "Label",
+            "note": ""
+          }
+        },
+        "stat_eQa6e4": {
+          "type": "stat",
+          "settings": {
+            "value": "5",
+            "label": "Label",
+            "note": ""
+          }
+        },
+        "stat_XgbAet": {
+          "type": "stat",
+          "settings": {
+            "value": "5",
+            "label": "Label",
+            "note": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_mJYGAm",
+        "stat_QmnMVa",
+        "stat_eQa6e4",
+        "stat_XgbAet"
+      ],
+      "name": "WS · Key numbers",
+      "settings": {
+        "heading": "",
+        "background_color": "#333333",
+        "text_color": "#FFFFFF",
+        "muted_color": "#DFDFDF",
+        "line_color": "#4A4A4A",
+        "container_width": "normal",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 32
+      }
+    },
+    "ws_press_logos_emFrd6": {
+      "type": "ws-press-logos",
+      "blocks": {
+        "logo_cHzqRb": {
+          "type": "logo",
+          "settings": {
+            "name": "Vogue",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "logo_VFPDtc": {
+          "type": "logo",
+          "settings": {
+            "name": "Elle",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "logo_XYHED7": {
+          "type": "logo",
+          "settings": {
+            "name": "Expressen",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "logo_LNrELj": {
+          "type": "logo",
+          "settings": {
+            "name": "Femina",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "logo_fWEPNH": {
+          "type": "logo",
+          "settings": {
+            "name": "Hälsa",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "logo_8TrHdq": {
+          "type": "logo",
+          "settings": {
+            "name": "Amelia",
+            "link": "",
+            "new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "logo_cHzqRb",
+        "logo_VFPDtc",
+        "logo_XYHED7",
+        "logo_LNrELj",
+        "logo_fWEPNH",
+        "logo_8TrHdq"
+      ],
+      "name": "WS · Press logos",
+      "settings": {
+        "heading": "",
+        "aria_label": "Som sett i",
+        "desktop_layout": "static",
+        "speed": 30,
+        "grayscale": true,
+        "logo_height": 30,
+        "logo_height_mobile": 22,
+        "background_color": "#F3F0EB",
+        "text_color": "#111111",
+        "accent_color": "#000000",
+        "accent_text_color": "#FFFFFF",
+        "container_width": "normal",
+        "padding_top": 28,
+        "padding_bottom": 28,
+        "padding_top_mobile": 20,
+        "padding_bottom_mobile": 20
+      }
+    },
+    "ws_specification": {
+      "type": "ws-product-specification",
+      "blocks": {
+        "fact_content": {
+          "type": "fact",
+          "settings": {
+            "label": "Innehåll",
+            "value": "60 kapslar"
+          }
+        },
+        "fact_capsule": {
+          "type": "fact",
+          "settings": {
+            "label": "Kapsel",
+            "value": "Storlek 0, HPMC"
+          }
+        },
+        "fact_shelf": {
+          "type": "fact",
+          "settings": {
+            "label": "Hållbarhet",
+            "value": "24 månader"
+          }
+        },
+        "fact_diet": {
+          "type": "fact",
+          "settings": {
+            "label": "Passar för",
+            "value": "Vegetarianer & veganer"
+          }
+        },
+        "ing_ginger": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ingefärspulver",
+            "botanical": "Zingiber officinale",
+            "origin": "Indien / Indonesien"
+          }
+        },
+        "ing_amla": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Amlapulver",
+            "botanical": "Phyllanthus emblica (Emblica officinalis)",
+            "origin": "Indien"
+          }
+        },
+        "ing_cinnamon": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ceylonkanel",
+            "botanical": "Cinnamomum verum (C. zeylanicum)",
+            "origin": "Sri Lanka"
+          }
+        },
+        "ing_fenugreek": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Bockhornsklöverfrö",
+            "botanical": "Trigonella foenum-graecum",
+            "origin": "Indien / Egypten"
+          }
+        },
+        "ing_lemon": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Citronskalspulver",
+            "botanical": "Citrus limon",
+            "origin": "Chile / Ghana / Paraguay"
+          }
+        },
+        "ing_neem": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Neempulver",
+            "botanical": "Azadirachta indica",
+            "origin": "Indien"
+          }
+        },
+        "ing_nettle": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Nässelbladspulver",
+            "botanical": "Urtica dioica",
+            "origin": "Polen"
+          }
+        },
+        "ing_ashwagandha": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ashwagandhapulver",
+            "botanical": "Withania somnifera",
+            "origin": "Indien"
+          }
+        },
+        "ing_moringa": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Moringapulver",
+            "botanical": "Moringa oleifera",
+            "origin": "Indien"
+          }
+        },
+        "ing_tulsi": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Tulsipulver (helig basilika)",
+            "botanical": "Ocimum tenuiflorum",
+            "origin": "Indien"
+          }
+        },
+        "group_details": {
+          "type": "group",
+          "settings": {
+            "title": "Produktdetaljer",
+            "rows": "Produkttyp | Växtbaserat kosttillskott\nKapselskal | HPMC (vegetabiliskt), storlek 0, transparent\nHållbarhet | 24 månader vid rekommenderad förvaring\nFörvaring | Svalt och torrt. Undvik långvarig exponering för direkt solljus\nSpårbarhet | Batchnummer (produktions-ID)"
+          }
+        },
+        "group_sensory": {
+          "type": "group",
+          "settings": {
+            "title": "Utseende & egenskaper",
+            "rows": "Utseende | 100 % pulveriserat\nKonsistens | Fint pulver\nFärg | Mellan- till mörkbrun jordton med en lätt olivgrön örtton. Färgen kan variera med råvarornas ursprung\nDoft | Karakteristisk för ingredienserna\nSmak | Karakteristisk för ingredienserna"
+          }
+        },
+        "group_purity": {
+          "type": "group",
+          "settings": {
+            "title": "Renhet & kvalitet",
+            "rows": "Tungmetaller, gränsvärden | Bly (Pb) ≤ 3,00 ppm · Kadmium (Cd) ≤ 1,00 ppm\nAllergener | Fri från allergena ingredienser. Rutiner för allergenhantering finns för att minska risken för korskontaminering\nGMO | GMO-fri enligt förordning (EG) nr 1829/2003 och 1830/2003\nBestrålning | Ej bestrålad\nLeverantörsrevision | HACCP och GMP"
+          }
+        }
+      },
+      "block_order": [
+        "fact_content",
+        "fact_capsule",
+        "fact_shelf",
+        "fact_diet",
+        "ing_ginger",
+        "ing_amla",
+        "ing_cinnamon",
+        "ing_fenugreek",
+        "ing_lemon",
+        "ing_neem",
+        "ing_nettle",
+        "ing_ashwagandha",
+        "ing_moringa",
+        "ing_tulsi",
+        "group_details",
+        "group_sensory",
+        "group_purity"
+      ],
+      "settings": {
+        "eyebrow": "Produktfakta",
+        "heading": "Produktspecifikation",
+        "intro": "<p>Ingredienser, ursprung och kvalitetsuppgifter för Blood Sugar-kapslarna, samlade på ett ställe.</p>",
+        "table_title": "10 ekologiska växtingredienser",
+        "table_note": "Angivna i fallande viktordning",
+        "col_name": "Ingrediens",
+        "col_botanical": "Botaniskt namn",
+        "col_origin": "Ursprungsland",
+        "table_footer": "Kapselskal: hydroxipropylmetylcellulosa (HPMC).",
+        "footnote": "<p>Specifikationen anger referensvärden baserade på leverantörsuppgifter. Variationer i utseende, sammansättning, färg, smak och doft beror på råvarornas naturliga ursprung.</p>",
+        "background_color": "#f3f0eb",
+        "text_color": "#111111",
+        "muted_color": "#4a4a4a",
+        "card_color": "#ece8e0",
+        "head_color": "#333333",
+        "head_text_color": "#ffffff",
+        "border_color": "#dad6ce",
+        "radius": 10,
+        "container_width": "normal",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
     "ws_usp_bar": {
       "type": "ws-usp-bar",
       "blocks": {
@@ -640,6 +954,7 @@
         "usp_3",
         "usp_4"
       ],
+      "disabled": true,
       "settings": {
         "aria_label": "Därför handlar du hos oss",
         "layout": "stacked",
@@ -655,8 +970,7 @@
         "padding_bottom": 32,
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 32
-      },
-      "disabled": true
+      }
     },
     "ws_reviews": {
       "type": "ws-reviews",
@@ -917,189 +1231,13 @@
         "accent_color": "#000000",
         "accent_text_color": "#ffffff"
       }
-    },
-    "ws_specification": {
-      "type": "ws-product-specification",
-      "blocks": {
-        "fact_content": {
-          "type": "fact",
-          "settings": {
-            "label": "Innehåll",
-            "value": "60 kapslar"
-          }
-        },
-        "fact_capsule": {
-          "type": "fact",
-          "settings": {
-            "label": "Kapsel",
-            "value": "Storlek 0, HPMC"
-          }
-        },
-        "fact_shelf": {
-          "type": "fact",
-          "settings": {
-            "label": "Hållbarhet",
-            "value": "24 månader"
-          }
-        },
-        "fact_diet": {
-          "type": "fact",
-          "settings": {
-            "label": "Passar för",
-            "value": "Vegetarianer & veganer"
-          }
-        },
-        "ing_ginger": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ingefärspulver",
-            "botanical": "Zingiber officinale",
-            "origin": "Indien / Indonesien"
-          }
-        },
-        "ing_amla": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Amlapulver",
-            "botanical": "Phyllanthus emblica (Emblica officinalis)",
-            "origin": "Indien"
-          }
-        },
-        "ing_cinnamon": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ceylonkanel",
-            "botanical": "Cinnamomum verum (C. zeylanicum)",
-            "origin": "Sri Lanka"
-          }
-        },
-        "ing_fenugreek": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Bockhornsklöverfrö",
-            "botanical": "Trigonella foenum-graecum",
-            "origin": "Indien / Egypten"
-          }
-        },
-        "ing_lemon": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Citronskalspulver",
-            "botanical": "Citrus limon",
-            "origin": "Chile / Ghana / Paraguay"
-          }
-        },
-        "ing_neem": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Neempulver",
-            "botanical": "Azadirachta indica",
-            "origin": "Indien"
-          }
-        },
-        "ing_nettle": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Nässelbladspulver",
-            "botanical": "Urtica dioica",
-            "origin": "Polen"
-          }
-        },
-        "ing_ashwagandha": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ashwagandhapulver",
-            "botanical": "Withania somnifera",
-            "origin": "Indien"
-          }
-        },
-        "ing_moringa": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Moringapulver",
-            "botanical": "Moringa oleifera",
-            "origin": "Indien"
-          }
-        },
-        "ing_tulsi": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Tulsipulver (helig basilika)",
-            "botanical": "Ocimum tenuiflorum",
-            "origin": "Indien"
-          }
-        },
-        "group_details": {
-          "type": "group",
-          "settings": {
-            "title": "Produktdetaljer",
-            "rows": "Produkttyp | Växtbaserat kosttillskott\nKapselskal | HPMC (vegetabiliskt), storlek 0, transparent\nHållbarhet | 24 månader vid rekommenderad förvaring\nFörvaring | Svalt och torrt. Undvik långvarig exponering för direkt solljus\nSpårbarhet | Batchnummer (produktions-ID)"
-          }
-        },
-        "group_sensory": {
-          "type": "group",
-          "settings": {
-            "title": "Utseende & egenskaper",
-            "rows": "Utseende | 100 % pulveriserat\nKonsistens | Fint pulver\nFärg | Mellan- till mörkbrun jordton med en lätt olivgrön örtton. Färgen kan variera med råvarornas ursprung\nDoft | Karakteristisk för ingredienserna\nSmak | Karakteristisk för ingredienserna"
-          }
-        },
-        "group_purity": {
-          "type": "group",
-          "settings": {
-            "title": "Renhet & kvalitet",
-            "rows": "Tungmetaller, gränsvärden | Bly (Pb) ≤ 3,00 ppm · Kadmium (Cd) ≤ 1,00 ppm\nAllergener | Fri från allergena ingredienser. Rutiner för allergenhantering finns för att minska risken för korskontaminering\nGMO | GMO-fri enligt förordning (EG) nr 1829/2003 och 1830/2003\nBestrålning | Ej bestrålad\nLeverantörsrevision | HACCP och GMP"
-          }
-        }
-      },
-      "block_order": [
-        "fact_content",
-        "fact_capsule",
-        "fact_shelf",
-        "fact_diet",
-        "ing_ginger",
-        "ing_amla",
-        "ing_cinnamon",
-        "ing_fenugreek",
-        "ing_lemon",
-        "ing_neem",
-        "ing_nettle",
-        "ing_ashwagandha",
-        "ing_moringa",
-        "ing_tulsi",
-        "group_details",
-        "group_sensory",
-        "group_purity"
-      ],
-      "settings": {
-        "eyebrow": "Produktfakta",
-        "heading": "Produktspecifikation",
-        "intro": "<p>Ingredienser, ursprung och kvalitetsuppgifter för Blood Sugar-kapslarna, samlade på ett ställe.</p>",
-        "table_title": "10 ekologiska växtingredienser",
-        "table_note": "Angivna i fallande viktordning",
-        "col_name": "Ingrediens",
-        "col_botanical": "Botaniskt namn",
-        "col_origin": "Ursprungsland",
-        "table_footer": "Kapselskal: hydroxipropylmetylcellulosa (HPMC).",
-        "footnote": "<p>Specifikationen anger referensvärden baserade på leverantörsuppgifter. Variationer i utseende, sammansättning, färg, smak och doft beror på råvarornas naturliga ursprung.</p>",
-        "background_color": "#f3f0eb",
-        "text_color": "#111111",
-        "muted_color": "#4a4a4a",
-        "card_color": "#ece8e0",
-        "head_color": "#333333",
-        "head_text_color": "#ffffff",
-        "border_color": "#dad6ce",
-        "radius": 10,
-        "container_width": "normal",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40
-      }
     }
   },
   "order": [
     "main",
     "ws_main",
+    "ws_stats_3eBpQF",
+    "ws_press_logos_emFrd6",
     "ws_specification",
     "ws_usp_bar",
     "ws_reviews",

@@ -1,0 +1,440 @@
+{%- comment -%}
+  WS · Product specification — heading, a strip of key facts, an ingredient table (name, botanical
+  name, origin) and grouped specification cards ("Label | Value" rows), closed by a footnote.
+  All content comes from settings and blocks, so each product template holds its own data.
+  Desktop: table 4 columns, cards 3 across. Mobile: everything stacks. No JavaScript.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign heading_id = 'ws-spec-h-' | append: section.id
+  assign table_id = 'ws-spec-t-' | append: section.id
+
+  assign fact_count = 0
+  assign ingredient_count = 0
+  assign group_count = 0
+  for block in section.blocks
+    case block.type
+      when 'fact'
+        assign fact_count = fact_count | plus: 1
+      when 'ingredient'
+        assign ingredient_count = ingredient_count | plus: 1
+      when 'group'
+        assign group_count = group_count | plus: 1
+    endcase
+  endfor
+  assign total = fact_count | plus: ingredient_count | plus: group_count
+  assign group_cols = group_count | at_most: 3 | at_least: 1
+-%}
+
+{%- if total > 0 or request.design_mode -%}
+  {% render 'ws-assets' %}
+
+  <section
+    class="ws-section ws-spec"
+    style="{% render 'ws-section-style', settings: s %} --ws-spec-card: {{ s.card_color }}; --ws-spec-head-bg: {{ s.head_color }}; --ws-spec-head-fg: {{ s.head_text_color }}; --ws-spec-muted: {{ s.muted_color }}; --ws-spec-border: {{ s.border_color }}; --ws-spec-radius: {{ s.radius }}px; --ws-spec-cols: {{ group_cols }};{% if s.container_width == 'normal' %} --ws-max-width: calc(1320px + 2 * var(--ws-gutter));{% endif %}"
+    {% if s.heading != blank %}aria-labelledby="{{ heading_id }}"{% endif %}
+  >
+    <div class="ws-container">
+      {%- if s.eyebrow != blank or s.heading != blank or s.intro != blank -%}
+        <div class="ws-spec__head">
+          <div>
+            {%- if s.eyebrow != blank -%}
+              <p class="ws-spec__eyebrow">{{ s.eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if s.heading != blank -%}
+              <h2 id="{{ heading_id }}" class="ws-spec__heading">{{ s.heading | escape }}</h2>
+            {%- endif -%}
+          </div>
+          {%- if s.intro != blank -%}
+            <div class="ws-spec__intro">{{ s.intro }}</div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if fact_count > 0 -%}
+        <dl class="ws-spec__facts">
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'fact' -%}{%- continue -%}{%- endif -%}
+            <div class="ws-spec__fact" {{ block.shopify_attributes }}>
+              <dt>{{ block.settings.label | escape }}</dt>
+              <dd>{{ block.settings.value | escape }}</dd>
+            </div>
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+
+      {%- if ingredient_count > 0 -%}
+        <div class="ws-spec__panel">
+          <div class="ws-spec__panel-head">
+            {%- if s.table_title != blank -%}
+              <h3 id="{{ table_id }}" class="ws-spec__panel-title">{{ s.table_title | escape }}</h3>
+            {%- endif -%}
+            {%- if s.table_note != blank -%}
+              <p class="ws-spec__panel-note">{{ s.table_note | escape }}</p>
+            {%- endif -%}
+          </div>
+          {%- comment -%} Explicit roles keep table semantics when mobile CSS changes the display. {%- endcomment -%}
+          <table class="ws-spec__table" role="table" {% if s.table_title != blank %}aria-labelledby="{{ table_id }}"{% endif %}>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">{{ s.col_name | escape }}</th>
+                <th role="columnheader" scope="col">{{ s.col_botanical | escape }}</th>
+                <th role="columnheader" scope="col">{{ s.col_origin | escape }}</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {%- for block in section.blocks -%}
+                {%- if block.type != 'ingredient' -%}{%- continue -%}{%- endif -%}
+                <tr role="row" {{ block.shopify_attributes }}>
+                  <th role="rowheader" scope="row">{{ block.settings.name | escape }}</th>
+                  <td role="cell" class="ws-spec__botanical">
+                    {%- if block.settings.botanical != blank -%}<i lang="la">{{ block.settings.botanical | escape }}</i>{%- endif -%}
+                  </td>
+                  <td role="cell" class="ws-spec__origin">
+                    {%- if block.settings.origin != blank -%}
+                      <span class="ws-spec__origin-label" aria-hidden="true">{{ s.col_origin | escape }}: </span>{{ block.settings.origin | escape }}
+                    {%- endif -%}
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+          {%- if s.table_footer != blank -%}
+            <p class="ws-spec__panel-foot">{{ s.table_footer | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if group_count > 0 -%}
+        <div class="ws-spec__groups">
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'group' -%}{%- continue -%}{%- endif -%}
+            {%- assign lines = block.settings.rows | newline_to_br | split: '<br />' -%}
+            <div class="ws-spec__group" {{ block.shopify_attributes }}>
+              {%- if block.settings.title != blank -%}
+                <h3 class="ws-spec__group-title">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+              <dl class="ws-spec__list">
+                {%- for line in lines -%}
+                  {%- assign row = line | strip -%}
+                  {%- if row == blank -%}{%- continue -%}{%- endif -%}
+                  {%- assign parts = row | split: '|' -%}
+                  <div class="ws-spec__row">
+                    {%- if parts.size > 1 -%}
+                      <dt>{{ parts[0] | strip | escape }}</dt>
+                      <dd>{{ parts[1] | strip | escape }}</dd>
+                    {%- else -%}
+                      <dd>{{ row | escape }}</dd>
+                    {%- endif -%}
+                  </div>
+                {%- endfor -%}
+              </dl>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if s.footnote != blank -%}
+        <div class="ws-spec__footnote">{{ s.footnote }}</div>
+      {%- endif -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .ws-spec__head { margin-bottom: 28px; }
+
+  .ws-spec__eyebrow {
+    margin: 0 0 14px;
+    color: var(--ws-spec-muted);
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .ws-spec__heading {
+    margin: 0;
+    color: var(--ws-fg);
+    font-family: var(--ws-font-heading);
+    font-weight: var(--ws-font-heading-weight);
+    font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .ws-spec__intro {
+    margin-top: 18px;
+    color: var(--ws-spec-muted);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .ws-spec__intro p, .ws-spec__footnote p { margin: 0; }
+
+  .ws-spec__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 0 12px;
+  }
+
+  .ws-spec__fact {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px 16px;
+    border: 1px solid var(--ws-spec-border);
+    border-radius: var(--ws-spec-radius);
+  }
+
+  .ws-spec__fact dt {
+    color: var(--ws-spec-muted);
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .ws-spec__fact dd {
+    margin: 0;
+    font-family: var(--ws-font-heading);
+    font-weight: var(--ws-font-heading-weight);
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .ws-spec__panel {
+    overflow: hidden;
+    border: 1px solid var(--ws-spec-border);
+    border-radius: var(--ws-spec-radius);
+    background-color: var(--ws-spec-card);
+  }
+
+  .ws-spec__panel-head {
+    padding: 22px 18px;
+    background-color: var(--ws-spec-head-bg);
+    color: var(--ws-spec-head-fg);
+  }
+
+  .ws-spec__panel-title {
+    margin: 0;
+    color: inherit;
+    font-family: var(--ws-font-heading);
+    font-weight: var(--ws-font-heading-weight);
+    font-size: 23px;
+    line-height: 1.2;
+  }
+
+  .ws-spec__panel-note {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: color-mix(in srgb, var(--ws-spec-head-fg) 78%, transparent);
+  }
+
+  .ws-spec__table {
+    width: 100%;
+    margin: 0;
+    border: 0;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .ws-spec__table th,
+  .ws-spec__table td {
+    padding: 0;
+    border: 0;
+    text-align: left;
+    vertical-align: top;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .ws-spec__table tbody th { font-weight: 600; font-size: 15px; }
+  .ws-spec__botanical, .ws-spec__origin { color: var(--ws-spec-muted); }
+
+  .ws-spec__panel-foot {
+    margin: 0;
+    padding: 16px 18px;
+    border-top: 1px solid var(--ws-spec-border);
+    color: var(--ws-spec-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .ws-spec__groups {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .ws-spec__group {
+    padding: 24px 18px 8px;
+    border: 1px solid var(--ws-spec-border);
+    border-radius: var(--ws-spec-radius);
+    background-color: var(--ws-spec-card);
+  }
+
+  .ws-spec__group-title {
+    margin: 0 0 8px;
+    color: inherit;
+    font-family: var(--ws-font-heading);
+    font-weight: var(--ws-font-heading-weight);
+    font-size: 23px;
+    line-height: 1.2;
+  }
+
+  .ws-spec__list { margin: 0; }
+  .ws-spec__row { padding: 14px 0; }
+  .ws-spec__row + .ws-spec__row { border-top: 1px solid var(--ws-spec-border); }
+
+  .ws-spec__row dt {
+    margin-bottom: 4px;
+    color: var(--ws-spec-muted);
+    font-size: 11px;
+    line-height: 1.3;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ws-spec__row dd { margin: 0; font-size: 15px; line-height: 1.5; }
+
+  .ws-spec__footnote {
+    margin-top: 22px;
+    color: var(--ws-spec-muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  @media screen and (max-width: 749px) {
+    .ws-spec__table,
+    .ws-spec__table tbody,
+    .ws-spec__table tbody tr,
+    .ws-spec__table tbody th,
+    .ws-spec__table tbody td { display: block; }
+
+    /* Column headers stay available to screen readers */
+    .ws-spec__table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .ws-spec__table tbody tr { padding: 14px 18px; }
+    .ws-spec__table tbody tr + tr { border-top: 1px solid var(--ws-spec-border); }
+  }
+
+  @media screen and (min-width: 750px) {
+    .ws-spec__facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .ws-spec__fact { padding: 22px 24px; }
+    .ws-spec__panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 24px 28px; }
+    .ws-spec__panel-note { margin: 0; }
+    .ws-spec__table { table-layout: fixed; }
+    .ws-spec__table th, .ws-spec__table td { padding: 15px 28px; }
+    .ws-spec__table thead th {
+      color: var(--ws-spec-muted);
+      font-weight: 400;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .ws-spec__table tbody tr { border-top: 1px solid var(--ws-spec-border); }
+    .ws-spec__origin-label { display: none; }
+    .ws-spec__panel-foot { padding: 16px 28px; }
+    .ws-spec__group { padding: 28px 28px 12px; }
+  }
+
+  @media screen and (min-width: 990px) {
+    .ws-spec__head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .ws-spec__intro { margin-top: 0; padding-left: 6%; }
+    .ws-spec__groups { grid-template-columns: repeat(var(--ws-spec-cols, 3), minmax(0, 1fr)); }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "WS · Specification",
+  "disabled_on": { "groups": ["header", "footer"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Produktfakta" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Produktspecifikation" },
+    { "type": "richtext", "id": "intro", "label": "Intro text" },
+    { "type": "header", "content": "Ingredient table" },
+    { "type": "text", "id": "table_title", "label": "Table title", "default": "Ingredienser" },
+    { "type": "text", "id": "table_note", "label": "Note beside title" },
+    { "type": "text", "id": "col_name", "label": "Column 1 label", "default": "Ingrediens" },
+    { "type": "text", "id": "col_botanical", "label": "Column 2 label", "default": "Botaniskt namn" },
+    { "type": "text", "id": "col_origin", "label": "Column 3 label", "default": "Ursprungsland" },
+    { "type": "text", "id": "table_footer", "label": "Line under table" },
+    { "type": "header", "content": "Footnote" },
+    { "type": "richtext", "id": "footnote", "label": "Footnote" },
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "background_color", "label": "Background", "default": "#F3F0EB" },
+    { "type": "color", "id": "text_color", "label": "Text", "default": "#111111" },
+    { "type": "color", "id": "muted_color", "label": "Secondary text", "default": "#4A4A4A" },
+    { "type": "color", "id": "card_color", "label": "Table and cards", "default": "#ECE8E0" },
+    { "type": "color", "id": "head_color", "label": "Table title bar", "default": "#333333" },
+    { "type": "color", "id": "head_text_color", "label": "Table title bar text", "default": "#FFFFFF" },
+    { "type": "color", "id": "border_color", "label": "Borders", "default": "#DAD6CE" },
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "radius", "label": "Corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 10 },
+    { "type": "select", "id": "container_width", "label": "Content width", "default": "normal", "options": [{ "value": "narrow", "label": "Narrow" }, { "value": "normal", "label": "Normal" }, { "value": "full", "label": "Full width" }] },
+    { "type": "header", "content": "Spacing – desktop" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 64 },
+    { "type": "header", "content": "Spacing – mobile" },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom padding", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 40 }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Key fact",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "value", "label": "Value" }
+      ]
+    },
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name" },
+        { "type": "text", "id": "botanical", "label": "Botanical name" },
+        { "type": "text", "id": "origin", "label": "Country of origin" }
+      ]
+    },
+    {
+      "type": "group",
+      "name": "Specification card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "rows", "label": "Rows", "info": "One row per line, written as: Label | Value" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "WS · Specification",
+      "blocks": [
+        { "type": "fact", "settings": { "label": "Innehåll", "value": "60 kapslar" } },
+        { "type": "ingredient", "settings": { "name": "Ingrediens" } },
+        { "type": "group", "settings": { "title": "Produktdetaljer", "rows": "Hållbarhet | 24 månader" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

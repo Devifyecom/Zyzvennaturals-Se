@@ -917,11 +917,190 @@
         "accent_color": "#000000",
         "accent_text_color": "#ffffff"
       }
+    },
+    "ws_specification": {
+      "type": "ws-product-specification",
+      "blocks": {
+        "fact_content": {
+          "type": "fact",
+          "settings": {
+            "label": "Innehåll",
+            "value": "60 kapslar"
+          }
+        },
+        "fact_capsule": {
+          "type": "fact",
+          "settings": {
+            "label": "Kapsel",
+            "value": "Storlek 0, HPMC"
+          }
+        },
+        "fact_shelf": {
+          "type": "fact",
+          "settings": {
+            "label": "Hållbarhet",
+            "value": "24 månader"
+          }
+        },
+        "fact_diet": {
+          "type": "fact",
+          "settings": {
+            "label": "Passar för",
+            "value": "Vegetarianer & veganer"
+          }
+        },
+        "ing_ginger": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ingefärspulver",
+            "botanical": "Zingiber officinale",
+            "origin": "Indien / Indonesien"
+          }
+        },
+        "ing_amla": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Amlapulver",
+            "botanical": "Phyllanthus emblica (Emblica officinalis)",
+            "origin": "Indien"
+          }
+        },
+        "ing_cinnamon": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ceylonkanel",
+            "botanical": "Cinnamomum verum (C. zeylanicum)",
+            "origin": "Sri Lanka"
+          }
+        },
+        "ing_fenugreek": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Bockhornsklöverfrö",
+            "botanical": "Trigonella foenum-graecum",
+            "origin": "Indien / Egypten"
+          }
+        },
+        "ing_lemon": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Citronskalspulver",
+            "botanical": "Citrus limon",
+            "origin": "Chile / Ghana / Paraguay"
+          }
+        },
+        "ing_neem": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Neempulver",
+            "botanical": "Azadirachta indica",
+            "origin": "Indien"
+          }
+        },
+        "ing_nettle": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Nässelbladspulver",
+            "botanical": "Urtica dioica",
+            "origin": "Polen"
+          }
+        },
+        "ing_ashwagandha": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ashwagandhapulver",
+            "botanical": "Withania somnifera",
+            "origin": "Indien"
+          }
+        },
+        "ing_moringa": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Moringapulver",
+            "botanical": "Moringa oleifera",
+            "origin": "Indien"
+          }
+        },
+        "ing_tulsi": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Tulsipulver (helig basilika)",
+            "botanical": "Ocimum tenuiflorum",
+            "origin": "Indien"
+          }
+        },
+        "group_details": {
+          "type": "group",
+          "settings": {
+            "title": "Produktdetaljer",
+            "rows": "Produkttyp | Växtbaserat kosttillskott\nKapselskal | HPMC (vegetabiliskt), storlek 0, transparent\nHållbarhet | 24 månader vid rekommenderad förvaring\nFörvaring | Svalt och torrt. Undvik långvarig exponering för direkt solljus\nSpårbarhet | Batchnummer (produktions-ID)"
+          }
+        },
+        "group_sensory": {
+          "type": "group",
+          "settings": {
+            "title": "Utseende & egenskaper",
+            "rows": "Utseende | 100 % pulveriserat\nKonsistens | Fint pulver\nFärg | Mellan- till mörkbrun jordton med en lätt olivgrön örtton. Färgen kan variera med råvarornas ursprung\nDoft | Karakteristisk för ingredienserna\nSmak | Karakteristisk för ingredienserna"
+          }
+        },
+        "group_purity": {
+          "type": "group",
+          "settings": {
+            "title": "Renhet & kvalitet",
+            "rows": "Tungmetaller, gränsvärden | Bly (Pb) ≤ 3,00 ppm · Kadmium (Cd) ≤ 1,00 ppm\nAllergener | Fri från allergena ingredienser. Rutiner för allergenhantering finns för att minska risken för korskontaminering\nGMO | GMO-fri enligt förordning (EG) nr 1829/2003 och 1830/2003\nBestrålning | Ej bestrålad\nLeverantörsrevision | HACCP och GMP"
+          }
+        }
+      },
+      "block_order": [
+        "fact_content",
+        "fact_capsule",
+        "fact_shelf",
+        "fact_diet",
+        "ing_ginger",
+        "ing_amla",
+        "ing_cinnamon",
+        "ing_fenugreek",
+        "ing_lemon",
+        "ing_neem",
+        "ing_nettle",
+        "ing_ashwagandha",
+        "ing_moringa",
+        "ing_tulsi",
+        "group_details",
+        "group_sensory",
+        "group_purity"
+      ],
+      "settings": {
+        "eyebrow": "Produktfakta",
+        "heading": "Produktspecifikation",
+        "intro": "<p>Ingredienser, ursprung och kvalitetsuppgifter för Blood Sugar-kapslarna, samlade på ett ställe.</p>",
+        "table_title": "10 ekologiska växtingredienser",
+        "table_note": "Angivna i fallande viktordning",
+        "col_name": "Ingrediens",
+        "col_botanical": "Botaniskt namn",
+        "col_origin": "Ursprungsland",
+        "table_footer": "Kapselskal: hydroxipropylmetylcellulosa (HPMC).",
+        "footnote": "<p>Specifikationen anger referensvärden baserade på leverantörsuppgifter. Variationer i utseende, sammansättning, färg, smak och doft beror på råvarornas naturliga ursprung.</p>",
+        "background_color": "#f3f0eb",
+        "text_color": "#111111",
+        "muted_color": "#4a4a4a",
+        "card_color": "#ece8e0",
+        "head_color": "#333333",
+        "head_text_color": "#ffffff",
+        "border_color": "#dad6ce",
+        "radius": 10,
+        "container_width": "normal",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
     }
   },
   "order": [
     "main",
     "ws_main",
+    "ws_specification",
     "ws_usp_bar",
     "ws_reviews",
     "ws_reviews_carousel",

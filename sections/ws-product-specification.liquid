@@ -8,11 +8,13 @@
   assign s = section.settings
   assign heading_id = 'ws-spec-h-' | append: section.id
   assign table_id = 'ws-spec-t-' | append: section.id
+  assign results_id = 'ws-spec-r-' | append: section.id
 
   assign fact_count = 0
   assign ingredient_count = 0
   assign group_count = 0
   assign document_count = 0
+  assign result_count = 0
   assign has_origin = false
   for block in section.blocks
     case block.type
@@ -25,11 +27,13 @@
         endif
       when 'document'
         assign document_count = document_count | plus: 1
+      when 'result'
+        assign result_count = result_count | plus: 1
       when 'group'
         assign group_count = group_count | plus: 1
     endcase
   endfor
-  assign total = fact_count | plus: ingredient_count | plus: group_count | plus: document_count
+  assign total = fact_count | plus: ingredient_count | plus: group_count | plus: document_count | plus: result_count
   assign group_cols = group_count | at_most: 3 | at_least: 1
   if group_count == 4
     assign group_cols = 2
@@ -114,6 +118,48 @@
           {%- if s.table_footer != blank -%}
             <p class="ws-spec__panel-foot">{{ s.table_footer | escape }}</p>
           {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if result_count > 0 -%}
+        <div class="ws-spec__panel{% if ingredient_count > 0 %} ws-spec__panel--next{% endif %}">
+          <div class="ws-spec__panel-head">
+            {%- if s.results_title != blank -%}
+              <h3 id="{{ results_id }}" class="ws-spec__panel-title">{{ s.results_title | escape }}</h3>
+            {%- endif -%}
+            {%- if s.results_note != blank -%}
+              <p class="ws-spec__panel-note">{{ s.results_note | escape }}</p>
+            {%- endif -%}
+          </div>
+          <table class="ws-spec__table ws-spec__table--results" role="table" {% if s.results_title != blank %}aria-labelledby="{{ results_id }}"{% endif %}>
+            <thead role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">{{ s.res_col_param | escape }}</th>
+                <th role="columnheader" scope="col">{{ s.res_col_req | escape }}</th>
+                <th role="columnheader" scope="col">{{ s.res_col_result | escape }}</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+              {%- assign prev_group = '' -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type != 'result' -%}{%- continue -%}{%- endif -%}
+                {%- assign b = block.settings -%}
+                {%- if b.group != blank and b.group != prev_group -%}
+                  <tr role="row" class="ws-spec__subhead">
+                    <th role="columnheader" scope="colgroup" colspan="3">{{ b.group | escape }}</th>
+                  </tr>
+                  {%- assign prev_group = b.group -%}
+                {%- endif -%}
+                <tr role="row" {{ block.shopify_attributes }}>
+                  <th role="rowheader" scope="row">{{ b.parameter | escape }}</th>
+                  <td role="cell" class="ws-spec__req">{{ b.requirement | escape }}</td>
+                  <td role="cell" class="ws-spec__result">
+                    <span class="ws-spec__origin-label" aria-hidden="true">{{ s.res_col_result | escape }}: </span>{{ b.result | escape }}
+                  </td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
         </div>
       {%- endif -%}
 
@@ -289,7 +335,19 @@
   }
 
   .ws-spec__table tbody th { font-weight: 600; font-size: 15px; }
-  .ws-spec__botanical, .ws-spec__origin { color: var(--ws-spec-muted); }
+  .ws-spec__botanical, .ws-spec__origin, .ws-spec__req { color: var(--ws-spec-muted); }
+  .ws-spec__result { font-weight: 600; }
+  .ws-spec__panel--next { margin-top: 12px; }
+
+  .ws-spec__table .ws-spec__subhead th {
+    padding: 12px 18px;
+    border-top: 1px solid var(--ws-spec-border);
+    background-color: color-mix(in srgb, var(--ws-spec-head-bg) 8%, transparent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
 
   .ws-spec__panel-foot {
     margin: 0;
@@ -397,6 +455,8 @@
 
     .ws-spec__table tbody tr { padding: 14px 18px; }
     .ws-spec__table tbody tr + tr { border-top: 1px solid var(--ws-spec-border); }
+    .ws-spec__table tbody tr.ws-spec__subhead { padding: 0; }
+    .ws-spec__table--results tbody td { margin-top: 2px; }
   }
 
   @media screen and (min-width: 750px) {
@@ -415,6 +475,10 @@
     }
     .ws-spec__table tbody tr { border-top: 1px solid var(--ws-spec-border); }
     .ws-spec__origin-label { display: none; }
+    .ws-spec__table--results { table-layout: auto; }
+    .ws-spec__table--results th:first-child { width: 24%; }
+    .ws-spec__table--results th:last-child { width: 18%; }
+    .ws-spec__table .ws-spec__subhead th { padding: 12px 28px; }
     .ws-spec__panel-foot { padding: 16px 28px; }
     .ws-spec__group { padding: 28px 28px 12px; }
     .ws-spec__docs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 28px; }
@@ -449,6 +513,12 @@
     { "type": "text", "id": "col_botanical", "label": "Column 2 label", "default": "Botaniskt namn" },
     { "type": "text", "id": "col_origin", "label": "Column 3 label", "default": "Ursprungsland" },
     { "type": "text", "id": "table_footer", "label": "Line under table" },
+    { "type": "header", "content": "Analysis results table" },
+    { "type": "text", "id": "results_title", "label": "Table title" },
+    { "type": "text", "id": "results_note", "label": "Note beside title" },
+    { "type": "text", "id": "res_col_param", "label": "Column 1 label", "default": "Parameter" },
+    { "type": "text", "id": "res_col_req", "label": "Column 2 label", "default": "Krav" },
+    { "type": "text", "id": "res_col_result", "label": "Column 3 label", "default": "Resultat" },
     { "type": "header", "content": "Documents" },
     { "type": "text", "id": "docs_title", "label": "Title" },
     { "type": "text", "id": "docs_note", "label": "Note" },
@@ -488,6 +558,16 @@
         { "type": "text", "id": "name", "label": "Name" },
         { "type": "text", "id": "botanical", "label": "Botanical name" },
         { "type": "text", "id": "origin", "label": "Country of origin" }
+      ]
+    },
+    {
+      "type": "result",
+      "name": "Analysis result",
+      "settings": [
+        { "type": "text", "id": "group", "label": "Group heading", "info": "Shown as a heading row when it changes, e.g. Fysisk analys." },
+        { "type": "text", "id": "parameter", "label": "Parameter" },
+        { "type": "text", "id": "requirement", "label": "Requirement" },
+        { "type": "text", "id": "result", "label": "Result" }
       ]
     },
     {

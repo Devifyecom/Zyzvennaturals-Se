@@ -917,11 +917,177 @@
         "accent_color": "#000000",
         "accent_text_color": "#ffffff"
       }
+    },
+    "ws_specification": {
+      "type": "ws-product-specification",
+      "blocks": {
+        "fact_made": {
+          "type": "fact",
+          "settings": {
+            "label": "Bearbetad i",
+            "value": "Storbritannien"
+          }
+        },
+        "fact_bbe": {
+          "type": "fact",
+          "settings": {
+            "label": "Bäst före",
+            "value": "April 2028"
+          }
+        },
+        "fact_moist": {
+          "type": "fact",
+          "settings": {
+            "label": "Fukthalt",
+            "value": "Under 12 %"
+          }
+        },
+        "fact_analysis": {
+          "type": "fact",
+          "settings": {
+            "label": "Analys",
+            "value": "Uppfyller kraven"
+          }
+        },
+        "r_appearance": {
+          "type": "result",
+          "settings": {
+            "group": "Fysisk analys",
+            "parameter": "Utseende",
+            "requirement": "Lösa gröna blad skurna med frön, samt bruna och gula rotfragment. Brygden har en mörkgul färg.",
+            "result": "Överensstämmer"
+          }
+        },
+        "r_flavour": {
+          "type": "result",
+          "settings": {
+            "group": "Fysisk analys",
+            "parameter": "Smak",
+            "requirement": "Söt mynta- och fänkålsarom. Örtig myntasmak följd av söt fänkål och lakritstoner.",
+            "result": "Överensstämmer"
+          }
+        },
+        "r_odour": {
+          "type": "result",
+          "settings": {
+            "group": "Fysisk analys",
+            "parameter": "Doft",
+            "requirement": "Söt mynta- och fänkålsarom. Örtig myntasmak följd av söt fänkål och lakritstoner.",
+            "result": "Överensstämmer"
+          }
+        },
+        "r_moisture": {
+          "type": "result",
+          "settings": {
+            "group": "Fysisk analys",
+            "parameter": "Fukthalt",
+            "requirement": "–",
+            "result": "Under 12 %"
+          }
+        },
+        "r_tpc": {
+          "type": "result",
+          "settings": {
+            "group": "Mikrobiologisk analys",
+            "parameter": "Totalt antal aeroba mikroorganismer",
+            "requirement": "< 5 × 10⁷ cfu/g",
+            "result": "Överensstämmer"
+          }
+        },
+        "r_salm": {
+          "type": "result",
+          "settings": {
+            "group": "Mikrobiologisk analys",
+            "parameter": "Salmonella",
+            "requirement": "Ej påvisad i 25 g",
+            "result": "Överensstämmer"
+          }
+        },
+        "r_ecoli": {
+          "type": "result",
+          "settings": {
+            "group": "Mikrobiologisk analys",
+            "parameter": "E. coli",
+            "requirement": "10³ cfu/g",
+            "result": "Överensstämmer"
+          }
+        },
+        "r_yeast": {
+          "type": "result",
+          "settings": {
+            "group": "Mikrobiologisk analys",
+            "parameter": "Jäst och mögel",
+            "requirement": "< 5 × 10⁵ cfu/g",
+            "result": "Överensstämmer"
+          }
+        },
+        "group_cert": {
+          "type": "group",
+          "settings": {
+            "title": "Tillverkarens intygande",
+            "rows": "Intygsdatum | 1 maj 2025\nÖverensstämmelse | Tillverkaren intygar att Organic Alki Detox uppfyller ekologiska standarder, sin produktspecifikation samt lagstadgade krav, inklusive Food Safety Act (1990) och tillämplig brittisk och EU-livsmedelslagstiftning"
+          }
+        },
+        "doc_coc": {
+          "type": "document",
+          "settings": {
+            "label": "Visa maskerat intyg om överensstämmelse (PDF)",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "fact_made",
+        "fact_bbe",
+        "fact_moist",
+        "fact_analysis",
+        "r_appearance",
+        "r_flavour",
+        "r_odour",
+        "r_moisture",
+        "r_tpc",
+        "r_salm",
+        "r_ecoli",
+        "r_yeast",
+        "group_cert",
+        "doc_coc"
+      ],
+      "settings": {
+        "eyebrow": "Intyg om överensstämmelse",
+        "heading": "Kvalitetsdokumentation",
+        "intro": "<p>Bearbetat i Storbritannien. Enligt tillverkarens intyg uppfylls de angivna kraven för utseende, smak, doft och mikrobiologi. Fukthalten anges till under 12 %. Angivet bäst före är april 2028.</p>",
+        "table_title": "",
+        "col_name": "Ingrediens",
+        "col_botanical": "Botaniskt namn",
+        "col_origin": "Ursprungsland",
+        "results_title": "Analysresultat",
+        "results_note": "Enligt tillverkarens intyg",
+        "res_col_param": "Parameter",
+        "res_col_req": "Krav",
+        "res_col_result": "Resultat",
+        "docs_title": "Dokumentation",
+        "docs_note": "Uppgifter som identifierar tillverkaren har maskerats av affärssekretesskäl.",
+        "footnote": "<p>På grund av produktens natur är den inte helt homogen, och nivåerna av mikroorganismer kan variera. Testresultaten är därför inte nödvändigtvis representativa för hela partiet och garanterar inte i sig att produkten är säker för alla avsedda användningar. Intyget befriar inte kunden från ansvaret att kontrollera att varorna är lämpliga och säkra för avsett bruk. Uppgifterna lämnas endast som information.</p>",
+        "background_color": "#f3f0eb",
+        "text_color": "#111111",
+        "muted_color": "#4a4a4a",
+        "card_color": "#ece8e0",
+        "head_color": "#333333",
+        "head_text_color": "#ffffff",
+        "border_color": "#dad6ce",
+        "radius": 10,
+        "container_width": "normal",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
     }
   },
   "order": [
     "main",
     "ws_main",
+    "ws_specification",
     "ws_usp_bar",
     "ws_reviews",
     "ws_reviews_carousel",

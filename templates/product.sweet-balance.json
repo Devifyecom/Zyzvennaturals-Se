@@ -366,6 +366,13 @@
             "tax_text": ""
           }
         },
+        "description": {
+          "type": "description",
+          "settings": {
+            "style": "summary",
+            "summary_words": 26
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -380,6 +387,13 @@
             "note": "<p>Pausa eller avsluta när du vill.</p>"
           }
         },
+        "stock": {
+          "type": "stock",
+          "settings": {
+            "threshold": 10,
+            "text": "Endast [count] kvar i lager"
+          }
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -390,51 +404,14 @@
             "social_proof_text": ""
           }
         },
-        "bundle": {
-          "type": "bundle",
+        "restock_ws": {
+          "type": "restock",
           "settings": {
-            "collection": "all",
-            "max_products": 12,
-            "include_current": true,
-            "heading": "Bygg ditt paket & spara",
-            "tier_1_qty": 2,
-            "tier_1_percent": 10,
-            "tier_2_qty": 3,
-            "tier_2_percent": 17,
-            "tier_3_qty": 0,
-            "tier_3_percent": 20,
-            "products_label": "produkter",
-            "off_label": "[percent] % rabatt",
-            "add_label": "Lägg till",
-            "hint_start": "Välj [count] till för att få [percent] % rabatt",
-            "hint_next": "Lägg till [count] till för [percent] % rabatt",
-            "hint_max": "Snyggt! Du får [percent] % rabatt",
-            "discount_label": "Paketrabatt",
-            "saved_label": "Du sparar [amount]",
-            "button_label": "Lägg paketet i varukorgen",
-            "note": "Rabatten dras automatiskt i kassan."
-          }
-        },
-        "stock": {
-          "type": "stock",
-          "settings": {
-            "threshold": 10,
-            "text": "Endast [count] kvar i lager"
-          }
-        },
-        "payment_icons": {
-          "type": "payment_icons",
-          "settings": {
-            "source": "auto_plus",
-            "extra_types": "american_express, apple_pay, google_pay, klarna, maestro, master, mobilepay, shopify_pay, unionpay, visa",
-            "icon_height": 26
-          }
-        },
-        "description": {
-          "type": "description",
-          "settings": {
-            "style": "summary",
-            "summary_words": 26
+            "heading": "Tillfälligt slut",
+            "text": "Lämna din e-post så meddelar vi dig när produkten finns i lager igen.",
+            "placeholder": "Din e-postadress",
+            "button_label": "Meddela mig",
+            "success_text": "Tack! Vi meddelar dig när produkten finns i lager igen."
           }
         },
         "delivery": {
@@ -447,6 +424,34 @@
             "ship_days": "1,2,3,4,5",
             "timezone": "Europe/Stockholm",
             "countdown_text": "Beställ inom [time] så skickas din order idag"
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "icon_1": "lock",
+            "label_1": "Säker betalning",
+            "icon_2": "return",
+            "label_2": "14 dagars ångerrätt",
+            "icon_3": "truck",
+            "label_3": "Snabb leverans"
+          }
+        },
+        "quality_ws": {
+          "type": "quality",
+          "settings": {
+            "heading": "Kvalitet & trygghet",
+            "coa_label": "Visa analyscertifikat (COA)",
+            "link": "",
+            "link_label": "Läs mer om vår kvalitet"
+          }
+        },
+        "payment_icons": {
+          "type": "payment_icons",
+          "settings": {
+            "source": "auto_plus",
+            "extra_types": "american_express, apple_pay, google_pay, klarna, maestro, master, mobilepay, shopify_pay, unionpay, visa",
+            "icon_height": 26
           }
         },
         "benefits": {
@@ -519,34 +524,29 @@
             "open": false
           }
         },
-        "trust": {
-          "type": "trust",
+        "bundle": {
+          "type": "bundle",
           "settings": {
-            "icon_1": "lock",
-            "label_1": "Säker betalning",
-            "icon_2": "return",
-            "label_2": "14 dagars ångerrätt",
-            "icon_3": "truck",
-            "label_3": "Snabb leverans"
-          }
-        },
-        "restock_ws": {
-          "type": "restock",
-          "settings": {
-            "heading": "Tillfälligt slut",
-            "text": "Lämna din e-post så meddelar vi dig när produkten finns i lager igen.",
-            "placeholder": "Din e-postadress",
-            "button_label": "Meddela mig",
-            "success_text": "Tack! Vi meddelar dig när produkten finns i lager igen."
-          }
-        },
-        "quality_ws": {
-          "type": "quality",
-          "settings": {
-            "heading": "Kvalitet & trygghet",
-            "coa_label": "Visa analyscertifikat (COA)",
-            "link": "",
-            "link_label": "Läs mer om vår kvalitet"
+            "collection": "all",
+            "max_products": 12,
+            "include_current": false,
+            "heading": "Bygg ditt paket & spara",
+            "tier_1_qty": 2,
+            "tier_1_percent": 10,
+            "tier_2_qty": 3,
+            "tier_2_percent": 17,
+            "tier_3_qty": 0,
+            "tier_3_percent": 20,
+            "products_label": "produkter",
+            "off_label": "[percent] % rabatt",
+            "add_label": "Lägg till",
+            "hint_start": "Välj [count] till för att få [percent] % rabatt",
+            "hint_next": "Lägg till [count] till för [percent] % rabatt",
+            "hint_max": "Snyggt! Du får [percent] % rabatt",
+            "discount_label": "Paketrabatt",
+            "saved_label": "Du sparar [amount]",
+            "button_label": "Lägg paketet i varukorgen",
+            "note": "Rabatten dras automatiskt i kassan."
           }
         }
       },
@@ -640,6 +640,7 @@
         "usp_3",
         "usp_4"
       ],
+      "disabled": true,
       "settings": {
         "aria_label": "Därför handlar du hos oss",
         "layout": "stacked",
@@ -655,8 +656,7 @@
         "padding_bottom": 32,
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 32
-      },
-      "disabled": true
+      }
     },
     "ws_reviews": {
       "type": "ws-reviews",

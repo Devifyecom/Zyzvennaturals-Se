@@ -54,10 +54,10 @@
             "collection": "teas",
             "title": "Örtteer",
             "link": "",
-            "letter": "",
-            "style": "dark",
             "image": "shopify://shop_images/1B96107B-E9B0-4516-9FC1-39270E165333_2e3cdf82-d80e-4986-8f61-d3daedc749d3.png",
-            "image_focus": "object-position: center top"
+            "image_focus": "object-position: center top",
+            "letter": "",
+            "style": "dark"
           }
         },
         "tile_kosttillskott": {
@@ -66,6 +66,8 @@
             "collection": "supplements",
             "title": "Kosttillskott",
             "link": "",
+            "image": "shopify://shop_images/4ADEC340-4F69-4AD6-8375-2C39AE7BAF32.png",
+            "image_focus": "object-position: center",
             "letter": "",
             "style": "light"
           }
@@ -73,41 +75,39 @@
         "tile_hudvard": {
           "type": "collection",
           "settings": {
-            "collection": "aromatherapy",
-            "title": "Hudvård",
+            "collection": "menopause-wellness",
+            "title": "Menopause Wellness",
             "link": "shopify://collections/all",
+            "image": "shopify://shop_images/4598BA99-184E-48D8-AAC4-5F37E2AF6A8A_6c9df015-deb3-423a-9b64-a839cc07fe02.png",
+            "image_focus": "object-position: center",
             "letter": "",
-            "style": "light",
-            "image": "shopify://shop_images/999A8C05-F096-4B8F-8E71-532F677B7CF7.png",
-            "image_focus": "object-position: center"
-          },
-          "disabled": true
+            "style": "light"
+          }
         },
         "tile_harvard": {
           "type": "collection",
           "settings": {
-            "collection": "bar-soap",
+            "collection": "teas",
             "title": "Hårvård",
             "link": "shopify://collections/all",
+            "image": "shopify://shop_images/1893C4BC-D2D3-406C-8C40-09072E57A7C7.png",
+            "image_focus": "object-position: center top",
             "letter": "",
-            "style": "light",
-            "image": "shopify://shop_images/B844137E-9A68-4AFD-9FB1-63AF0FA5B0AC.png",
-            "image_focus": "object-position: center top"
-          },
-          "disabled": true
+            "style": "light"
+          }
         },
         "tile_klimakteriet": {
           "type": "collection",
+          "disabled": true,
           "settings": {
             "collection": "menopause-skincare",
             "title": "Hudvård i klimakteriet",
             "link": "",
-            "letter": "",
-            "style": "white",
             "image": "shopify://shop_images/25D72E03-E69E-46CA-9FEA-1FF57966AD47.png",
-            "image_focus": "object-position: center top"
-          },
-          "disabled": true
+            "image_focus": "object-position: center top",
+            "letter": "",
+            "style": "white"
+          }
         },
         "collection_q8ArUH": {
           "type": "collection",
@@ -116,6 +116,7 @@
             "collection": "",
             "title": "",
             "link": "",
+            "image_focus": "object-position: center",
             "letter": "",
             "style": "light"
           }
@@ -143,7 +144,7 @@
         "show_badge": true,
         "show_letter": true,
         "letter_opacity": 6,
-        "columns": 2,
+        "columns": 4,
         "columns_mobile": "2",
         "card_height": 342,
         "card_height_mobile": 240,

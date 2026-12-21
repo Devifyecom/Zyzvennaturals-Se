@@ -12,18 +12,28 @@
   assign fact_count = 0
   assign ingredient_count = 0
   assign group_count = 0
+  assign document_count = 0
+  assign has_origin = false
   for block in section.blocks
     case block.type
       when 'fact'
         assign fact_count = fact_count | plus: 1
       when 'ingredient'
         assign ingredient_count = ingredient_count | plus: 1
+        if block.settings.origin != blank
+          assign has_origin = true
+        endif
+      when 'document'
+        assign document_count = document_count | plus: 1
       when 'group'
         assign group_count = group_count | plus: 1
     endcase
   endfor
-  assign total = fact_count | plus: ingredient_count | plus: group_count
+  assign total = fact_count | plus: ingredient_count | plus: group_count | plus: document_count
   assign group_cols = group_count | at_most: 3 | at_least: 1
+  if group_count == 4
+    assign group_cols = 2
+  endif
 -%}
 
 {%- if total > 0 or request.design_mode -%}
@@ -79,7 +89,7 @@
               <tr role="row">
                 <th role="columnheader" scope="col">{{ s.col_name | escape }}</th>
                 <th role="columnheader" scope="col">{{ s.col_botanical | escape }}</th>
-                <th role="columnheader" scope="col">{{ s.col_origin | escape }}</th>
+                {%- if has_origin -%}<th role="columnheader" scope="col">{{ s.col_origin | escape }}</th>{%- endif -%}
               </tr>
             </thead>
             <tbody role="rowgroup">
@@ -90,11 +100,13 @@
                   <td role="cell" class="ws-spec__botanical">
                     {%- if block.settings.botanical != blank -%}<i lang="la">{{ block.settings.botanical | escape }}</i>{%- endif -%}
                   </td>
-                  <td role="cell" class="ws-spec__origin">
-                    {%- if block.settings.origin != blank -%}
-                      <span class="ws-spec__origin-label" aria-hidden="true">{{ s.col_origin | escape }}: </span>{{ block.settings.origin | escape }}
-                    {%- endif -%}
-                  </td>
+                  {%- if has_origin -%}
+                    <td role="cell" class="ws-spec__origin">
+                      {%- if block.settings.origin != blank -%}
+                        <span class="ws-spec__origin-label" aria-hidden="true">{{ s.col_origin | escape }}: </span>{{ block.settings.origin | escape }}
+                      {%- endif -%}
+                    </td>
+                  {%- endif -%}
                 </tr>
               {%- endfor -%}
             </tbody>
@@ -131,6 +143,30 @@
               </dl>
             </div>
           {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if document_count > 0 -%}
+        <div class="ws-spec__docs">
+          <div class="ws-spec__docs-text">
+            {%- if s.docs_title != blank -%}<h3 class="ws-spec__group-title">{{ s.docs_title | escape }}</h3>{%- endif -%}
+            {%- if s.docs_note != blank -%}<p class="ws-spec__docs-note">{{ s.docs_note | escape }}</p>{%- endif -%}
+          </div>
+          <ul class="ws-spec__docs-list">
+            {%- for block in section.blocks -%}
+              {%- if block.type != 'document' -%}{%- continue -%}{%- endif -%}
+              <li {{ block.shopify_attributes }}>
+                {%- if block.settings.url != blank -%}
+                  <a class="ws-spec__doc" href="{{ block.settings.url }}" target="_blank" rel="noopener">
+                    <span>{{ block.settings.label | escape }}</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg>
+                  </a>
+                {%- elsif request.design_mode -%}
+                  <span class="ws-spec__doc is-empty"><span>{{ block.settings.label | escape }} (add a link)</span></span>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
         </div>
       {%- endif -%}
 
@@ -302,6 +338,39 @@
 
   .ws-spec__row dd { margin: 0; font-size: 15px; line-height: 1.5; }
 
+  .ws-spec__docs {
+    display: grid;
+    gap: 16px;
+    margin-top: 12px;
+    padding: 24px 18px;
+    border: 1px solid var(--ws-spec-border);
+    border-radius: var(--ws-spec-radius);
+  }
+
+  .ws-spec__docs-note { margin: 0; color: var(--ws-spec-muted); font-size: 14px; line-height: 1.5; }
+  .ws-spec__docs .ws-spec__group-title { margin-bottom: 6px; }
+  .ws-spec__docs-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; align-content: center; }
+
+  .ws-spec__doc {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 18px;
+    border: 1px solid var(--ws-fg);
+    border-radius: var(--ws-spec-radius);
+    color: var(--ws-fg);
+    font-size: 15px;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  a.ws-spec__doc:hover { background-color: var(--ws-fg); color: var(--ws-bg); }
+  .ws-spec__doc:focus-visible { outline: 2px solid var(--ws-fg); outline-offset: 3px; }
+  .ws-spec__doc svg { flex: none; }
+  .ws-spec__doc.is-empty { border-style: dashed; opacity: 0.6; }
+
   .ws-spec__footnote {
     margin-top: 22px;
     color: var(--ws-spec-muted);
@@ -348,6 +417,7 @@
     .ws-spec__origin-label { display: none; }
     .ws-spec__panel-foot { padding: 16px 28px; }
     .ws-spec__group { padding: 28px 28px 12px; }
+    .ws-spec__docs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 28px; }
   }
 
   @media screen and (min-width: 990px) {
@@ -379,6 +449,9 @@
     { "type": "text", "id": "col_botanical", "label": "Column 2 label", "default": "Botaniskt namn" },
     { "type": "text", "id": "col_origin", "label": "Column 3 label", "default": "Ursprungsland" },
     { "type": "text", "id": "table_footer", "label": "Line under table" },
+    { "type": "header", "content": "Documents" },
+    { "type": "text", "id": "docs_title", "label": "Title" },
+    { "type": "text", "id": "docs_note", "label": "Note" },
     { "type": "header", "content": "Footnote" },
     { "type": "richtext", "id": "footnote", "label": "Footnote" },
     { "type": "header", "content": "Colours" },
@@ -415,6 +488,14 @@
         { "type": "text", "id": "name", "label": "Name" },
         { "type": "text", "id": "botanical", "label": "Botanical name" },
         { "type": "text", "id": "origin", "label": "Country of origin" }
+      ]
+    },
+    {
+      "type": "document",
+      "name": "Document link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Visa dokument (PDF)" },
+        { "type": "url", "id": "url", "label": "Link", "info": "Upload the PDF under Content › Files and paste its link here." }
       ]
     },
     {

@@ -109,16 +109,21 @@
           {%- endif -%}
         {%- endfor -%}
       {%- else -%}
-        {%- for product in items limit: limit -%}
+        {%- comment -%} On a product page, leave the page's own product out of the grid. {%- endcomment -%}
+        {%- if request.page_type == 'product' -%}{%- assign skip_handle = product.handle -%}{%- else -%}{%- assign skip_handle = '' -%}{%- endif -%}
+        {%- for product in items limit: 50 -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+          {%- if skip_handle != blank and product.handle == skip_handle -%}{%- continue -%}{%- endif -%}
           {%- capture flag -%}{% render 'ws-recommended-flag', product: product %}{%- endcapture -%}
           {%- liquid
+            assign shown = shown | plus: 1
             assign is_rec = false
             if flag == '1'
               assign is_rec = true
               assign rec_count = rec_count | plus: 1
             endif
             assign loading = 'lazy'
-            if forloop.index <= eager_count
+            if shown <= eager_count
               assign loading = 'eager'
             endif
           -%}

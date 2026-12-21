@@ -246,7 +246,7 @@
               "type": "text",
               "name": "t:names.description",
               "settings": {
-                "text": "<p>Zyzven Naturals – Strålande inifrån och ut.&nbsp;<br/><br/>Örtteer, kosttillskott och hudvård som återställer balansen inifrån – så att du kan känna den, leva den och lysa igenom den.</p>",
+                "text": "<p>Zyzven Naturals – Strålande inifrån och ut.&nbsp;<br/><br/>Örtteer och kosttillskott som återställer balansen inifrån – så att du kan känna den, leva den och lysa igenom den.</p><p>Kundservice: <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a> · <a href=\"tel:+46700159098\">(+46) 700 159 098</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",

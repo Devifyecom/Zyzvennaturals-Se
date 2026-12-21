@@ -1,0 +1,116 @@
+{
+  "sections": {
+    "main": {
+      "type": "ws-legal-page",
+      "blocks": {
+        "text_sv_1": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Så arbetar vi med kvalitet och produktinformation",
+            "content": "<p>Här samlar vi hur vi redovisar kvalitet, säkerhet och produktinformation för våra örtteer och kosttillskott, så att du kan fatta ett informerat köpbeslut.</p>"
+          }
+        },
+        "text_sv_2": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Tydlig produktinformation",
+            "content": "<p>På varje produktsida redovisar vi den produktinformation som finns för varan, till exempel ingredienser, användning och försiktighetsåtgärder. Informationen ska alltid gå att läsa som text och inte bara i bilder. Hittar du något som saknas eller verkar fel får du gärna höra av dig.</p>"
+          }
+        },
+        "text_sv_3": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Dokumentation från tillverkaren",
+            "content": "<p>För flera produkter visar vi tillverkarens produktspecifikation och intyg om överensstämmelse (PDF) för det aktuella partiet. Där framgår bland annat partinummer, datum och bäst före. Uppgifterna kommer från tillverkaren och är inte detsamma som oberoende tester. Uppgifter som identifierar tillverkaren kan vara maskerade av affärssekretesskäl. Dokumentationen gäller det angivna partiet och kan skilja sig mellan olika partier.</p>"
+          }
+        },
+        "text_sv_4": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Vad våra produkter är – och inte är",
+            "content": "<p>Våra produkter är livsmedel och kosttillskott. De är inte läkemedel och är inte avsedda att diagnostisera, behandla, bota eller förebygga sjukdom. Kosttillskott ersätter inte en varierad kost och en hälsosam livsstil. Rådgör med läkare eller annan vårdpersonal om du är gravid, ammar, tar läkemedel eller har en sjukdom innan du använder våra produkter. Överskrid inte rekommenderad dos.</p>"
+          }
+        },
+        "text_sv_5": {
+          "type": "text",
+          "settings": {
+            "language": "sv",
+            "heading": "Frågor om kvalitet och säkerhet",
+            "content": "<p>Har du frågor om en produkts innehåll, dokumentation eller säkerhet? Kontakta oss via <a href=\"/pages/contact\">Kontakt</a> eller på <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a>.</p>"
+          }
+        },
+        "text_en_6": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "How we work with quality and product information",
+            "content": "<p>This page explains how we present quality, safety and product information for our herbal teas and supplements, so you can make an informed choice.</p>"
+          }
+        },
+        "text_en_7": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Clear product information",
+            "content": "<p>Each product page shows the product information available for the item, such as ingredients, directions for use and precautions. The information should always be readable as text, not only in images. If something is missing or looks wrong, please let us know.</p>"
+          }
+        },
+        "text_en_8": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Documentation from the manufacturer",
+            "content": "<p>For several products we show the manufacturer's product specification and certificate of conformity (PDF) for the relevant batch, including batch number, dates and best-before. This information comes from the manufacturer and is not the same as independent testing. Details that identify the manufacturer may be masked for commercial confidentiality. The documentation applies to the stated batch and may differ between batches.</p>"
+          }
+        },
+        "text_en_9": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "What our products are – and are not",
+            "content": "<p>Our products are foods and food supplements. They are not medicines and are not intended to diagnose, treat, cure or prevent any disease. Food supplements are not a substitute for a varied diet and a healthy lifestyle. Consult a doctor or other healthcare professional before use if you are pregnant, breastfeeding, taking medication or have a medical condition. Do not exceed the recommended dose.</p>"
+          }
+        },
+        "text_en_10": {
+          "type": "text",
+          "settings": {
+            "language": "en",
+            "heading": "Questions about quality and safety",
+            "content": "<p>Questions about a product's contents, documentation or safety? Contact us via <a href=\"/en/pages/contact\">Contact</a> or at <a href=\"mailto:info@zyzvennaturals.com\">info@zyzvennaturals.com</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "text_sv_1",
+        "text_sv_2",
+        "text_sv_3",
+        "text_sv_4",
+        "text_sv_5",
+        "text_en_6",
+        "text_en_7",
+        "text_en_8",
+        "text_en_9",
+        "text_en_10"
+      ],
+      "settings": {
+        "show_title": true,
+        "title_sv": "Kvalitet & säkerhet",
+        "title_en": "Quality & safety",
+        "background_color": "",
+        "text_color": "",
+        "muted_color": "#4a4a4a",
+        "padding_top": 64,
+        "padding_bottom": 48,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 32
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

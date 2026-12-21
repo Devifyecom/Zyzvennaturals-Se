@@ -917,11 +917,447 @@
         "accent_color": "#000000",
         "accent_text_color": "#ffffff"
       }
+    },
+    "ws_specification": {
+      "type": "ws-product-specification",
+      "blocks": {
+        "fact_batch": {
+          "type": "fact",
+          "settings": {
+            "label": "Parti",
+            "value": "0626226"
+          }
+        },
+        "fact_mfg": {
+          "type": "fact",
+          "settings": {
+            "label": "Tillverkad",
+            "value": "Juni 2026"
+          }
+        },
+        "fact_bbe": {
+          "type": "fact",
+          "settings": {
+            "label": "Bäst före",
+            "value": "Maj 2028"
+          }
+        },
+        "fact_origin": {
+          "type": "fact",
+          "settings": {
+            "label": "Ursprungsland",
+            "value": "Indien"
+          }
+        },
+        "r01": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Fysisk och kemisk analys",
+            "parameter": "Utseende",
+            "requirement": "Enligt standard (färg, struktur, klarhet)",
+            "result": "Överensstämmer"
+          }
+        },
+        "r02": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Fysisk och kemisk analys",
+            "parameter": "Doft",
+            "requirement": "Karakteristisk",
+            "result": "Överensstämmer"
+          }
+        },
+        "r03": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Fysisk och kemisk analys",
+            "parameter": "Smak",
+            "requirement": "Karakteristisk",
+            "result": "Överensstämmer"
+          }
+        },
+        "r04": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Fysisk och kemisk analys",
+            "parameter": "Fukthalt",
+            "requirement": "Högst 5 %",
+            "result": "3,63 %"
+          }
+        },
+        "r05": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Fysisk och kemisk analys",
+            "parameter": "Viktvariation",
+            "requirement": "±5 %",
+            "result": "Överensstämmer"
+          }
+        },
+        "r06": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Fysisk och kemisk analys",
+            "parameter": "Torkningsförlust",
+            "requirement": "Högst 5 %",
+            "result": "2,62 %"
+          }
+        },
+        "r07": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Aktiva ingredienser",
+            "parameter": "Berberin HCl",
+            "requirement": "90–110 %",
+            "result": "Överensstämmer enligt tillverkaren (se anmärkning)"
+          }
+        },
+        "r08": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Aktiva ingredienser",
+            "parameter": "Glukomannan",
+            "requirement": "90–110 %",
+            "result": "Överensstämmer"
+          }
+        },
+        "r09": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Aktiva ingredienser",
+            "parameter": "Bockhornsklöverfrösextrakt",
+            "requirement": "90–110 %",
+            "result": "Överensstämmer"
+          }
+        },
+        "r10": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Aktiva ingredienser",
+            "parameter": "Gymnema sylvestre-extrakt",
+            "requirement": "90–110 %",
+            "result": "Överensstämmer"
+          }
+        },
+        "r11": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Aktiva ingredienser",
+            "parameter": "Inulin",
+            "requirement": "90–110 %",
+            "result": "Överensstämmer"
+          }
+        },
+        "r12": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Aktiva ingredienser",
+            "parameter": "Saffransextrakt",
+            "requirement": "90–110 %",
+            "result": "Överensstämmer"
+          }
+        },
+        "r13": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Aktiva ingredienser",
+            "parameter": "Ceylonkanelextrakt",
+            "requirement": "90–110 %",
+            "result": "Överensstämmer"
+          }
+        },
+        "r14": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Aktiva ingredienser",
+            "parameter": "Svartpepparextrakt (95 % piperin)",
+            "requirement": "90–110 %",
+            "result": "Överensstämmer enligt tillverkaren (se anmärkning)"
+          }
+        },
+        "r15": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Aktiva ingredienser",
+            "parameter": "Krom",
+            "requirement": "90–110 %",
+            "result": "Överensstämmer enligt tillverkaren (se anmärkning)"
+          }
+        },
+        "r16": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Mikrobiologi",
+            "parameter": "Totalt antal aeroba mikroorganismer",
+            "requirement": "Högst 10⁴ CFU/g",
+            "result": "< 1 000 CFU/g"
+          }
+        },
+        "r17": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Mikrobiologi",
+            "parameter": "Jäst och mögel",
+            "requirement": "Högst 10³ CFU/g",
+            "result": "< 100 CFU/g"
+          }
+        },
+        "r18": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Mikrobiologi",
+            "parameter": "Escherichia coli",
+            "requirement": "Ej påvisad per g",
+            "result": "Ej påvisad"
+          }
+        },
+        "r19": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Mikrobiologi",
+            "parameter": "Salmonella",
+            "requirement": "Ej påvisad per 25 g",
+            "result": "Ej påvisad"
+          }
+        },
+        "r20": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Mikrobiologi",
+            "parameter": "Staphylococcus aureus",
+            "requirement": "Ej påvisad per g",
+            "result": "Ej påvisad"
+          }
+        },
+        "r21": {
+          "type": "result",
+          "settings": {
+            "group": "Tillverkarens analyscertifikat · Mikrobiologi",
+            "parameter": "Pseudomonas aeruginosa",
+            "requirement": "Ej påvisad per g",
+            "result": "Ej påvisad"
+          }
+        },
+        "r22": {
+          "type": "result",
+          "settings": {
+            "group": "Eurofins · Tungmetaller (15 juni 2026)",
+            "parameter": "Bly (Pb)",
+            "requirement": "Bestämningsgräns 0,05 mg/kg",
+            "result": "0,07 mg/kg"
+          }
+        },
+        "r23": {
+          "type": "result",
+          "settings": {
+            "group": "Eurofins · Tungmetaller (15 juni 2026)",
+            "parameter": "Arsenik (As)",
+            "requirement": "Bestämningsgräns 0,05 mg/kg",
+            "result": "0,08 mg/kg"
+          }
+        },
+        "r24": {
+          "type": "result",
+          "settings": {
+            "group": "Eurofins · Tungmetaller (15 juni 2026)",
+            "parameter": "Kadmium (Cd)",
+            "requirement": "Bestämningsgräns 0,02 mg/kg",
+            "result": "0,05 mg/kg"
+          }
+        },
+        "r25": {
+          "type": "result",
+          "settings": {
+            "group": "Eurofins · Tungmetaller (15 juni 2026)",
+            "parameter": "Kvicksilver (Hg)",
+            "requirement": "Bestämningsgräns 0,01 mg/kg",
+            "result": "< 0,01 mg/kg"
+          }
+        },
+        "r26": {
+          "type": "result",
+          "settings": {
+            "group": "Eurofins · Mikrobiologi (17 september 2026)",
+            "parameter": "Totalt antal aeroba mikroorganismer",
+            "requirement": "≤ 1 000 CFU/g",
+            "result": "< 100 CFU/g · Godkänd"
+          }
+        },
+        "r27": {
+          "type": "result",
+          "settings": {
+            "group": "Eurofins · Mikrobiologi (17 september 2026)",
+            "parameter": "Jäst och mögel",
+            "requirement": "≤ 1 000 CFU/g",
+            "result": "< 100 CFU/g · Godkänd"
+          }
+        },
+        "r28": {
+          "type": "result",
+          "settings": {
+            "group": "Eurofins · Mikrobiologi (17 september 2026)",
+            "parameter": "Enterobacteriaceae (gramnegativa, gallresistenta bakterier)",
+            "requirement": "≤ 100 /g",
+            "result": "< 10 MPN/g"
+          }
+        },
+        "r29": {
+          "type": "result",
+          "settings": {
+            "group": "Eurofins · Mikrobiologi (17 september 2026)",
+            "parameter": "Escherichia coli",
+            "requirement": "–",
+            "result": "Ej påvisad per 10 g"
+          }
+        },
+        "r30": {
+          "type": "result",
+          "settings": {
+            "group": "Eurofins · Mikrobiologi (17 september 2026)",
+            "parameter": "Salmonella",
+            "requirement": "–",
+            "result": "Ej påvisad per 10 g"
+          }
+        },
+        "r31": {
+          "type": "result",
+          "settings": {
+            "group": "Eurofins · Mikrobiologi (17 september 2026)",
+            "parameter": "Staphylococcus aureus",
+            "requirement": "–",
+            "result": "Ej påvisad per 10 g"
+          }
+        },
+        "group_info": {
+          "type": "group",
+          "settings": {
+            "title": "Produktinformation",
+            "rows": "Produkt | Glukobalans, kapslar\nDoseringsform | Kapsel\nPortion | 3 kapslar\nUrsprungsland | Indien\nFörvaring | Förvaras svalt och torrt under 25 °C. Skyddas mot ljus och fukt"
+          }
+        },
+        "group_conclusion": {
+          "type": "group",
+          "settings": {
+            "title": "Tillverkarens slutsats",
+            "rows": "Slutsats | Batchen uppfyller de angivna standarderna och är godkänd för frisläppning\nProvad av | Tillverkarens kvalitetsavdelning (QC)"
+          }
+        },
+        "group_screen": {
+          "type": "group",
+          "settings": {
+            "title": "Riktad screening (Eurofins)",
+            "rows": "Analys | Riktad analys av förfalskningsämnen i viktkontrollprodukter, 17 september 2026\nResultat | Alla 34 listade ämnen: ej påvisade vid tillämpliga rapporteringsgränser\nAnalyserade ämnen | Atorvastatin; Buformin; Carbutamid; Cerivastatin; Dapoxetin; Desmetylsibutramin; Deterenol; Didesmetylsibutramin; N,α-dietylfenyletylamin (N,α-DEPEA); Summan av 1,3-dimetylamylamin (1,3-DMAA) och 1,4-dimetylamylamin (1,4-DMAA); 1,3-dimetylbutylamin (1,3-DMBA); Fluoxetin; Glibenklamid; Lorkaserin; Lovastatin; Metformin; β-metylfenyletylamin (β-MPEA); Mevastatin; Nateglinid; Oktodrin (2-amino-6-metylheptan); Omeprazol; Oxilofrin (4-hydroxyefedrin); Fenformin; Fenolftalein; Fenpromamin (N,β-DMPEA); Pioglitazon; Pitavastatin; Pravastatin; Rosiglitazon; Rosuvastatin; Sibutramin; Simvastatin; Tolazamid; Tolbutamid\nRapporteringsgränser | 5,0 mcg/g för buformin, dapoxetin, deterenol, N,α-DEPEA, lorkaserin, metformin, β-metylfenyletylamin, omeprazol, oxilofrin, fenformin, fenpromamin, pioglitazon, rosiglitazon och sibutramin. 20 mcg/g för summan av 1,3-DMAA och 1,4-DMAA, fluoxetin, pravastatin och rosuvastatin. 50 mcg/g för oktodrin. 200 mcg/g för kanagliflozin och dapagliflozin. 100 mcg/g för empagliflozin. 10 mcg/g för övriga ämnen"
+          }
+        },
+        "group_note": {
+          "type": "group",
+          "settings": {
+            "title": "Så läser du ingrediensresultaten",
+            "rows": "Tillverkarens intyg | Anger att berberin HCl, svartpepparextrakt (95 % piperin) och krom uppfyller kraven\nEurofins septemberrapport | Registrerade resultat under rapportens angivna specifikationer för berberin, piperin och krom. Dessa kvantitativa resultat ligger utanför det publicerade septemberutdraget"
+          }
+        },
+        "doc_coa": {
+          "type": "document",
+          "settings": {
+            "label": "Visa tillverkarens analyscertifikat (PDF)",
+            "url": ""
+          }
+        },
+        "doc_metals": {
+          "type": "document",
+          "settings": {
+            "label": "Visa Eurofins tungmetallrapport, 15 juni 2026 (PDF)",
+            "url": ""
+          }
+        },
+        "doc_eurofins": {
+          "type": "document",
+          "settings": {
+            "label": "Visa Eurofins provningsutdrag, 17 september 2026 (PDF)",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "fact_batch",
+        "fact_mfg",
+        "fact_bbe",
+        "fact_origin",
+        "r01",
+        "r02",
+        "r03",
+        "r04",
+        "r05",
+        "r06",
+        "r07",
+        "r08",
+        "r09",
+        "r10",
+        "r11",
+        "r12",
+        "r13",
+        "r14",
+        "r15",
+        "r16",
+        "r17",
+        "r18",
+        "r19",
+        "r20",
+        "r21",
+        "r22",
+        "r23",
+        "r24",
+        "r25",
+        "r26",
+        "r27",
+        "r28",
+        "r29",
+        "r30",
+        "r31",
+        "group_info",
+        "group_conclusion",
+        "group_screen",
+        "group_note",
+        "doc_coa",
+        "doc_metals",
+        "doc_eurofins"
+      ],
+      "settings": {
+        "eyebrow": "Intyg och provning",
+        "heading": "Kvalitetsdokumentation",
+        "intro": "<p>Provningsresultat för parti 0626226: tillverkarens analyscertifikat samt oberoende analyser från Eurofins av tungmetaller, mikrobiologi och riktad screening.</p>",
+        "table_title": "",
+        "col_name": "Ingrediens",
+        "col_botanical": "Botaniskt namn",
+        "col_origin": "Ursprungsland",
+        "results_title": "Analysresultat · parti 0626226",
+        "results_note": "Tillverkarens certifikat och Eurofins",
+        "res_col_param": "Parameter",
+        "res_col_req": "Krav / gräns",
+        "res_col_result": "Resultat",
+        "docs_title": "Offentliga provningsdokument",
+        "docs_note": "Dokumenten är återgivna med tillverkarens identitet, kontaktuppgifter, intern affärsinformation, signaturer och stämplar maskerade.",
+        "footnote": "<p>Resultaten gäller endast de analyserade proverna. Eurofins-utdraget från 17 september 2026 omfattar prov där 20 enheter sammanslogs, med resultat som gäller provet i mottaget skick; analyserna i det utdraget är inte ISO-ackrediterade. Eftersom produkten har mikrobicid aktivitet är neutralisering inte tillämplig vid metodens lämplighetstest, och produkten bedöms sannolikt inte innehålla de angivna mikroorganismerna. Utdraget är redigerat: konfidentiell information är maskerad och delar utanför publiceringens omfattning är utelämnade.</p>",
+        "background_color": "#f3f0eb",
+        "text_color": "#111111",
+        "muted_color": "#4a4a4a",
+        "card_color": "#ece8e0",
+        "head_color": "#333333",
+        "head_text_color": "#ffffff",
+        "border_color": "#dad6ce",
+        "radius": 10,
+        "container_width": "normal",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
     }
   },
   "order": [
     "main",
     "ws_main",
+    "ws_specification",
     "ws_usp_bar",
     "ws_reviews",
     "ws_reviews_carousel",

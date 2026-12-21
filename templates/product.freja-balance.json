@@ -366,6 +366,13 @@
             "tax_text": ""
           }
         },
+        "description": {
+          "type": "description",
+          "settings": {
+            "style": "summary",
+            "summary_words": 26
+          }
+        },
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
@@ -380,6 +387,13 @@
             "note": "<p>Pausa eller avsluta när du vill.</p>"
           }
         },
+        "stock": {
+          "type": "stock",
+          "settings": {
+            "threshold": 10,
+            "text": "Endast [count] kvar i lager"
+          }
+        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -390,51 +404,14 @@
             "social_proof_text": ""
           }
         },
-        "bundle": {
-          "type": "bundle",
+        "restock_ws": {
+          "type": "restock",
           "settings": {
-            "collection": "all",
-            "max_products": 12,
-            "include_current": true,
-            "heading": "Bygg ditt paket & spara",
-            "tier_1_qty": 2,
-            "tier_1_percent": 10,
-            "tier_2_qty": 3,
-            "tier_2_percent": 17,
-            "tier_3_qty": 0,
-            "tier_3_percent": 20,
-            "products_label": "produkter",
-            "off_label": "[percent] % rabatt",
-            "add_label": "Lägg till",
-            "hint_start": "Välj [count] till för att få [percent] % rabatt",
-            "hint_next": "Lägg till [count] till för [percent] % rabatt",
-            "hint_max": "Snyggt! Du får [percent] % rabatt",
-            "discount_label": "Paketrabatt",
-            "saved_label": "Du sparar [amount]",
-            "button_label": "Lägg paketet i varukorgen",
-            "note": "Rabatten dras automatiskt i kassan."
-          }
-        },
-        "stock": {
-          "type": "stock",
-          "settings": {
-            "threshold": 10,
-            "text": "Endast [count] kvar i lager"
-          }
-        },
-        "payment_icons": {
-          "type": "payment_icons",
-          "settings": {
-            "source": "auto_plus",
-            "extra_types": "american_express, apple_pay, google_pay, klarna, maestro, master, mobilepay, shopify_pay, unionpay, visa",
-            "icon_height": 26
-          }
-        },
-        "description": {
-          "type": "description",
-          "settings": {
-            "style": "summary",
-            "summary_words": 26
+            "heading": "Tillfälligt slut",
+            "text": "Lämna din e-post så meddelar vi dig när produkten finns i lager igen.",
+            "placeholder": "Din e-postadress",
+            "button_label": "Meddela mig",
+            "success_text": "Tack! Vi meddelar dig när produkten finns i lager igen."
           }
         },
         "delivery": {
@@ -447,6 +424,34 @@
             "ship_days": "1,2,3,4,5",
             "timezone": "Europe/Stockholm",
             "countdown_text": "Beställ inom [time] så skickas din order idag"
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {
+            "icon_1": "lock",
+            "label_1": "Säker betalning",
+            "icon_2": "return",
+            "label_2": "14 dagars ångerrätt",
+            "icon_3": "truck",
+            "label_3": "Snabb leverans"
+          }
+        },
+        "quality_ws": {
+          "type": "quality",
+          "settings": {
+            "heading": "Kvalitet & trygghet",
+            "coa_label": "Visa analyscertifikat (COA)",
+            "link": "",
+            "link_label": "Läs mer om vår kvalitet"
+          }
+        },
+        "payment_icons": {
+          "type": "payment_icons",
+          "settings": {
+            "source": "auto_plus",
+            "extra_types": "american_express, apple_pay, google_pay, klarna, maestro, master, mobilepay, shopify_pay, unionpay, visa",
+            "icon_height": 26
           }
         },
         "benefits": {
@@ -519,34 +524,29 @@
             "open": false
           }
         },
-        "trust": {
-          "type": "trust",
+        "bundle": {
+          "type": "bundle",
           "settings": {
-            "icon_1": "lock",
-            "label_1": "Säker betalning",
-            "icon_2": "return",
-            "label_2": "14 dagars ångerrätt",
-            "icon_3": "truck",
-            "label_3": "Snabb leverans"
-          }
-        },
-        "restock_ws": {
-          "type": "restock",
-          "settings": {
-            "heading": "Tillfälligt slut",
-            "text": "Lämna din e-post så meddelar vi dig när produkten finns i lager igen.",
-            "placeholder": "Din e-postadress",
-            "button_label": "Meddela mig",
-            "success_text": "Tack! Vi meddelar dig när produkten finns i lager igen."
-          }
-        },
-        "quality_ws": {
-          "type": "quality",
-          "settings": {
-            "heading": "Kvalitet & trygghet",
-            "coa_label": "Visa analyscertifikat (COA)",
-            "link": "",
-            "link_label": "Läs mer om vår kvalitet"
+            "collection": "all",
+            "max_products": 12,
+            "include_current": false,
+            "heading": "Bygg ditt paket & spara",
+            "tier_1_qty": 2,
+            "tier_1_percent": 10,
+            "tier_2_qty": 3,
+            "tier_2_percent": 17,
+            "tier_3_qty": 0,
+            "tier_3_percent": 20,
+            "products_label": "produkter",
+            "off_label": "[percent] % rabatt",
+            "add_label": "Lägg till",
+            "hint_start": "Välj [count] till för att få [percent] % rabatt",
+            "hint_next": "Lägg till [count] till för [percent] % rabatt",
+            "hint_max": "Snyggt! Du får [percent] % rabatt",
+            "discount_label": "Paketrabatt",
+            "saved_label": "Du sparar [amount]",
+            "button_label": "Lägg paketet i varukorgen",
+            "note": "Rabatten dras automatiskt i kassan."
           }
         }
       },
@@ -598,6 +598,233 @@
         "padding_bottom_mobile": 40
       }
     },
+    "ws_specification": {
+      "type": "ws-product-specification",
+      "blocks": {
+        "fact_size": {
+          "type": "fact",
+          "settings": {
+            "label": "Förpackning",
+            "value": "80 g lösvikt"
+          }
+        },
+        "fact_shelf": {
+          "type": "fact",
+          "settings": {
+            "label": "Hållbarhet",
+            "value": "18 månader"
+          }
+        },
+        "fact_made": {
+          "type": "fact",
+          "settings": {
+            "label": "Tillverkad i",
+            "value": "Storbritannien"
+          }
+        },
+        "fact_batch": {
+          "type": "fact",
+          "settings": {
+            "label": "Parti / bäst före",
+            "value": "26047G · aug 2027"
+          }
+        },
+        "ing_raspberry": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ekologiska hallonblad",
+            "botanical": "Rubus idaeus",
+            "origin": ""
+          }
+        },
+        "ing_shatavari": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ekologisk shatavarirot",
+            "botanical": "Asparagus racemosus",
+            "origin": ""
+          }
+        },
+        "ing_nettle": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ekologiska nässelblad",
+            "botanical": "Urtica dioica",
+            "origin": ""
+          }
+        },
+        "ing_chaste": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Munkpepparfrukt",
+            "botanical": "Vitex agnus-castus",
+            "origin": ""
+          }
+        },
+        "ing_clover": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Rödklöverblommor",
+            "botanical": "Trifolium pratense",
+            "origin": ""
+          }
+        },
+        "ing_dandelion": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ekologiska maskrosblad",
+            "botanical": "Taraxacum officinale",
+            "origin": ""
+          }
+        },
+        "ing_balm": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ekologiska citronmelissblad",
+            "botanical": "Melissa officinalis",
+            "origin": ""
+          }
+        },
+        "ing_ashwagandha": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ashwagandharot",
+            "botanical": "Withania somnifera",
+            "origin": ""
+          }
+        },
+        "ing_spearmint": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Grönmyntablad",
+            "botanical": "Mentha spicata",
+            "origin": ""
+          }
+        },
+        "ing_cinnamon": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ekologisk ceylonkanelbark",
+            "botanical": "Cinnamomum verum",
+            "origin": ""
+          }
+        },
+        "ing_fenugreek": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ekologiska bockhornsklöverfrön",
+            "botanical": "Trigonella foenum-graecum",
+            "origin": ""
+          }
+        },
+        "ing_liquorice": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Ekologisk lakritsrot",
+            "botanical": "Liquiritiae radix",
+            "origin": ""
+          }
+        },
+        "group_details": {
+          "type": "group",
+          "settings": {
+            "title": "Produktdetaljer",
+            "rows": "Produkttyp | Örtte i lösvikt, 80 g\nTillverkad och förpackad | Storbritannien\nHållbarhet | 18 månader vid rekommenderade förvaringsförhållanden\nFörvaring | Förvaras svalt och torrt, skyddat mot fukt och långvarigt direkt solljus\nSpårbarhet | Batchnummer (produktions-ID)"
+          }
+        },
+        "group_sensory": {
+          "type": "group",
+          "settings": {
+            "title": "Utseende, doft & smak",
+            "rows": "Utseende | Blandning av skurna blad, rötter, frön och barkbitar\nDoft | Karakteristisk för ingredienserna, örtig och jordig\nSmak | Karakteristisk för ingredienserna, örtig och jordig"
+          }
+        },
+        "group_purity": {
+          "type": "group",
+          "settings": {
+            "title": "Renhet & kvalitet",
+            "rows": "Tungmetaller, gränsvärden | Bly (Pb) ≤ 3,00 ppm · Kadmium (Cd) ≤ 1,00 ppm · Kvicksilver (Hg) ≤ 0,10 ppm · Arsenik (As) ≤ 3,00 ppm\nMikrobiologi | Totalt antal aeroba mikroorganismer < 5 × 10⁷ cfu/g · Jäst och mögel < 5 × 10⁵ cfu/g · E. coli < 10³ cfu/g · Salmonella: negativ i 25 g\nBekämpningsmedel | Uppfyller förordning (EG) nr 396/2005 om högsta tillåtna restmängder\nGMO | GMO-fri enligt förordning (EG) nr 1829/2003 och 1830/2003\nBestrålning | Ej bestrålad"
+          }
+        },
+        "group_allergens": {
+          "type": "group",
+          "settings": {
+            "title": "Allergener & information",
+            "rows": "Allergener | Leverantören kan inte utesluta spår av spannmål som innehåller gluten, nötter, jordnötter, sesam, soja, selleri, senap, mjölk och mjölkprodukter eller svaveldioxid under 10 ppm. Rutiner för allergenhantering finns för att minska risken för korskontaminering\nAshwagandha | Produkten innehåller ashwagandharot. Individuella reaktioner kan förekomma, och vi rekommenderar att du rådgör med läkare eller annan vårdpersonal före användning"
+          }
+        },
+        "doc_spec": {
+          "type": "document",
+          "settings": {
+            "label": "Visa produktspecifikation (PDF)",
+            "url": ""
+          }
+        },
+        "doc_coc": {
+          "type": "document",
+          "settings": {
+            "label": "Visa intyg om överensstämmelse (PDF)",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "fact_size",
+        "fact_shelf",
+        "fact_made",
+        "fact_batch",
+        "ing_raspberry",
+        "ing_shatavari",
+        "ing_nettle",
+        "ing_chaste",
+        "ing_clover",
+        "ing_dandelion",
+        "ing_balm",
+        "ing_ashwagandha",
+        "ing_spearmint",
+        "ing_cinnamon",
+        "ing_fenugreek",
+        "ing_liquorice",
+        "group_details",
+        "group_sensory",
+        "group_purity",
+        "group_allergens",
+        "doc_spec",
+        "doc_coc"
+      ],
+      "settings": {
+        "eyebrow": "Produktfakta",
+        "heading": "Produktspecifikation",
+        "intro": "<p>Ingredienser, kvalitetsuppgifter och dokumentation för Freja Balance, samlade på ett ställe.</p>",
+        "table_title": "12 växtingredienser",
+        "table_note": "Skurna blad, rötter, frön och bark",
+        "col_name": "Ingrediens",
+        "col_botanical": "Botaniskt namn",
+        "col_origin": "Ursprungsland",
+        "table_footer": "",
+        "results_title": "",
+        "results_note": "",
+        "res_col_param": "Parameter",
+        "res_col_req": "Krav",
+        "res_col_result": "Resultat",
+        "docs_title": "Intyg & dokumentation",
+        "docs_note": "Tillverkarens intyg om överensstämmelse gäller parti 26047G, med bäst före augusti 2027. Uppgifter som identifierar tillverkaren har maskerats av affärssekretesskäl.",
+        "footnote": "<p>Specifikationen anger referensvärden baserade på uppgifter från ingrediensleverantörerna. Variationer i utseende, sammansättning, färg, smak och doft beror på råvarornas naturliga ursprung.</p>",
+        "background_color": "#f3f0eb",
+        "text_color": "#111111",
+        "muted_color": "#4a4a4a",
+        "card_color": "#ece8e0",
+        "head_color": "#333333",
+        "head_text_color": "#ffffff",
+        "border_color": "#dad6ce",
+        "radius": 10,
+        "container_width": "normal",
+        "padding_top": 64,
+        "padding_bottom": 64,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40
+      }
+    },
     "ws_usp_bar": {
       "type": "ws-usp-bar",
       "blocks": {
@@ -640,6 +867,7 @@
         "usp_3",
         "usp_4"
       ],
+      "disabled": true,
       "settings": {
         "aria_label": "Därför handlar du hos oss",
         "layout": "stacked",
@@ -655,8 +883,7 @@
         "padding_bottom": 32,
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 32
-      },
-      "disabled": true
+      }
     },
     "ws_reviews": {
       "type": "ws-reviews",
@@ -916,216 +1143,6 @@
         "text_color": "#111111",
         "accent_color": "#000000",
         "accent_text_color": "#ffffff"
-      }
-    },
-    "ws_specification": {
-      "type": "ws-product-specification",
-      "blocks": {
-        "fact_size": {
-          "type": "fact",
-          "settings": {
-            "label": "Förpackning",
-            "value": "80 g lösvikt"
-          }
-        },
-        "fact_shelf": {
-          "type": "fact",
-          "settings": {
-            "label": "Hållbarhet",
-            "value": "18 månader"
-          }
-        },
-        "fact_made": {
-          "type": "fact",
-          "settings": {
-            "label": "Tillverkad i",
-            "value": "Storbritannien"
-          }
-        },
-        "fact_batch": {
-          "type": "fact",
-          "settings": {
-            "label": "Parti / bäst före",
-            "value": "26047G · aug 2027"
-          }
-        },
-        "ing_raspberry": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ekologiska hallonblad",
-            "botanical": "Rubus idaeus"
-          }
-        },
-        "ing_shatavari": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ekologisk shatavarirot",
-            "botanical": "Asparagus racemosus"
-          }
-        },
-        "ing_nettle": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ekologiska nässelblad",
-            "botanical": "Urtica dioica"
-          }
-        },
-        "ing_chaste": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Munkpepparfrukt",
-            "botanical": "Vitex agnus-castus"
-          }
-        },
-        "ing_clover": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Rödklöverblommor",
-            "botanical": "Trifolium pratense"
-          }
-        },
-        "ing_dandelion": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ekologiska maskrosblad",
-            "botanical": "Taraxacum officinale"
-          }
-        },
-        "ing_balm": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ekologiska citronmelissblad",
-            "botanical": "Melissa officinalis"
-          }
-        },
-        "ing_ashwagandha": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ashwagandharot",
-            "botanical": "Withania somnifera"
-          }
-        },
-        "ing_spearmint": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Grönmyntablad",
-            "botanical": "Mentha spicata"
-          }
-        },
-        "ing_cinnamon": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ekologisk ceylonkanelbark",
-            "botanical": "Cinnamomum verum"
-          }
-        },
-        "ing_fenugreek": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ekologiska bockhornsklöverfrön",
-            "botanical": "Trigonella foenum-graecum"
-          }
-        },
-        "ing_liquorice": {
-          "type": "ingredient",
-          "settings": {
-            "name": "Ekologisk lakritsrot",
-            "botanical": "Liquiritiae radix"
-          }
-        },
-        "group_details": {
-          "type": "group",
-          "settings": {
-            "title": "Produktdetaljer",
-            "rows": "Produkttyp | Örtte i lösvikt, 80 g\nTillverkad och förpackad | Storbritannien\nHållbarhet | 18 månader vid rekommenderade förvaringsförhållanden\nFörvaring | Förvaras svalt och torrt, skyddat mot fukt och långvarigt direkt solljus\nSpårbarhet | Batchnummer (produktions-ID)"
-          }
-        },
-        "group_sensory": {
-          "type": "group",
-          "settings": {
-            "title": "Utseende, doft & smak",
-            "rows": "Utseende | Blandning av skurna blad, rötter, frön och barkbitar\nDoft | Karakteristisk för ingredienserna, örtig och jordig\nSmak | Karakteristisk för ingredienserna, örtig och jordig"
-          }
-        },
-        "group_purity": {
-          "type": "group",
-          "settings": {
-            "title": "Renhet & kvalitet",
-            "rows": "Tungmetaller, gränsvärden | Bly (Pb) ≤ 3,00 ppm · Kadmium (Cd) ≤ 1,00 ppm · Kvicksilver (Hg) ≤ 0,10 ppm · Arsenik (As) ≤ 3,00 ppm\nMikrobiologi | Totalt antal aeroba mikroorganismer < 5 × 10⁷ cfu/g · Jäst och mögel < 5 × 10⁵ cfu/g · E. coli < 10³ cfu/g · Salmonella: negativ i 25 g\nBekämpningsmedel | Uppfyller förordning (EG) nr 396/2005 om högsta tillåtna restmängder\nGMO | GMO-fri enligt förordning (EG) nr 1829/2003 och 1830/2003\nBestrålning | Ej bestrålad"
-          }
-        },
-        "group_allergens": {
-          "type": "group",
-          "settings": {
-            "title": "Allergener & information",
-            "rows": "Allergener | Leverantören kan inte utesluta spår av spannmål som innehåller gluten, nötter, jordnötter, sesam, soja, selleri, senap, mjölk och mjölkprodukter eller svaveldioxid under 10 ppm. Rutiner för allergenhantering finns för att minska risken för korskontaminering\nAshwagandha | Produkten innehåller ashwagandharot. Individuella reaktioner kan förekomma, och vi rekommenderar att du rådgör med läkare eller annan vårdpersonal före användning"
-          }
-        },
-        "doc_spec": {
-          "type": "document",
-          "settings": {
-            "label": "Visa produktspecifikation (PDF)",
-            "url": ""
-          }
-        },
-        "doc_coc": {
-          "type": "document",
-          "settings": {
-            "label": "Visa intyg om överensstämmelse (PDF)",
-            "url": ""
-          }
-        }
-      },
-      "block_order": [
-        "fact_size",
-        "fact_shelf",
-        "fact_made",
-        "fact_batch",
-        "ing_raspberry",
-        "ing_shatavari",
-        "ing_nettle",
-        "ing_chaste",
-        "ing_clover",
-        "ing_dandelion",
-        "ing_balm",
-        "ing_ashwagandha",
-        "ing_spearmint",
-        "ing_cinnamon",
-        "ing_fenugreek",
-        "ing_liquorice",
-        "group_details",
-        "group_sensory",
-        "group_purity",
-        "group_allergens",
-        "doc_spec",
-        "doc_coc"
-      ],
-      "settings": {
-        "eyebrow": "Produktfakta",
-        "heading": "Produktspecifikation",
-        "intro": "<p>Ingredienser, kvalitetsuppgifter och dokumentation för Freja Balance, samlade på ett ställe.</p>",
-        "table_title": "12 växtingredienser",
-        "table_note": "Skurna blad, rötter, frön och bark",
-        "col_name": "Ingrediens",
-        "col_botanical": "Botaniskt namn",
-        "col_origin": "Ursprungsland",
-        "table_footer": "",
-        "docs_title": "Intyg & dokumentation",
-        "docs_note": "Tillverkarens intyg om överensstämmelse gäller parti 26047G, med bäst före augusti 2027. Uppgifter som identifierar tillverkaren har maskerats av affärssekretesskäl.",
-        "footnote": "<p>Specifikationen anger referensvärden baserade på uppgifter från ingrediensleverantörerna. Variationer i utseende, sammansättning, färg, smak och doft beror på råvarornas naturliga ursprung.</p>",
-        "background_color": "#f3f0eb",
-        "text_color": "#111111",
-        "muted_color": "#4a4a4a",
-        "card_color": "#ece8e0",
-        "head_color": "#333333",
-        "head_text_color": "#ffffff",
-        "border_color": "#dad6ce",
-        "radius": 10,
-        "container_width": "normal",
-        "padding_top": 64,
-        "padding_bottom": 64,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40
       }
     }
   },

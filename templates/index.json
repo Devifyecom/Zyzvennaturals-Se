@@ -80,7 +80,8 @@
             "style": "light",
             "image": "shopify://shop_images/999A8C05-F096-4B8F-8E71-532F677B7CF7.png",
             "image_focus": "object-position: center"
-          }
+          },
+          "disabled": true
         },
         "tile_harvard": {
           "type": "collection",
@@ -92,7 +93,8 @@
             "style": "light",
             "image": "shopify://shop_images/B844137E-9A68-4AFD-9FB1-63AF0FA5B0AC.png",
             "image_focus": "object-position: center top"
-          }
+          },
+          "disabled": true
         },
         "tile_klimakteriet": {
           "type": "collection",
@@ -104,7 +106,8 @@
             "style": "white",
             "image": "shopify://shop_images/25D72E03-E69E-46CA-9FEA-1FF57966AD47.png",
             "image_focus": "object-position: center top"
-          }
+          },
+          "disabled": true
         },
         "collection_q8ArUH": {
           "type": "collection",
@@ -130,7 +133,7 @@
       "settings": {
         "eyebrow": "Utforska sortimentet",
         "heading": "Handla efter kategori",
-        "subheading": "<p>Örtteer, kosttillskott, hud- och hårvård – hitta rätt för din vardag.</p>",
+        "subheading": "<p>Örtteer och kosttillskott – hitta rätt för din vardag.</p>",
         "heading_font": "heading",
         "heading_size": 46,
         "heading_size_mobile": 30,
@@ -140,7 +143,7 @@
         "show_badge": true,
         "show_letter": true,
         "letter_opacity": 6,
-        "columns": 5,
+        "columns": 2,
         "columns_mobile": "2",
         "card_height": 342,
         "card_height_mobile": 240,

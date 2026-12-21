@@ -529,7 +529,7 @@
           "settings": {
             "collection": "all",
             "max_products": 12,
-            "include_current": true,
+            "include_current": false,
             "heading": "Bygg ditt paket & spara",
             "tier_1_qty": 2,
             "tier_1_percent": 10,
